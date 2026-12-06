@@ -1,45 +1,15 @@
-<div class="modal-content">
-  <div style="text-align: center; margin-bottom: 24px">
-    <div style="font-size: 48px; margin-bottom: 16px">⚠️</div>
-    <h2 style="margin: 0 0 12px 0; font-size: 24px; font-weight: 600; color: #1a1a1a">Using Help Will Cost Rating</h2>
-    <p style="margin: 0; color: #666; font-size: 15px; line-height: 1.5">
-      Using hints or viewing the solution will mark this puzzle as <strong style="color: #dc2626">failed</strong> and
-      you'll <strong style="color: #dc2626">lose rating points</strong>.
-    </p>
-    <p style="margin: 12px 0 0 0; color: #888; font-size: 13px">This warning won't show again.</p>
+<div class="modal-content" role="alertdialog" aria-modal="true" aria-labelledby="help-warning-title" aria-describedby="help-warning-desc">
+  <div class="modal-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9v4M12 17h.01" /></svg>
   </div>
-  <div style="display: flex; gap: 12px">
-    <button
-      id="help-cancel"
-      style="
-        flex: 1;
-        padding: 12px 20px;
-        border: 1px solid #ddd;
-        background: white;
-        color: #666;
-        border-radius: 8px;
-        font-size: 15px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      ">
-      Cancel
-    </button>
-    <button
-      id="help-confirm"
-      style="
-        flex: 1;
-        padding: 12px 20px;
-        border: none;
-        background: #dc2626;
-        color: white;
-        border-radius: 8px;
-        font-size: 15px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      ">
-      I Understand
-    </button>
+  <h2 id="help-warning-title">Using Help Will Cost Rating</h2>
+  <p id="help-warning-desc">
+    Using hints or viewing the solution will mark this puzzle as <strong>failed</strong> and you'll
+    <strong>lose rating points</strong>.
+  </p>
+  <p class="modal-note">This warning won't show again.</p>
+  <div class="modal-actions">
+    <button id="help-cancel" type="button">Cancel</button>
+    <button id="help-confirm" type="button">I Understand</button>
   </div>
 </div>

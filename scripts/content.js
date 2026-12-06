@@ -23,6 +23,25 @@ const userState = {
   ratingChange: null,
 };
 
+const svgIcon = (paths, className = "btn-icon") =>
+  `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
+
+const ICONS = {
+  flip: svgIcon('<path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/>'),
+  hint: svgIcon('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>'),
+  next: svgIcon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  zen: svgIcon('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),
+  up: svgIcon('<path d="M12 19V5M5 12l7-7 7 7"/>', ""),
+  down: svgIcon('<path d="M12 5v14M19 12l-7 7-7-7"/>', ""),
+  check: svgIcon('<path d="M20 6 9 17l-5-5"/>', ""),
+  cross: svgIcon('<path d="M18 6 6 18M6 6l12 12"/>', ""),
+  eye: svgIcon('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', ""),
+  eyeOff: svgIcon(
+    '<path d="M9.9 4.2A9.7 9.7 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6M14.1 14.1a3 3 0 0 1-4.2-4.2M2 2l20 20"/>',
+    ""
+  ),
+};
+
 const templates = {};
 
 const loadTemplate = async templateName => {
@@ -431,7 +450,7 @@ const updateRatingCards = async (hideRatingChange = false) => {
   const ratingChangeHtml =
     userState.ratingChange && !hideRatingChange
       ? `<div class="rating-change ${userState.ratingChange > 0 ? "positive" : "negative"}">
-         <span class="change-icon">${userState.ratingChange > 0 ? "📈" : "📉"}</span>
+         ${userState.ratingChange > 0 ? ICONS.up : ICONS.down}
          <span class="change-value">${userState.ratingChange > 0 ? "+" : ""}${userState.ratingChange}</span>
          <span class="change-label">points</span>
        </div>`
@@ -455,57 +474,6 @@ const updateRatingCards = async (hideRatingChange = false) => {
 
 const showPuzzleRating = async (hideRatingChange = false) => {
   await updateRatingCards(hideRatingChange);
-};
-
-const updateRatingsHeader = () => {
-  let header = document.getElementById("ratings-header");
-
-  if (!header) {
-    const container = document.getElementById("chess-container");
-    if (!container) return;
-
-    header = document.createElement("div");
-    header.id = "ratings-header";
-    header.style.cssText = `
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 400px;
-      margin-bottom: 12px;
-      padding: 0 4px;
-    `;
-
-    const board = document.getElementById("board");
-    container.insertBefore(header, board);
-  }
-
-  const userRating = Math.round(userState.rating?.getRating() || 1500);
-  const changeText = userState.ratingChange
-    ? `<span style="color: ${userState.ratingChange > 0 ? "#16a34a" : "#dc2626"}; font-weight: 600;">
-      ${userState.ratingChange > 0 ? "+" : ""}${userState.ratingChange}
-    </span>`
-    : "";
-
-  const puzzleDiff = puzzleState.rating ? getPuzzleDifficulty(puzzleState.rating) : null;
-
-  header.innerHTML = `
-    <div style="display: flex; align-items: center; gap: 6px; color: #374151; font-size: 13px;">
-      <span style="font-weight: 600;">You:</span>
-      <span>${userRating}</span>
-      ${changeText}
-    </div>
-    ${
-      puzzleDiff
-        ? `
-      <div style="display: flex; align-items: center; gap: 6px; color: #374151; font-size: 13px;">
-        <span style="font-weight: 600;">Puzzle:</span>
-        <span>${puzzleState.rating}</span>
-        <span style="color: ${puzzleDiff.color}; font-weight: 600;">${puzzleDiff.label}</span>
-      </div>
-    `
-        : ""
-    }
-  `;
 };
 
 const getPuzzleDifficulty = rating => {
@@ -952,14 +920,14 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
   const ratingDelta = puzzle?.ratingChange ? Math.round(puzzle.ratingChange) : null;
   const userTier = getUserTier(userRating);
 
-  const statusIcon = isSuccess ? "🏆" : "🧩";
+  const statusIcon = isSuccess ? ICONS.check : ICONS.cross;
   const statusTitle = isSuccess ? "Puzzle Cracked" : "Puzzle Failed";
   const statusSubtitle = isSuccess ? "Brilliant! You found the best moves." : "Keep training—tomorrow brings a new challenge.";
 
   const ratingDeltaHtml =
     ratingDelta !== null
       ? `<div class="delta-chip ${ratingDelta >= 0 ? "delta-up" : "delta-down"}">
-         ${ratingDelta >= 0 ? "📈 +" + ratingDelta : "📉 " + ratingDelta}
+         ${ratingDelta >= 0 ? "+" + ratingDelta : ratingDelta}
        </div>`
       : "";
 
@@ -1195,28 +1163,28 @@ const createBoardContainer = () => {
   `;
 
   container.innerHTML = `
-    <div id="board" style="width: 400px;"></div>
+    <div id="board" style="width: min(400px, 100%);"></div>
       <div id="chess-buttons" style="
-        display: flex; 
-        flex-wrap: wrap; 
-        gap: 12px; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
         justify-content: center;
-        padding: 20px;
+        padding: 20px 0;
       ">
         <button id="flipBtn" class="chess-btn chess-btn-secondary" data-tooltip="Flip the board orientation">
-          <span>🔄</span> <span>Flip Board</span>
+          ${ICONS.flip}<span>Flip Board</span>
         </button>
         <button id="hintBtn" class="chess-btn chess-btn-primary" data-tooltip="Get a hint for the next move">
-          <span>💡</span> <span>Hint</span>
+          ${ICONS.hint}<span>Hint</span>
         </button>
         <button id="viewNextBtn" class="chess-btn chess-btn-primary" data-tooltip="Show the next move in the solution">
-          <span>👁️</span> <span>Next Move</span>
+          ${ICONS.next}<span>Next Move</span>
         </button>
         <button id="zenBtn" class="chess-btn chess-btn-accent" data-tooltip="Enter distraction-free zen mode">
-          <span>🧘</span> <span>Zen Mode</span>
+          ${ICONS.zen}<span>Zen Mode</span>
         </button>
       </div>
-    <div id="status"></div>
+    <div id="status" role="status"></div>
   `;
 
   return container;
@@ -1368,6 +1336,10 @@ const updateButtonStates = () => {
 
   zenBtn.classList.remove("disabled");
   zenBtn.setAttribute("data-tooltip", "Enter distraction-free zen mode");
+
+  [hintBtn, viewNextBtn, flipBtn, zenBtn].forEach(btn => {
+    btn.setAttribute("aria-disabled", String(btn.classList.contains("disabled")));
+  });
 };
 
 const showButtonNotification = (buttonId, message, type = "success") => {
@@ -1381,6 +1353,7 @@ const showButtonNotification = (buttonId, message, type = "success") => {
 
   const notification = document.createElement("div");
   notification.className = `btn-notification btn-notification-${type}`;
+  notification.setAttribute("role", "status");
   notification.textContent = message;
 
   const successColor = "#16a34a";
@@ -1423,20 +1396,7 @@ const showHelpWarningModal = async () => {
   return new Promise(async resolve => {
     const modal = document.createElement("div");
     modal.id = "help-warning-modal";
-    modal.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      z-index: 10002;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: fadeIn 0.2s ease-out;
-    `;
+    const previousFocus = document.activeElement;
 
     const template = await loadTemplate("help-warning-modal");
     modal.innerHTML = template;
@@ -1445,29 +1405,38 @@ const showHelpWarningModal = async () => {
     const cancelBtn = modal.querySelector("#help-cancel");
     const confirmBtn = modal.querySelector("#help-confirm");
 
-    if (cancelBtn && confirmBtn) {
-      cancelBtn.onmouseenter = () => (cancelBtn.style.background = "#f5f5f5");
-      cancelBtn.onmouseleave = () => (cancelBtn.style.background = "white");
-      confirmBtn.onmouseenter = () => (confirmBtn.style.background = "#b91c1c");
-      confirmBtn.onmouseleave = () => (confirmBtn.style.background = "#dc2626");
+    const close = result => {
+      modal.remove();
+      previousFocus?.focus?.();
+      resolve(result);
+    };
 
-      cancelBtn.onclick = () => {
-        modal.remove();
-        resolve(false);
-      };
+    if (cancelBtn && confirmBtn) {
+      cancelBtn.onclick = () => close(false);
 
       confirmBtn.onclick = async () => {
         await chrome.storage.local.set({ helpWarningShown: true });
-        modal.remove();
-        resolve(true);
+        close(true);
       };
+
+      cancelBtn.focus();
     }
 
-    modal.onclick = e => {
-      if (e.target === modal) {
-        modal.remove();
-        resolve(false);
+    modal.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close(false);
+      } else if (e.key === "Tab" && cancelBtn && confirmBtn) {
+        const target = document.activeElement === confirmBtn && !e.shiftKey ? cancelBtn : document.activeElement === cancelBtn && e.shiftKey ? confirmBtn : null;
+        if (target) {
+          e.preventDefault();
+          target.focus();
+        }
       }
+    });
+
+    modal.onclick = e => {
+      if (e.target === modal) close(false);
     };
   });
 };
@@ -1577,8 +1546,9 @@ const toggleZenControls = (eyeToggle, forceState = null) => {
   const currentlyVisible = !buttonsDiv?.classList.contains("hidden");
   const shouldShow = forceState !== null ? forceState : !currentlyVisible;
 
-  eyeToggle.innerHTML = shouldShow ? "👀" : "🫥";
-  eyeToggle.setAttribute("data-tooltip", shouldShow ? "Hide controls" : "Show controls");
+  eyeToggle.innerHTML = shouldShow ? ICONS.eyeOff : ICONS.eye;
+  eyeToggle.setAttribute("aria-label", shouldShow ? "Hide controls" : "Show controls");
+  eyeToggle.setAttribute("aria-pressed", String(shouldShow));
 
   if (buttonsDiv) {
     buttonsDiv.classList.toggle("hidden", !shouldShow);
@@ -1641,8 +1611,7 @@ const toggleZenMode = () => {
 
     const eyeToggle = document.createElement("button");
     eyeToggle.className = "zen-toggle";
-    eyeToggle.innerHTML = "🫥";
-    eyeToggle.setAttribute("data-tooltip", "Show controls");
+    eyeToggle.type = "button";
 
     eyeToggle.addEventListener("click", () => {
       toggleZenControls(eyeToggle);

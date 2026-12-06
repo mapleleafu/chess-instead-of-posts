@@ -1,122 +1,106 @@
 #chess-container .chess-btn {
   position: relative;
-  padding: 12px 20px;
+  padding: 11px 18px;
   border: none;
   border-radius: 8px;
   font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.025em;
   cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   min-width: 120px;
+  min-height: 44px;
   justify-content: center;
   user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
-#chess-container .chess-btn span:first-child {
-  font-size: 16px;
-  position: relative;
-}
-
-#chess-container .chess-btn span:last-child {
-  position: relative;
-  font-weight: 600;
-}
-
-#chess-container .chess-btn:hover {
-  transform: translateY(-1px);
-}
-
-#chess-container .chess-btn:active {
-  transform: translateY(0);
-  transition: all 0.1s ease;
+#chess-container .chess-btn .btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #chess-container .chess-btn:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+#chess-container .chess-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
 
 #chess-container .chess-btn-primary {
-  background: #16a34a;
-  color: #ffffff;
-  box-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+  background: #15803d;
+  color: #fff;
 }
 
 #chess-container .chess-btn-primary:hover {
-  background: #15803d;
-  box-shadow: 0 4px 8px rgba(22, 163, 74, 0.3);
+  background: #166534;
 }
 
 #chess-container .chess-btn-primary:active {
   background: #14532d;
-  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.3);
 }
 
 #chess-container .chess-btn-secondary {
-  background: #64748b;
-  color: #ffffff;
-  box-shadow: 0 2px 4px rgba(100, 116, 139, 0.2);
+  background: #475569;
+  color: #fff;
 }
 
 #chess-container .chess-btn-secondary:hover {
-  background: #475569;
-  box-shadow: 0 4px 8px rgba(100, 116, 139, 0.3);
+  background: #334155;
 }
 
 #chess-container .chess-btn-secondary:active {
-  background: #334155;
-  box-shadow: 0 1px 2px rgba(100, 116, 139, 0.3);
+  background: #1e293b;
 }
 
 #chess-container .chess-btn-accent {
-  background: #7c3aed;
-  color: #ffffff;
-  box-shadow: 0 2px 4px rgba(124, 58, 237, 0.2);
+  background: #1e293b;
+  color: #fff;
 }
 
 #chess-container .chess-btn-accent:hover {
-  background: #6d28d9;
-  box-shadow: 0 4px 8px rgba(124, 58, 237, 0.3);
+  background: #0f172a;
 }
 
 #chess-container .chess-btn-accent:active {
-  background: #5b21b6;
-  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.3);
+  background: #020617;
 }
 
 #chess-container .chess-btn.large-btn {
-  padding: 14px 24px;
+  padding: 13px 22px;
   font-size: 15px;
   min-width: 140px;
-  border-radius: 10px;
 }
 
 #chess-container .chess-btn.pulse {
-  animation: btnPulse 0.3s ease-out;
+  animation: btnPulse 0.2s ease-out;
 }
 
 #chess-container .chess-btn.success-glow {
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.3);
-  transition: box-shadow 0.3s ease;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.3);
 }
 
 #chess-container .chess-btn.error-shake {
-  animation: errorShake 0.4s ease-out;
+  animation: errorShake 0.3s ease-out;
 }
 
 #chess-container .chess-btn.loading {
   pointer-events: none;
-  opacity: 0.7;
-  position: relative;
+  opacity: 0.75;
 }
 
-#chess-container .chess-btn.loading span {
-  opacity: 0.5;
+#chess-container .chess-btn.loading > * {
+  opacity: 0.4;
 }
 
 #chess-container .chess-btn.loading::after {
@@ -124,148 +108,102 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   width: 16px;
   height: 16px;
+  margin: -8px 0 0 -8px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top: 2px solid rgba(255, 255, 255, 0.8);
+  border-top-color: #fff;
   border-radius: 50%;
   animation: btnSpinner 0.8s linear infinite;
-  z-index: 4;
 }
 
 #chess-container .chess-btn.disabled {
-  opacity: 0.5;
-  pointer-events: none;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-#chess-container .chess-btn.disabled:hover {
-  transform: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+#chess-container .chess-btn-primary.disabled:hover,
+#chess-container .chess-btn-primary.disabled:active {
+  background: #15803d;
 }
 
 @keyframes btnPulse {
-  0% {
-    transform: scale(1);
-  }
   50% {
-    transform: scale(1.02);
-  }
-  100% {
-    transform: scale(1);
+    transform: scale(0.98);
   }
 }
 
 @keyframes errorShake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
   25% {
-    transform: translateX(-2px);
+    transform: translateX(-3px);
   }
   75% {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
 @keyframes btnSpinner {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-#chess-container #chess-buttons {
-  position: relative;
-}
-
-#chess-container .chess-btn {
-  position: relative;
-}
-
-#chess-container .chess-btn:hover::after {
+#chess-container .chess-btn[data-tooltip]:hover:not(.loading)::after {
   content: attr(data-tooltip);
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.9);
+  background: #0f172a;
   color: #fff;
   padding: 6px 10px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   z-index: 1000;
   opacity: 0;
-  animation: tooltipFadeIn 0.2s ease-out 0.5s forwards;
+  animation: tooltipFadeIn 0.15s ease-out 0.5s forwards;
   pointer-events: none;
 }
 
 @keyframes tooltipFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(4px);
+  to {
+    opacity: 1;
   }
-  100% {
+}
+
+@keyframes notificationSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+  to {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 }
 
-@keyframes tooltipSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(8px) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-}
-
-@keyframes notificationSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-8px) scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-}
-
 @keyframes notificationSlideOut {
-  0% {
+  from {
     opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
   }
-  100% {
+  to {
     opacity: 0;
-    transform: translateX(-50%) translateY(-8px) scale(0.8);
   }
 }
 
 @media (max-width: 640px) {
   #chess-container .chess-btn {
     min-width: 110px;
-    padding: 10px 16px;
+    padding: 10px 14px;
     font-size: 13px;
     gap: 6px;
   }
 
-  #chess-container .chess-btn span:first-child {
-    font-size: 15px;
-  }
-
   #chess-container #chess-buttons {
-    margin-top: 20px;
-    padding: 16px;
     gap: 10px;
+    padding: 16px 0;
   }
 }
 
@@ -273,29 +211,22 @@
   #chess-container .chess-btn {
     flex: 1 1 calc(50% - 5px);
     min-width: auto;
-    max-width: none;
-  }
-
-  #chess-container #chess-buttons {
-    gap: 10px;
-    padding: 14px;
   }
 }
 
-@media (max-width: 400px) {
-  #chess-container .chess-btn {
-    flex: 1 1 100%;
-    font-size: 12px;
-    padding: 8px 14px;
-    min-width: 100px;
+@media (prefers-reduced-motion: reduce) {
+  #chess-container *,
+  #chess-container *::before,
+  #chess-container *::after,
+  #help-warning-modal,
+  #help-warning-modal * {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
   }
 
-  #chess-container .chess-btn span:first-child {
-    font-size: 14px;
-  }
-
-  #chess-container #chess-buttons {
-    padding: 12px;
-    gap: 8px;
+  #chess-container .chess-btn.loading::after {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
   }
 }

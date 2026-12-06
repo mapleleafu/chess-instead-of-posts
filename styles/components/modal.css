@@ -1,25 +1,100 @@
 #help-warning-modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
   z-index: 10002;
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: fadeIn 0.2s ease-out;
+  animation: fadeIn 0.15s ease-out;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 #help-warning-modal .modal-content {
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 28px;
   max-width: 420px;
-  width: 90%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideIn 0.3s ease-out;
+  width: calc(100% - 32px);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.4);
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+#help-warning-modal .modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  margin-bottom: 16px;
+}
+#help-warning-modal .modal-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#help-warning-modal h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  text-wrap: balance;
+}
+#help-warning-modal p {
+  margin: 0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#help-warning-modal p strong {
+  color: #b91c1c;
+}
+#help-warning-modal .modal-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+#help-warning-modal .modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+#help-warning-modal .modal-actions button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#help-warning-modal .modal-actions button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+#help-warning-modal #help-cancel {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+}
+#help-warning-modal #help-cancel:hover {
+  background: #f1f5f9;
+}
+#help-warning-modal #help-confirm {
+  border: none;
+  background: #dc2626;
+  color: #fff;
+}
+#help-warning-modal #help-confirm:hover {
+  background: #b91c1c;
 }
 @keyframes fadeIn {
   from {
@@ -32,7 +107,7 @@
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;

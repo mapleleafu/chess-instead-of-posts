@@ -1,28 +1,39 @@
 #chess-container .zen-toggle {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
-  font-size: 16px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  margin-top: 15px;
+  transition: background 0.15s ease;
+  margin-top: 16px;
+}
+#chess-container .zen-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 #chess-container .zen-toggle:hover {
   background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.1);
+}
+#chess-container .zen-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 #chess-container .zen-controls {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 #chess-container .zen-controls.hidden {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(8px);
   pointer-events: none;
+  visibility: hidden;
 }

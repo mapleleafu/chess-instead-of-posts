@@ -37,10 +37,10 @@ body > .piece-417db {
   animation: none !important;
 }
 #chess-container .mark.correct {
-  background: #22ac38;
+  background: #15803d;
 }
 #chess-container .mark.incorrect {
-  background: #ff2d2d;
+  background: #dc2626;
 }
 @keyframes markPop {
   0% {
