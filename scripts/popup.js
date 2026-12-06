@@ -957,43 +957,32 @@ function getRatingChartOptions() {
 
 function initSettings() {
   chrome.storage.local.get("settings", data => {
-    if (data.settings) {
-      state.settings = data.settings;
+    const mergedSettings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+    state.settings = mergedSettings;
 
-      Object.keys(data.settings).forEach(key => {
-        const element = document.getElementById(key);
-        if (element) {
-          if (element.classList.contains("toggle")) {
-            element.classList.toggle("active", data.settings[key]);
-          } else if (element.type === "range") {
-            element.value = data.settings[key];
-            if (key === "soundVolume" && elements.volumeDisplay) {
-              elements.volumeDisplay.textContent = `${data.settings[key]}%`;
-              updateSliderBackground(element);
-              updateVolumeIndicators(data.settings[key]);
-            }
+    Object.keys(mergedSettings).forEach(key => {
+      const element = document.getElementById(key);
+      if (element) {
+        if (element.classList.contains("toggle")) {
+          element.classList.toggle("active", Boolean(mergedSettings[key]));
+        } else if (element.type === "range") {
+          element.value = mergedSettings[key];
+          if (key === "soundVolume" && elements.volumeDisplay) {
+            elements.volumeDisplay.textContent = `${mergedSettings[key]}%`;
+            updateSliderBackground(element);
+            updateVolumeIndicators(mergedSettings[key]);
           }
         }
+      }
+    });
+
+    if (mergedSettings.puzzleMode) {
+      elements.puzzleModeOptions.forEach(option => {
+        option.classList.toggle("active", option.dataset.mode === mergedSettings.puzzleMode);
       });
-
-      if (data.settings.puzzleMode) {
-        elements.puzzleModeOptions.forEach(option => {
-          option.classList.toggle("active", option.dataset.mode === data.settings.puzzleMode);
-        });
-      }
-
-      updateSettingsLockState();
-    } else {
-      const dailyOption = document.querySelector('.puzzle-mode-option[data-mode="adaptive"]');
-      if (dailyOption) {
-        dailyOption.classList.add("active");
-      }
-
-      if (elements.volumeSlider) {
-        updateSliderBackground(elements.volumeSlider);
-        updateVolumeIndicators(elements.volumeSlider.value);
-      }
     }
+
+    updateSettingsLockState();
   });
 }
 
@@ -1059,7 +1048,7 @@ function saveSettings() {
   }
 
   if (elements.volumeSlider) {
-    settings.soundVolume = elements.volumeSlider.value;
+    settings.soundVolume = Number(elements.volumeSlider.value);
   }
 
   state.settings = settings;

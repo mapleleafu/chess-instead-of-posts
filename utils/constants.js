@@ -1,10 +1,21 @@
-const LINKEDIN_FEED_SELECTOR = '.scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"]';
+const LINKEDIN_FEED_SELECTORS = [
+  '.scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"]',
+  ".scaffold-finite-scroll",
+  '[componentkey*="container-update-list_mainFeed"]',
+  '[componentkey*="FeedType_MAIN_FEED"]',
+  '[data-testid="mainFeed"] [role="listitem"]',
+  '[data-testid="mainFeed"] [role="progressbar"]',
+].join(", ");
+
+const LINKEDIN_FEED_SELECTOR = LINKEDIN_FEED_SELECTORS;
 const LINKEDIN_FEED_ENTRY = ".share-box-feed-entry__closed-share-box";
 const LINKEDIN_FEED_DROPDOWN = ".artdeco-dropdown:has(.feed-index-sort-border)";
 
-const LAYOUT_ASIDE = ".scaffold-layout__aside";
-const LAYOUT_SIDEBAR = ".scaffold-layout__sidebar";
-const POST_CLASS_NAME = ".scaffold-finite-scroll";
+const LAYOUT_ASIDE =
+  '.scaffold-layout__aside, aside[aria-label="Aside"], aside[aria-label*="Aside" i], aside[aria-label*="LinkedIn News" i]';
+const LAYOUT_SIDEBAR =
+  '.scaffold-layout__sidebar, aside[aria-label="Sidebar"], aside[aria-label*="Sidebar" i]';
+const POST_CLASS_NAME = LINKEDIN_FEED_SELECTORS;
 
 const RELEASE_DATE = new Date("2025-08-01").getTime();
 const DEFAULT_PUZZLE_RATING = 1500;
@@ -13,14 +24,14 @@ const DEBUG_MODE = false;
 const DEFAULT_SETTINGS = {
   extensionDisabled: false,
   dailyPuzzlesDisabled: false,
-  puzzleMode: 'adaptive', // 'adaptive', 'daily'
+  puzzleMode: "adaptive", // 'adaptive', 'daily'
   soundVolume: 30,
   soundsDisabled: false,
   autoZenMode: false,
   hideFeedEntry: true,
   hideDropdown: true,
   hideLayoutAside: true,
-  hideSidebar: true
+  hideSidebar: true,
 };
 
 const SOUND_PATHS = {

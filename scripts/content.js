@@ -53,38 +53,289 @@ const renderTemplate = (template, data) => {
   return rendered;
 };
 
-const checkSite = () => window.location.href.includes("linkedin.com/feed");
+const runtimeState = {
+  renderGeneration: 0,
+  activeView: null, // null | 'puzzle' | 'completion'
+  activePuzzleId: null,
+  activePuzzleMode: null,
+  isSyncing: false,
+  pendingSync: false,
+  pendingForceRerender: false,
+  lastHref: window.location.href,
+  domSyncTimer: null,
+  initiateTimer: null,
+  opponentMoveTimer: null,
+  incorrectMoveTimer: null,
+  countdownInterval: null,
+};
 
-const restoreLinkedInFeed = () => {
+const checkSite = () => {
+  if (window.__CIOP__?.isLinkedInFeedPage) {
+    return window.__CIOP__.isLinkedInFeedPage(window.location.href);
+  }
+  try {
+    const parsed = new URL(window.location.href);
+    const pathname = parsed.pathname.replace(/\/+$/, "") || "/";
+    return /(^|\.)linkedin\.com$/i.test(parsed.hostname) && pathname === "/feed";
+  } catch {
+    return false;
+  }
+};
+
+const applyDocumentAttributes = settings => {
+  if (window.__CIOP__?.applyDocumentAttributes) {
+    window.__CIOP__.applyDocumentAttributes(settings, window.location.href);
+    return;
+  }
+  const root = document.documentElement;
+  if (!root) return;
+  const merged = { ...DEFAULT_SETTINGS, ...settings };
+  if (!checkSite() || merged.extensionDisabled) {
+    clearDocumentAttributes();
+    return;
+  }
+  root.setAttribute("data-ciop-active", "true");
+  root.setAttribute("data-ciop-hide-feed-entry", merged.hideFeedEntry ? "true" : "false");
+  root.setAttribute("data-ciop-hide-dropdown", merged.hideDropdown ? "true" : "false");
+  root.setAttribute("data-ciop-hide-aside", merged.hideLayoutAside ? "true" : "false");
+  root.setAttribute("data-ciop-hide-sidebar", merged.hideSidebar ? "true" : "false");
+};
+
+const clearDocumentAttributes = () => {
+  if (window.__CIOP__?.clearDocumentAttributes) {
+    window.__CIOP__.clearDocumentAttributes();
+    return;
+  }
+  const root = document.documentElement;
+  if (!root) return;
+  root.removeAttribute("data-ciop-active");
+  root.removeAttribute("data-ciop-hide-feed-entry");
+  root.removeAttribute("data-ciop-hide-dropdown");
+  root.removeAttribute("data-ciop-hide-aside");
+  root.removeAttribute("data-ciop-hide-sidebar");
+};
+
+const querySelectorSafe = (selector, root = document) => {
+  try {
+    return root.querySelector(selector);
+  } catch {
+    return null;
+  }
+};
+
+const querySelectorAllSafe = (selector, root = document) => {
+  try {
+    return [...root.querySelectorAll(selector)];
+  } catch {
+    return [];
+  }
+};
+
+const isInsideExtensionUI = element => {
+  return Boolean(element?.closest?.("#chess-container, #zenMode, #help-warning-modal"));
+};
+
+const setCiopRole = (element, role) => {
+  if (!element || isInsideExtensionUI(element)) return;
+  if (element.querySelector?.("#chess-container")) return;
+  if (element.getAttribute("data-ciop-role") !== role) {
+    element.setAttribute("data-ciop-role", role);
+  }
+};
+
+const clearCiopRoles = () => {
+  querySelectorAllSafe("[data-ciop-role]").forEach(el => {
+    el.removeAttribute("data-ciop-role");
+  });
+};
+
+const clearActiveTimers = () => {
+  if (runtimeState.initiateTimer) {
+    clearTimeout(runtimeState.initiateTimer);
+    runtimeState.initiateTimer = null;
+  }
+  if (runtimeState.opponentMoveTimer) {
+    clearTimeout(runtimeState.opponentMoveTimer);
+    runtimeState.opponentMoveTimer = null;
+  }
+  if (runtimeState.incorrectMoveTimer) {
+    clearTimeout(runtimeState.incorrectMoveTimer);
+    runtimeState.incorrectMoveTimer = null;
+  }
+  if (runtimeState.countdownInterval) {
+    clearInterval(runtimeState.countdownInterval);
+    runtimeState.countdownInterval = null;
+  }
+};
+
+const getChessMountTarget = () => {
+  const mainEl = document.querySelector("main");
+  if (!mainEl) return null;
+
+  const mainFeed = mainEl.querySelector('[data-testid="mainFeed"]');
+  if (mainFeed && !mainFeed.matches('[componentkey*="container-update-list_mainFeed"]')) {
+    return mainFeed;
+  }
+
+  const lazyContainer = mainEl.querySelector('[componentkey*="container-update-list_mainFeed"]');
+  if (lazyContainer?.parentElement && mainEl.contains(lazyContainer.parentElement) && lazyContainer.parentElement !== mainEl) {
+    return lazyContainer.parentElement;
+  }
+
+  return mainEl;
+};
+
+const findSafeCardWrapper = (element, stopBoundary, excludedElements = []) => {
+  if (!element || !stopBoundary || !stopBoundary.contains(element)) return null;
+
+  let current = element;
+  while (current.parentElement && current.parentElement !== stopBoundary && current.parentElement !== document.body) {
+    const parent = current.parentElement;
+    if (
+      parent.matches('[data-testid="mainFeed"], [componentkey*="container-update-list_mainFeed"], main, aside') ||
+      parent.querySelector('#chess-container, [role="listitem"], [componentkey*="FeedType_MAIN_FEED"], aside')
+    ) {
+      break;
+    }
+    if (excludedElements.some(other => other && other !== element && parent.contains(other))) {
+      break;
+    }
+    current = parent;
+  }
+
+  return current;
+};
+
+const findShareBoxTrigger = root => {
+  const candidates = querySelectorAllSafe('button, a, [role="button"], [componentkey*="share" i], [data-view-name*="share" i]', root);
+  return candidates.find(el => {
+    if (isInsideExtensionUI(el) || el.closest("aside")) return false;
+    const text = (el.innerText || el.textContent || "").trim();
+    if (/^Start a post\b/i.test(text)) return true;
+    const aria = el.getAttribute("aria-label") || "";
+    return /^Start a post\b/i.test(aria);
+  });
+};
+
+const findSortByTrigger = root => {
+  const candidates = querySelectorAllSafe('[role="button"][aria-expanded], button[aria-expanded], button', root);
+  return candidates.find(el => {
+    if (isInsideExtensionUI(el) || el.closest("aside")) return false;
+    const text = (el.innerText || el.textContent || "").trim();
+    return /^Sort by\b/i.test(text);
+  });
+};
+
+const tagLinkedInElements = () => {
+  if (!checkSite() || document.documentElement.getAttribute("data-ciop-active") !== "true") return;
+
+  const mainEl = document.querySelector("main");
+  if (!mainEl) return;
+
+  const mainFeed = mainEl.querySelector('[data-testid="mainFeed"]');
+  const lazyContainer = mainEl.querySelector('[componentkey*="container-update-list_mainFeed"]');
+  const feedScope = mainFeed || lazyContainer?.parentElement || mainEl;
+
+  const shareTrigger = findShareBoxTrigger(feedScope);
+  const sortTrigger = findSortByTrigger(feedScope);
+
+  if (shareTrigger) {
+    const boundary = lazyContainer?.contains(shareTrigger) ? lazyContainer : mainFeed?.contains(shareTrigger) ? mainFeed : mainEl;
+    const wrapper = findSafeCardWrapper(shareTrigger, boundary, [sortTrigger]);
+    setCiopRole(wrapper || shareTrigger, "feed-entry");
+  }
+
+  if (sortTrigger) {
+    const boundary = lazyContainer?.contains(sortTrigger) ? lazyContainer : mainFeed?.contains(sortTrigger) ? mainFeed : mainEl;
+    const wrapper = findSafeCardWrapper(sortTrigger, boundary, [shareTrigger]);
+    setCiopRole(wrapper || sortTrigger, "sort-dropdown");
+  }
+
+  if (lazyContainer) {
+    [...lazyContainer.children].forEach(child => {
+      if (isInsideExtensionUI(child) || child.id === "chess-container" || child.querySelector("#chess-container")) return;
+      const role = child.getAttribute("data-ciop-role");
+      if (role === "feed-entry" || role === "sort-dropdown") return;
+      if (child.querySelector('[data-ciop-role="feed-entry"], [data-ciop-role="sort-dropdown"]')) return;
+      setCiopRole(child, "feed-extra");
+    });
+  }
+
+  // Hide standalone "Show more feed updates" / "See new posts" buttons inside the feed column
+  const feedButtons = querySelectorAllSafe('button, [role="button"]', feedScope);
+  feedButtons.forEach(btn => {
+    if (isInsideExtensionUI(btn) || btn.closest("aside")) return;
+    if (btn.closest('[data-ciop-role="feed-entry"], [data-ciop-role="sort-dropdown"], [data-ciop-role="feed-extra"]')) return;
+    const text = (btn.innerText || btn.textContent || "").trim();
+    if (/^(Show more feed updates|See new posts|New posts)$/i.test(text)) {
+      const boundary = lazyContainer?.contains(btn) ? lazyContainer : mainFeed?.contains(btn) ? mainFeed : mainEl;
+      const wrapper = findSafeCardWrapper(btn, boundary, [shareTrigger, sortTrigger]);
+      setCiopRole(wrapper || btn, "feed-extra");
+    }
+  });
+
+  // Fallback tagging for localized <aside> elements inside <main>
+  const feedRect = feedScope !== mainEl ? feedScope.getBoundingClientRect() : null;
+  if (feedRect && feedRect.width > 0) {
+    querySelectorAllSafe("aside", mainEl).forEach(aside => {
+      if (aside.matches(LAYOUT_ASIDE) || aside.matches(LAYOUT_SIDEBAR) || aside.hasAttribute("data-ciop-role")) return;
+      const rect = aside.getBoundingClientRect();
+      if (rect.width === 0) return;
+      if (rect.right <= feedRect.left + 8) {
+        setCiopRole(aside, "sidebar");
+      } else if (rect.left >= feedRect.right - 8) {
+        setCiopRole(aside, "aside");
+      }
+    });
+  }
+};
+
+const teardownExtensionUI = ({ clearTags = true } = {}) => {
+  runtimeState.renderGeneration++;
+  clearActiveTimers();
+
+  const zenMode = document.getElementById("zenMode");
+  if (zenMode) {
+    zenMode.remove();
+    document.body.style.overflow = "";
+  }
+
+  if (boardState.board) {
+    try {
+      boardState.board.destroy?.();
+    } catch {
+      // Ignore cleanup errors if board DOM was already removed
+    }
+    boardState.board = null;
+  }
+
   const existingContainer = document.getElementById("chess-container");
   if (existingContainer) {
     existingContainer.remove();
   }
 
-  const feedElement = document.querySelector(LINKEDIN_FEED_SELECTOR);
-  if (feedElement) {
-    feedElement.style.display = "";
+  const helpModal = document.getElementById("help-warning-modal");
+  if (helpModal) {
+    helpModal.remove();
   }
 
-  const overrideStyle = document.getElementById("linkedin-feed-restore");
-  if (!overrideStyle) {
-    const style = document.createElement("style");
-    style.id = "linkedin-feed-restore";
-    style.textContent = `
-      ${LINKEDIN_FEED_SELECTOR} {
-        display: block !important;
-      }
-
-      ${LINKEDIN_FEED_ENTRY} {
-        display: block !important;
-      }
-
-      ${LINKEDIN_FEED_DROPDOWN} {
-        display: block !important;
-      }
-    `;
-    document.head.appendChild(style);
+  const legacyRestoreStyle = document.getElementById("linkedin-feed-restore");
+  if (legacyRestoreStyle) {
+    legacyRestoreStyle.remove();
   }
+
+  runtimeState.activeView = null;
+  runtimeState.activePuzzleId = null;
+  runtimeState.activePuzzleMode = null;
+
+  if (clearTags) {
+    clearCiopRoles();
+  }
+};
+
+const restoreLinkedInFeed = () => {
+  clearDocumentAttributes();
+  teardownExtensionUI({ clearTags: true });
 };
 
 const getMoveColor = () => (boardState.game.turn() === "w" ? "White" : "Black");
@@ -379,7 +630,7 @@ const checkPuzzleSolved = async (fen, puzzleId) => {
   return new Promise(resolve => {
     chrome.storage.local.get("puzzleAttempts", result => {
       const attempts = result.puzzleAttempts || [];
-      resolve(attempts.find(attempt => attempt.puzzleId === puzzleId || attempt.fen === fen));
+      resolve(attempts.find(attempt => attempt.puzzleId === puzzleId || attempt.puzzleFen === fen));
     });
   });
 };
@@ -479,11 +730,18 @@ const loadPuzzlesFromCSV = async () => {
 const initiatePuzzle = () => {
   if (!puzzleState.moves || puzzleState.moves.length === 0) return;
 
+  const generation = runtimeState.renderGeneration;
   const playerColor = boardState.game.turn() === "b" ? "White" : "Black";
   toggleLockBoard(true);
   updateStatus(`Your turn. Find the best move for ${playerColor}.`);
 
-  setTimeout(() => {
+  if (runtimeState.initiateTimer) {
+    clearTimeout(runtimeState.initiateTimer);
+  }
+
+  runtimeState.initiateTimer = setTimeout(() => {
+    runtimeState.initiateTimer = null;
+    if (generation !== runtimeState.renderGeneration || !document.getElementById("chess-container")) return;
     makeOpponentMove(puzzleState.moves[0]);
     toggleLockBoard(false);
   }, 700);
@@ -521,7 +779,15 @@ const validateUserMove = move => {
     }
 
     updateStatus("Best move! Keep going...");
-    setTimeout(() => makeOpponentMove(puzzleState.moves[puzzleState.currentMoveIndex]), 500);
+    const generation = runtimeState.renderGeneration;
+    if (runtimeState.opponentMoveTimer) {
+      clearTimeout(runtimeState.opponentMoveTimer);
+    }
+    runtimeState.opponentMoveTimer = setTimeout(() => {
+      runtimeState.opponentMoveTimer = null;
+      if (generation !== runtimeState.renderGeneration || !document.getElementById("chess-container")) return;
+      makeOpponentMove(puzzleState.moves[puzzleState.currentMoveIndex]);
+    }, 500);
     return true;
   } else {
     playSound("Error");
@@ -537,10 +803,17 @@ const validateUserMove = move => {
 };
 
 const handleIncorrectMove = (move, originalHighlights) => {
+  const generation = runtimeState.renderGeneration;
   toggleLockBoard(true);
   highlightLastMove(move.from, move.to);
 
-  setTimeout(() => {
+  if (runtimeState.incorrectMoveTimer) {
+    clearTimeout(runtimeState.incorrectMoveTimer);
+  }
+
+  runtimeState.incorrectMoveTimer = setTimeout(() => {
+    runtimeState.incorrectMoveTimer = null;
+    if (generation !== runtimeState.renderGeneration || !document.getElementById("chess-container")) return;
     boardState.game.undo();
     updateBoardPosition(boardState.game.fen());
     removeMarks();
@@ -660,10 +933,11 @@ const formatPuzzleDuration = secs => {
 };
 
 const createCompletionMessage = async (puzzle, mutationDetected) => {
-  const mainFeed = document.querySelector("main");
-  if (!mainFeed) return;
+  const mountTarget = getChessMountTarget();
+  if (!mountTarget) return;
 
   removeExistingElements();
+  const renderGen = runtimeState.renderGeneration;
   injectStyles();
 
   const container = document.createElement("div");
@@ -690,6 +964,7 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
       : "";
 
   const template = await loadTemplate("completion-message");
+  if (renderGen !== runtimeState.renderGeneration || !checkSite()) return;
   container.innerHTML = renderTemplate(template, {
     statusClass: isSuccess ? "success" : "failed",
     statusIcon,
@@ -706,12 +981,21 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
     timeSpent,
   });
 
-  mainFeed.appendChild(container);
+  mountTarget.appendChild(container);
+  runtimeState.activeView = "completion";
 
   updateNextPuzzleCountdown();
-  const interval = setInterval(updateNextPuzzleCountdown, 1000);
+  runtimeState.countdownInterval = setInterval(updateNextPuzzleCountdown, 1000);
 
   function updateNextPuzzleCountdown() {
+    const el = document.getElementById("nextInfo");
+    if (!el) {
+      if (runtimeState.countdownInterval) {
+        clearInterval(runtimeState.countdownInterval);
+        runtimeState.countdownInterval = null;
+      }
+      return;
+    }
     const now = new Date();
     const tomorrow = new Date();
     tomorrow.setHours(24, 0, 0, 0);
@@ -719,11 +1003,11 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
     const h = Math.floor(diff / 3600);
     const m = Math.floor((diff % 3600) / 60);
     const s = diff % 60;
-    const el = document.getElementById("nextInfo");
-    if (el) {
-      el.textContent = `New daily puzzle in ${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
+    el.textContent = `New daily puzzle in ${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
+    if (diff === 0 && runtimeState.countdownInterval) {
+      clearInterval(runtimeState.countdownInterval);
+      runtimeState.countdownInterval = null;
     }
-    if (diff === 0) clearInterval(interval);
   }
 
   const solveAgainBtn = container.querySelector("#solveAgainBtn");
@@ -787,32 +1071,40 @@ const applyContainerStyles = container => {
     border-radius: 8px;
     box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15);
     margin: 20px auto;
+    width: 100%;
     max-width: 500px;
     text-align: center;
   `;
 };
 
 const createChessboard = async fenCode => {
-  const mainFeed = document.querySelector("main");
-  if (!mainFeed) return;
+  const mountTarget = getChessMountTarget();
+  if (!mountTarget) return false;
 
   removeExistingElements();
 
-  const ChessConstructor = Chess || window.Chess;
+  const ChessConstructor = typeof Chess !== "undefined" ? Chess : window.Chess;
   if (!ChessConstructor || typeof window.Chessboard === "undefined") {
-    setTimeout(() => createChessboard(fenCode), 1000);
-    return;
+    const generation = runtimeState.renderGeneration;
+    setTimeout(() => {
+      if (generation === runtimeState.renderGeneration && checkSite()) {
+        syncPage({ forceRerender: true });
+      }
+    }, 500);
+    return false;
   }
 
   const container = createBoardContainer();
   if (DEBUG_MODE) await createDebugButtons(container);
   injectStyles();
-  mainFeed.appendChild(container);
+  mountTarget.appendChild(container);
 
   initializeGame(fenCode);
   setupBoard(fenCode);
   attachEventListeners();
   updateButtonStates();
+  runtimeState.activeView = "puzzle";
+  return true;
 };
 
 const createDebugButtons = async container => {
@@ -883,11 +1175,7 @@ const createDebugButtons = async container => {
 };
 
 const removeExistingElements = () => {
-  const existing = document.getElementById("chess-container");
-  if (existing) existing.remove();
-
-  const existingScroll = document.querySelector(POST_CLASS_NAME);
-  if (existingScroll) existingScroll.remove();
+  teardownExtensionUI({ clearTags: false });
 };
 
 const createBoardContainer = () => {
@@ -902,6 +1190,7 @@ const createBoardContainer = () => {
     box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15);
     margin: 20px auto;
     margin-top: 0px;
+    width: 100%;
     max-width: 500px;
   `;
 
@@ -1312,10 +1601,12 @@ const toggleZenMode = () => {
   const ratingCards = document.getElementById("rating-cards");
 
   if (zenMode) {
-    const mainFeed = document.querySelector("main");
-    mainFeed.appendChild(chessContainer);
+    const mountTarget = getChessMountTarget();
+    if (mountTarget && chessContainer) {
+      mountTarget.appendChild(chessContainer);
+    }
     zenMode.remove();
-    document.body.style.overflow = "auto";
+    document.body.style.overflow = "";
 
     const eyeToggle = document.querySelector(".zen-toggle");
     if (eyeToggle) eyeToggle.remove();
@@ -1386,30 +1677,13 @@ const toggleZenMode = () => {
 };
 
 const applyGeneralSettings = settings => {
-  if (settings?.hideLayoutAside) {
-    const layoutRef = document.querySelector(LAYOUT_ASIDE);
-    if (layoutRef) layoutRef.remove();
-  }
-
-  if (settings?.hideSidebar) {
-    const sidebarRef = document.querySelector(LAYOUT_SIDEBAR);
-    if (sidebarRef) sidebarRef.remove();
-  }
-
-  if (settings?.hideFeedEntry) {
-    const feedEntry = document.querySelector(LINKEDIN_FEED_ENTRY);
-    if (feedEntry) feedEntry.remove();
-  }
-
-  if (settings?.hideDropdown) {
-    const dropdown = document.querySelector(LINKEDIN_FEED_DROPDOWN);
-    if (dropdown) dropdown.remove();
-  }
+  applyDocumentAttributes(settings);
+  tagLinkedInElements();
 };
 
 const applyPuzzleSettings = (settings, mutationDetected = false) => {
   if (settings?.autoZenMode && !mutationDetected) {
-    toggleZenMode();
+    toggleZenModeManually(true);
   }
 };
 
@@ -1426,9 +1700,14 @@ const setupPuzzle = async (puzzle, settings = {}, mutationDetected = false) => {
   puzzleState.currentMoveIndex = 0;
   puzzleState.hasIncorrectMoves = false;
 
-  await createChessboard(puzzle.puzzleFen);
+  const mounted = await createChessboard(puzzle.puzzleFen);
+  if (!mounted) return false;
+
+  runtimeState.activePuzzleId = puzzleState.id;
+  runtimeState.activePuzzleMode = settings.puzzleMode || DEFAULT_SETTINGS.puzzleMode;
   initiatePuzzle();
   applyPuzzleSettings(settings, mutationDetected);
+  return true;
 };
 
 const getSettings = async () => {
@@ -1526,52 +1805,188 @@ const loadAllData = async () => {
   return { settings, puzzleAttempts, userRating, puzzles };
 };
 
-const main = async (mutationDetected = false) => {
-  if (!checkSite()) return;
+const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) => {
+  if (runtimeState.isSyncing) {
+    runtimeState.pendingSync = true;
+    runtimeState.pendingForceRerender = runtimeState.pendingForceRerender || forceRerender;
+    return;
+  }
 
-  const data = await loadAllData();
+  runtimeState.isSyncing = true;
+  const generation = runtimeState.renderGeneration;
 
-  if (data.settings?.extensionDisabled) {
+  try {
+    if (!checkSite()) {
+      clearDocumentAttributes();
+      if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
+        teardownExtensionUI({ clearTags: true });
+      }
+      return;
+    }
+
+    const data = await loadAllData();
+    if (generation !== runtimeState.renderGeneration || !checkSite()) return;
+
+    applyDocumentAttributes(data.settings);
+
+    if (data.settings?.extensionDisabled) {
+      restoreLinkedInFeed();
+      return;
+    }
+
+    tagLinkedInElements();
+
+    if (data.settings?.dailyPuzzlesDisabled) {
+      teardownExtensionUI({ clearTags: false });
+      return;
+    }
+
+    const mountTarget = getChessMountTarget();
+    if (!mountTarget) return;
+
+    const { puzzle, alreadySolved } = getPuzzleForToday(data);
+    const puzzleAttempt = data.puzzleAttempts.find(
+      a => (puzzle.puzzleId && a.puzzleId === puzzle.puzzleId) || (puzzle.puzzleFen && a.puzzleFen === puzzle.puzzleFen)
+    );
+    const shouldShowCompletion = Boolean(alreadySolved || puzzleAttempt?.isFinished);
+    const targetView = shouldShowCompletion ? "completion" : "puzzle";
+
+    const existingContainer = document.getElementById("chess-container");
+    const isSamePuzzle =
+      runtimeState.activePuzzleId === puzzle.puzzleId && runtimeState.activePuzzleMode === data.settings.puzzleMode;
+
+    if (!forceRerender && existingContainer?.isConnected && runtimeState.activeView === targetView && (targetView === "completion" || isSamePuzzle)) {
+      if (!document.getElementById("zenMode") && existingContainer.parentElement !== mountTarget) {
+        mountTarget.appendChild(existingContainer);
+      }
+      return;
+    }
+
+    await initializeUserRating();
+    if (generation !== runtimeState.renderGeneration || !checkSite()) return;
+
+    if (shouldShowCompletion) {
+      const completedPuzzle = alreadySolved ? puzzle : puzzleAttempt;
+      await createCompletionMessage(completedPuzzle, !isInitialMount);
+      runtimeState.activePuzzleId = completedPuzzle.puzzleId || puzzle.puzzleId || null;
+      runtimeState.activePuzzleMode = data.settings.puzzleMode;
+      return;
+    }
+
+    await setupPuzzle(puzzle, data.settings, !isInitialMount);
+  } finally {
+    runtimeState.isSyncing = false;
+    if (runtimeState.pendingSync) {
+      const nextForce = runtimeState.pendingForceRerender;
+      runtimeState.pendingSync = false;
+      runtimeState.pendingForceRerender = false;
+      syncPage({ forceRerender: nextForce });
+    }
+  }
+};
+
+const handleUrlChangeImmediate = () => {
+  const currentHref = window.location.href;
+  if (currentHref === runtimeState.lastHref) return false;
+  runtimeState.lastHref = currentHref;
+
+  if (!checkSite()) {
+    clearDocumentAttributes();
+    if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
+      teardownExtensionUI({ clearTags: true });
+    }
+  } else {
+    const cached = window.__CIOP__?.readCachedSettings?.() || DEFAULT_SETTINGS;
+    applyDocumentAttributes(cached);
+  }
+  return true;
+};
+
+const scheduleDomSync = ({ immediateUrlCheck = false } = {}) => {
+  const urlChangedNow = immediateUrlCheck ? handleUrlChangeImmediate() : false;
+  if (runtimeState.domSyncTimer) return;
+  runtimeState.domSyncTimer = setTimeout(() => {
+    runtimeState.domSyncTimer = null;
+    const urlChangedLater = handleUrlChangeImmediate();
+
+    if (!checkSite()) {
+      clearDocumentAttributes();
+      if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
+        teardownExtensionUI({ clearTags: true });
+      }
+      return;
+    }
+
+    syncPage({ isInitialMount: urlChangedNow || urlChangedLater });
+  }, 60);
+};
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local" || !changes.settings) return;
+
+  const oldSettings = { ...DEFAULT_SETTINGS, ...(changes.settings.oldValue || {}) };
+  const newSettings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+
+  applyDocumentAttributes(newSettings);
+
+  if (!checkSite()) {
+    teardownExtensionUI({ clearTags: true });
+    return;
+  }
+
+  if (newSettings.extensionDisabled) {
     restoreLinkedInFeed();
     return;
   }
 
-  await initializeUserRating();
-  applyGeneralSettings(data.settings);
-  if (data.settings?.dailyPuzzlesDisabled) return;
-
-  const { puzzle, alreadySolved } = getPuzzleForToday(data);
-
-  if (alreadySolved) {
-    createCompletionMessage(puzzle, mutationDetected);
+  if (newSettings.dailyPuzzlesDisabled) {
+    tagLinkedInElements();
+    teardownExtensionUI({ clearTags: false });
     return;
   }
 
-  const puzzleAttempt = data.puzzleAttempts.find(a => a.puzzleId === puzzle.id || a.puzzleFen === puzzle.fen);
+  const puzzleModeChanged = oldSettings.puzzleMode !== newSettings.puzzleMode;
+  const autoZenChanged = oldSettings.autoZenMode !== newSettings.autoZenMode;
 
-  if (puzzleAttempt?.isFinished) {
-    createCompletionMessage(puzzle, mutationDetected, puzzleAttempt);
-    return;
+  if (autoZenChanged && document.getElementById("chess-container") && runtimeState.activeView === "puzzle") {
+    toggleZenModeManually(Boolean(newSettings.autoZenMode && puzzleState.isPuzzleMode));
   }
 
-  await setupPuzzle(puzzle, data.settings, mutationDetected);
-};
+  syncPage({
+    forceRerender: puzzleModeChanged,
+    isInitialMount: Boolean(oldSettings.extensionDisabled || oldSettings.dailyPuzzlesDisabled),
+  });
+});
 
 const observer = new MutationObserver(mutations => {
-  if (!checkSite()) return;
+  const urlChanged = handleUrlChangeImmediate();
+  if (!urlChanged && !checkSite()) return;
 
-  for (const mutation of mutations) {
-    for (const node of mutation.addedNodes) {
-      if (node instanceof Element && node?.matches(POST_CLASS_NAME)) {
-        main(true);
+  let relevant = urlChanged;
+  if (!relevant) {
+    for (const mutation of mutations) {
+      if (isInsideExtensionUI(mutation.target)) continue;
+      if (mutation.addedNodes.length > 0 || mutation.removedNodes.length > 0) {
+        relevant = true;
+        break;
       }
     }
   }
+
+  if (relevant) {
+    scheduleDomSync();
+  }
 });
 
-observer.observe(document.body, {
-  childList: true,
-  subtree: true,
-});
+if (document.body) {
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
+}
 
-main();
+window.addEventListener("popstate", () => scheduleDomSync({ immediateUrlCheck: true }));
+window.addEventListener("hashchange", () => scheduleDomSync({ immediateUrlCheck: true }));
+window.navigation?.addEventListener?.("navigatesuccess", () => scheduleDomSync({ immediateUrlCheck: true }));
+
+syncPage({ isInitialMount: true });

@@ -1,4 +1,44 @@
-/* Hide the main LinkedIn feed posts */
-.scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"] {
+/* Hide the main LinkedIn feed posts and loaders only when extension is active on /feed */
+html[data-ciop-active="true"] .scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"],
+html[data-ciop-active="true"] .scaffold-finite-scroll,
+html[data-ciop-active="true"] [componentkey*="FeedType_MAIN_FEED"],
+html[data-ciop-active="true"] [data-testid="mainFeed"] [role="listitem"],
+html[data-ciop-active="true"] [data-testid="mainFeed"] [role="progressbar"],
+html[data-ciop-active="true"] [componentkey*="container-update-list_mainFeed"] [role="progressbar"],
+html[data-ciop-active="true"] [data-ciop-role="feed-extra"] {
+  display: none !important;
+}
+
+/* When both feed entry and sort dropdown are hidden, hide the entire lazy feed container unless it hosts the chess board */
+html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"][data-ciop-hide-dropdown="true"] [componentkey*="container-update-list_mainFeed"]:not(:has(#chess-container)) {
+  display: none !important;
+}
+
+/* Hide "Start a post" feed entry box when enabled */
+html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"] .share-box-feed-entry__closed-share-box,
+html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"] [data-ciop-role="feed-entry"] {
+  display: none !important;
+}
+
+/* Hide "Sort by" dropdown when enabled */
+html[data-ciop-active="true"][data-ciop-hide-dropdown="true"] .artdeco-dropdown:has(.feed-index-sort-border),
+html[data-ciop-active="true"][data-ciop-hide-dropdown="true"] [data-ciop-role="sort-dropdown"] {
+  display: none !important;
+}
+
+/* Hide right-hand layout aside when enabled */
+html[data-ciop-active="true"][data-ciop-hide-aside="true"] .scaffold-layout__aside,
+html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label="Aside"],
+html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label*="Aside" i],
+html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label*="LinkedIn News" i],
+html[data-ciop-active="true"][data-ciop-hide-aside="true"] [data-ciop-role="aside"] {
+  display: none !important;
+}
+
+/* Hide left-hand sidebar when enabled */
+html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] .scaffold-layout__sidebar,
+html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] aside[aria-label="Sidebar"],
+html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] aside[aria-label*="Sidebar" i],
+html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] [data-ciop-role="sidebar"] {
   display: none !important;
 }

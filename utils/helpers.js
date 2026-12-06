@@ -28,7 +28,8 @@ class AudioManager {
     const sound = this.getSound(soundName);
     if (!sound) return;
 
-    sound.volume = (settings.soundVolume || 100) / 100;
+    const volume = Number(settings.soundVolume ?? 100);
+    sound.volume = Math.max(0, Math.min(100, Number.isNaN(volume) ? 100 : volume)) / 100;
     try {
       await sound.play();
     } catch {} // Fail silently
