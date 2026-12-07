@@ -14,25 +14,24 @@ Replace social media feeds with a daily chess puzzle.
 
 ## Supported sites
 
-| Site | Replaced | Left alone |
-| :--- | :--- | :--- |
-| **LinkedIn** | Home feed (`/feed`) | Profiles, jobs, messages, single posts |
-| **X (Twitter)** | Home timeline (`/home`) | Profiles, bookmarks, DMs, search, threads |
-| **Facebook** | Home feed (`/`) | Groups, messages, marketplace, profiles |
-| **Instagram** | Home feed (`/`) and Reels tab (`/reels`) | DMs, profiles, individual posts and reel links |
-| **Reddit** | Home, `/r/popular`, `/r/all`, `/hot`, `/best` | Specific subreddits, post threads, search |
-| **YouTube** | Homepage grid (`/`) | Videos (`/watch`), search, channels, playlists |
-| **TikTok** | For You, Following, and Explore feeds | Profiles, direct video links, messages, search |
+- YouTube
+- Instagram
+- TikTok
+- X (Twitter)
+- Reddit
+- Facebook
+- LinkedIn
 
-Sidebars, recommended video rails, Shorts/Stories shelves, and feed sort/composer boxes can also be hidden site-wide. Every site and toggle updates live without reloading.
+Messages, profiles, search, specific posts, and direct video links stay untouched. Every site and toggle updates live without reloading.
 
 ## Features
 
-- Daily chess puzzles matched to your Glicko-2 rating (or shared daily mode), plus unrated bonus puzzles after you solve.
-- Drag-and-drop and click-to-move, board flip, hints, solution walkthrough, 3 board themes, and Zen mode (`Esc` to exit).
-- Popup stats with rating history, streak, solve speed, and an 18-week activity grid.
-- Automatic sync across devices via your browser account (`storage.sync`), plus JSON export and import for moving between browsers.
-- Free and open source. No account required, no tracking, no external servers.
+- Daily puzzles matched to your Glicko-2 rating (or shared daily mode), plus bonus puzzles after you solve.
+- Hide sidebars, recommended videos, Shorts, and Stories across supported sites.
+- Rating chart, streak tracking, and 18-week activity grid in the popup.
+- Drag-and-drop, click-to-move, hints, 3 board themes, and Zen mode.
+- Syncs across devices via your browser account, with JSON export and import.
+- Free, open source, no account, no tracking.
 
 ## Install
 
