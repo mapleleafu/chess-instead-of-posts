@@ -5,7 +5,7 @@
 # The Scroll Gambit
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store-blue?logo=google-chrome)](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)
-[![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add%20ons-orange?logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add%20ons-orange?logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/the-scroll-gambit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 Replace social media feeds with a daily chess puzzle.
@@ -37,7 +37,7 @@ Sidebars, recommended video rails, Shorts/Stories shelves, and feed sort/compose
 ## Install
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)
-- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/the-scroll-gambit)
 
 <details>
 <summary>Load from source</summary>
