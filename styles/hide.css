@@ -103,16 +103,24 @@ html[data-ciop-platform="facebook"][data-ciop-hide-shorts="true"] [aria-label*="
    INSTAGRAM
    ========================================================================== */
 html[data-ciop-active="true"][data-ciop-platform="instagram"] main article,
-html[data-ciop-active="true"][data-ciop-platform="instagram"] main [role="progressbar"] {
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main [role="progressbar"],
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main video {
   display: none !important;
 }
 
-html[data-ciop-platform="instagram"][data-ciop-hide-shorts="true"] main [role="menu"] {
+html[data-ciop-platform="instagram"][data-ciop-hide-shorts="true"] main [role="menu"],
+html[data-ciop-platform="instagram"][data-ciop-hide-shorts="true"] [aria-label="Stories" i],
+html[data-ciop-platform="instagram"][data-ciop-hide-shorts="true"] a[href="/reels/"] {
   display: none !important;
 }
 
 html[data-ciop-active="true"][data-ciop-platform="instagram"][data-ciop-hide-sidebars="true"] aside {
   display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main[role="main"],
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main {
+  align-items: center !important;
 }
 
 /* ==========================================================================
@@ -242,5 +250,33 @@ html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-rich-sectio
 html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
 html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
 html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TIKTOK
+   ========================================================================== */
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] [data-e2e="recommend-list-item-container"],
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] [data-e2e="explore-item-list"],
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-homepage_hot > :not(#chess-container):not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-homepage_follow > :not(#chess-container):not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-explore_page > :not(#chess-container):not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] main video {
+  display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-homepage_hot,
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-homepage_follow,
+html[data-ciop-active="true"][data-ciop-platform="tiktok"] #main-content-explore_page {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+html[data-ciop-platform="tiktok"][data-ciop-hide-sidebars="true"] [data-e2e="suggest-accounts"],
+html[data-ciop-platform="tiktok"][data-ciop-hide-sidebars="true"] [data-e2e="nav-live"],
+html[data-ciop-platform="tiktok"][data-ciop-hide-sidebars="true"] [class*="DivDiscoverContainer"],
+html[data-ciop-platform="tiktok"][data-ciop-hide-sidebars="true"] [class*="DivRecommendAccount"] {
   display: none !important;
 }

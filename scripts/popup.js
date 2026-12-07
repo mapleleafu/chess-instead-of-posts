@@ -18,18 +18,30 @@ const state = {
   settings: mergeSettingsWithDefaults(null),
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  initNavigation();
-  initPeriod();
-  initSettings();
-  chrome.storage.local.get(["puzzleAttempts", "userRating"], data => {
+function loadPopupState() {
+  chrome.storage.local.get(["puzzleAttempts", "userRating", "settings"], data => {
     state.attempts = (data.puzzleAttempts || [])
       .filter(a => a && a.timestamp)
       .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
     state.rating = Math.round(data.userRating?.rating ?? DEFAULT_PUZZLE_RATING);
     state.startRating = Math.round(data.userRating?.defaultPuzzleRating ?? DEFAULT_PUZZLE_RATING);
+    state.settings = mergeSettingsWithDefaults(data.settings);
     renderStats();
+    renderSettings();
   });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  initNavigation();
+  initPeriod();
+  initSettings();
+  initBackup();
+  loadPopupState();
+
+  if (typeof ScrollGambitSync !== "undefined") {
+    await ScrollGambitSync.hydrateFromSync();
+    loadPopupState();
+  }
 });
 
 /* Navigation */
@@ -474,8 +486,62 @@ function initSettings() {
 
 function save(patch) {
   state.settings = mergeSettingsWithDefaults({ ...state.settings, ...patch });
-  chrome.storage.local.set({ settings: state.settings });
+  chrome.storage.local.set({ settings: state.settings, settingsUpdatedAt: Date.now() });
   renderSettings();
+}
+
+function setSyncStatus(text, tone = "") {
+  const el = $("syncStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.className = `sheet-meta${tone ? ` ${tone}` : ""}`;
+}
+
+function initBackup() {
+  if (typeof ScrollGambitSync === "undefined" || !ScrollGambitSync.hasSyncApi()) {
+    setSyncStatus("Local only");
+  }
+
+  $("exportBackup")?.addEventListener("click", async () => {
+    try {
+      const payload = await ScrollGambitSync.exportBackupData();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `the-scroll-gambit-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setSyncStatus(`Exported ${payload.puzzleAttempts.length} puzzles`, "ok");
+    } catch {
+      setSyncStatus("Export failed", "err");
+    }
+  });
+
+  const fileInput = $("importFile");
+  $("importBackup")?.addEventListener("click", () => {
+    if (fileInput) {
+      fileInput.value = "";
+      fileInput.click();
+    }
+  });
+
+  fileInput?.addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const res = await ScrollGambitSync.importBackupData(parsed);
+      loadPopupState();
+      setSyncStatus(`Merged ${res.totalAttempts} puzzles`, "ok");
+    } catch {
+      setSyncStatus("Invalid backup file", "err");
+    }
+  });
 }
 
 function renderSettings() {

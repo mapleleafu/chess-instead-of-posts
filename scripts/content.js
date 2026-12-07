@@ -318,6 +318,30 @@ const tagPlatformElements = () => {
       if (child.querySelector('form#loginForm, input[name="username"]')) return;
       setCiopRole(child, "feed-extra");
     });
+    querySelectorAllSafe("video", mainEl).forEach(video => {
+      try {
+        video.muted = true;
+        if (!video.paused) video.pause();
+      } catch {}
+    });
+    return;
+  }
+
+  if (platformId === "tiktok" && onFeedRoute) {
+    const target = getChessMountTarget();
+    if (target) {
+      [...target.children].forEach(child => {
+        if (isInsideExtensionUI(child) || child.id === "chess-container" || child.querySelector("#chess-container")) return;
+        setCiopRole(child, "feed-extra");
+      });
+    }
+    querySelectorAllSafe("video", document.body).forEach(video => {
+      if (isInsideExtensionUI(video)) return;
+      try {
+        video.muted = true;
+        if (!video.paused) video.pause();
+      } catch {}
+    });
   }
 };
 

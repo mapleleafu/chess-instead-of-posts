@@ -28,6 +28,7 @@ const DEFAULT_ENABLED_PLATFORMS = {
   instagram: true,
   reddit: true,
   youtube: true,
+  tiktok: true,
 };
 
 const DEFAULT_SETTINGS = {

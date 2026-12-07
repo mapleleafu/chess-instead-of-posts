@@ -8,52 +8,46 @@
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add%20ons-orange?logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-*Sacrifice your feed. Sharpen your mind.*
+Replace social media feeds with a daily chess puzzle.
 
 </div>
 
----
+## Supported sites
 
-## What it does
+| Site | Replaced | Left alone |
+| :--- | :--- | :--- |
+| **LinkedIn** | Home feed (`/feed`) | Profiles, jobs, messages, single posts |
+| **X (Twitter)** | Home timeline (`/home`) | Profiles, bookmarks, DMs, search, threads |
+| **Facebook** | Home feed (`/`) | Groups, messages, marketplace, profiles |
+| **Instagram** | Home feed (`/`) and Reels tab (`/reels`) | DMs, profiles, individual posts and reel links |
+| **Reddit** | Home, `/r/popular`, `/r/all`, `/hot`, `/best` | Specific subreddits, post threads, search |
+| **YouTube** | Homepage grid (`/`) | Videos (`/watch`), search, channels, playlists |
+| **TikTok** | For You, Following, and Explore feeds | Profiles, direct video links, messages, search |
 
-**The Scroll Gambit** replaces distracting social media home feeds with a daily chess tactic matched to your Glicko-2 rating—while keeping messages, profiles, search, and direct links untouched.
-
-## Supported Platforms
-
-| Platform | Blocked Feed | Left Untouched |
-|----------|--------------|----------------|
-| **LinkedIn** | `/feed` | Profiles, jobs, messaging, single post links |
-| **X (Twitter)** | `/home` | Profiles, bookmarks, DMs, search, threads |
-| **Facebook** | `/` | Groups, messages, marketplace, profiles |
-| **Instagram** | `/` | Direct messages, profiles, individual posts |
-| **Reddit** | `/`, `/r/popular`, `/r/all`, `/hot`, `/best` | Subreddits (`/r/...`), post threads, search |
-| **YouTube** | `/` | Videos (`/watch`), search, channels, playlists |
-
-Every platform can be toggled on or off individually—and live without reloading—from the extension popup.
+Sidebars, recommended video rails, Shorts/Stories shelves, and feed sort/composer boxes can also be hidden site-wide. Every site and toggle updates live without reloading.
 
 ## Features
 
-- **Adaptive & Shared Puzzles:** Match tactics to your live Glicko-2 rating or play the same daily puzzle as everyone else, plus unrated bonus puzzles after you finish.
-- **Click-to-Move & Drag-and-Drop:** Play smoothly on trackpad or mouse, with hints, board flip, and 3 live board themes (*Club Green*, *Walnut*, *Editorial*).
-- **Zero-Flash, React-Safe Blocking:** Feeds, sidebars, Shorts/Stories, and sort/composer clutter are hidden immediately at `document_start` via attribute-gated CSS—never mutating React/Polymer DOM trees, and restoring instantaneously when paused.
-- **Analytics Popup:** Interactive hover-scrubbing rating curve, 8 progression tiers (*Beginner* → *Grandmaster*), streak tracking, 18-week activity heatmap, and solve-speed breakdown in light & dark modes.
-- **Zen Mode:** Full-screen distraction-free dark board (`Esc` to exit).
-- **100% Local & Free:** Zero telemetry, no account required, all stats stay in `chrome.storage.local`.
+- Daily chess puzzles matched to your Glicko-2 rating (or shared daily mode), plus unrated bonus puzzles after you solve.
+- Drag-and-drop and click-to-move, board flip, hints, solution walkthrough, 3 board themes, and Zen mode (`Esc` to exit).
+- Popup stats with rating history, streak, solve speed, and an 18-week activity grid.
+- Automatic sync across devices via your browser account (`storage.sync`), plus JSON export and import for moving between browsers.
+- Free and open source. No account required, no tracking, no external servers.
 
-## Installation
+## Install
 
-- **[Chrome Web Store](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)**
-- **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)**
+- [Chrome Web Store](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)
 
 <details>
-<summary><strong>Install from source</strong></summary>
+<summary>Load from source</summary>
 
-1. Clone this repository
-2. Open `chrome://extensions/` and enable **Developer mode**
-3. Click **Load unpacked** and select this folder
+1. Clone this repo
+2. Open `chrome://extensions/` and turn on Developer mode
+3. Click Load unpacked and select this folder
 
 </details>
 
-## Contributing
+## License
 
-Issues and pull requests are welcome. Licensed under [MIT](./LICENSE).
+[MIT](./LICENSE)

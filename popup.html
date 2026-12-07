@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="styles/popup.css" />
     <script src="utils/constants.js"></script>
     <script src="utils/platforms.js"></script>
+    <script src="utils/sync-storage.js"></script>
   </head>
   <body>
     <header class="masthead">
@@ -139,6 +140,10 @@
               <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
               <span>YouTube</span>
             </button>
+            <button class="surface-tile" role="checkbox" data-platform="tiktok">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>TikTok</span>
+            </button>
           </div>
         </section>
 
@@ -224,6 +229,18 @@
               </svg>
             </button>
             <input type="range" id="volume" min="0" max="100" step="5" aria-label="Volume" />
+          </div>
+        </section>
+
+        <section class="sheet" aria-labelledby="backupTitle">
+          <div class="sheet-head">
+            <h2 id="backupTitle">Sync &amp; backup</h2>
+            <span class="sheet-meta" id="syncStatus">Browser sync on</span>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn-outline" id="exportBackup">Export JSON</button>
+            <button type="button" class="btn-outline" id="importBackup">Import JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
           </div>
         </section>
       </main>

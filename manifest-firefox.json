@@ -1,7 +1,7 @@
 {
   "name": "The Scroll Gambit",
-  "description": "Sacrifice your social media feed for a daily chess puzzle. Works on LinkedIn, X, Facebook, Instagram, Reddit, and YouTube.",
-  "version": "2.0",
+  "description": "Replace distracting social media feeds with a daily chess puzzle on LinkedIn, X, Facebook, Instagram, Reddit, YouTube, and TikTok.",
+  "version": "2.0.0",
   "manifest_version": 2,
   "icons": {
     "16": "static/images/icons/icon-16x16.png",
@@ -42,7 +42,8 @@
         "*://*.facebook.com/*",
         "*://*.instagram.com/*",
         "*://*.reddit.com/*",
-        "*://*.youtube.com/*"
+        "*://*.youtube.com/*",
+        "*://*.tiktok.com/*"
       ],
       "run_at": "document_start"
     },
@@ -73,13 +74,17 @@
         "*://*.facebook.com/*",
         "*://*.instagram.com/*",
         "*://*.reddit.com/*",
-        "*://*.youtube.com/*"
+        "*://*.youtube.com/*",
+        "*://*.tiktok.com/*"
       ],
       "run_at": "document_idle"
     }
   ],
   "background": {
     "scripts": [
+      "utils/constants.js",
+      "utils/platforms.js",
+      "utils/sync-storage.js",
       "background.js"
     ],
     "persistent": false

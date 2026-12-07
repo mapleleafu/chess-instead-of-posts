@@ -5,6 +5,7 @@ const SUPPORTED_PLATFORMS = [
   { id: "instagram", name: "Instagram", homeUrl: "https://www.instagram.com/" },
   { id: "reddit", name: "Reddit", homeUrl: "https://www.reddit.com/" },
   { id: "youtube", name: "YouTube", homeUrl: "https://www.youtube.com/" },
+  { id: "tiktok", name: "TikTok", homeUrl: "https://www.tiktok.com/" },
 ];
 
 const mergeSettingsWithDefaults = settings => {
@@ -26,6 +27,7 @@ const detectPlatformFromUrl = (url = window.location.href) => {
     if (/(^|\.)instagram\.com$/.test(host)) return "instagram";
     if (/(^|\.)reddit\.com$/.test(host)) return "reddit";
     if (/(^|\.)youtube\.com$/.test(host)) return "youtube";
+    if (/(^|\.)tiktok\.com$/.test(host)) return "tiktok";
     return null;
   } catch {
     return null;
@@ -46,7 +48,7 @@ const isFeedRouteForPlatform = (platformId, url = window.location.href) => {
       case "facebook":
         return pathname === "/";
       case "instagram":
-        return pathname === "/";
+        return pathname === "/" || pathname === "/reels";
       case "reddit":
         return (
           pathname === "/" ||
@@ -55,6 +57,8 @@ const isFeedRouteForPlatform = (platformId, url = window.location.href) => {
         );
       case "youtube":
         return pathname === "/";
+      case "tiktok":
+        return pathname === "/" || /^\/(foryou|following|explore)$/i.test(pathname);
       default:
         return false;
     }
@@ -128,6 +132,16 @@ const getPlatformMountTarget = platformId => {
         document.querySelector('ytd-browse[page-subtype="home"]') ||
         document.querySelector("ytd-page-manager") ||
         document.querySelector("main")
+      );
+
+    case "tiktok":
+      return (
+        document.querySelector("#main-content-homepage_hot") ||
+        document.querySelector("#main-content-homepage_follow") ||
+        document.querySelector("#main-content-explore_page") ||
+        document.querySelector('[data-e2e="recommend-list-item-container"]')?.parentElement ||
+        document.querySelector("main") ||
+        document.querySelector("#app")
       );
 
     default:
