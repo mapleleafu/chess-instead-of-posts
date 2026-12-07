@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Μη έγκυρο αρχείο αντιγράφου"
+  },
+  "settingLanguage": {
+    "message": "Γλώσσα",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Αυτόματα (Περιηγητής)",
+    "description": "Option to automatically follow the browser language"
   }
 }

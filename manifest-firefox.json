@@ -97,6 +97,7 @@
   "web_accessible_resources": [
     "libs/*",
     "static/*",
-    "templates/*"
+    "templates/*",
+    "_locales/*"
   ]
 }

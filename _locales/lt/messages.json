@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Netinkamas atsarginės kopijos failas",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Kalba",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatiškai (naršyklė)",
+    "description": "Option to automatically follow the browser language"
   }
 }

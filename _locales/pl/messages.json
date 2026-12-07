@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Nieprawidłowy plik kopii zapasowej",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Język",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatycznie (przeglądarka)",
+    "description": "Option to automatically follow the browser language"
   }
 }

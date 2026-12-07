@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Nederīgs dublējuma fails",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Valoda",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automātiski (pārlūks)",
+    "description": "Option to automatically follow the browser language"
   }
 }

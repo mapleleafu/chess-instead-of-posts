@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Fișier de backup invalid"
+  },
+  "settingLanguage": {
+    "message": "Limbă",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automat (browser)",
+    "description": "Option to automatically follow the browser language"
   }
 }

@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Неверный файл резервной копии"
+  },
+  "settingLanguage": {
+    "message": "Язык",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Авто (браузер)",
+    "description": "Option to automatically follow the browser language"
   }
 }

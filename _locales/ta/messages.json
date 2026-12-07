@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "தவறான காப்புப்பிரதி கோப்பு",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "மொழி",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "தானியங்கி (உலாவி)",
+    "description": "Option to automatically follow the browser language"
   }
 }

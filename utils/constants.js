@@ -36,6 +36,7 @@ const DEFAULT_SETTINGS = {
   dailyPuzzlesDisabled: false,
   puzzleMode: "adaptive", // 'adaptive', 'daily'
   boardTheme: "club", // 'club', 'walnut', 'editorial'
+  language: "auto", // 'auto' or Chrome Web Store locale code
   soundVolume: 30,
   soundsDisabled: false,
   autoZenMode: false,

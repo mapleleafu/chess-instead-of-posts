@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "File cadangan tidak valid",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Bahasa",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Otomatis (Browser)",
+    "description": "Option to automatically follow the browser language"
   }
 }

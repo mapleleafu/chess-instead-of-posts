@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Ugyldig sikkerhedskopi",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Sprog",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatisk (browser)",
+    "description": "Option to automatically follow the browser language"
   }
 }

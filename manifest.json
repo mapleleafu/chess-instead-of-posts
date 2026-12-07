@@ -93,7 +93,8 @@
       "resources": [
         "libs/*",
         "static/*",
-        "templates/*"
+        "templates/*",
+        "_locales/*"
       ],
       "matches": [
         "*://*.linkedin.com/*",

@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Неисправна резервна копија"
+  },
+  "settingLanguage": {
+    "message": "Језик",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Аутоматски (прегледач)",
+    "description": "Option to automatically follow the browser language"
   }
 }

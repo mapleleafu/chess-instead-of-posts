@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Tệp sao lưu không hợp lệ",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Ngôn ngữ",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Tự động (Trình duyệt)",
+    "description": "Option to automatically follow the browser language"
   }
 }

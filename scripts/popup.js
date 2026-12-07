@@ -17,35 +17,72 @@ const state = {
   settings: mergeSettingsWithDefaults(null),
 };
 
-function loadPopupState() {
-  chrome.storage.local.get(["puzzleAttempts", "userRating", "settings"], data => {
-    state.attempts = (data.puzzleAttempts || [])
-      .filter(a => a && a.timestamp)
-      .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-    state.rating = Math.round(data.userRating?.rating ?? DEFAULT_PUZZLE_RATING);
-    state.startRating = Math.round(data.userRating?.defaultPuzzleRating ?? DEFAULT_PUZZLE_RATING);
-    state.settings = mergeSettingsWithDefaults(data.settings);
-    renderStats();
-    renderSettings();
+function populateLanguageSelect() {
+  const select = $("languageSelect");
+  if (!select) return;
+  select.replaceChildren();
+  const autoOpt = document.createElement("option");
+  autoOpt.value = "auto";
+  autoOpt.textContent = t("languageAuto", [], "Auto (Browser)");
+  select.append(autoOpt);
+
+  const locales = typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.SUPPORTED_LOCALES || [] : [];
+  locales.forEach(({ code, name }) => {
+    const opt = document.createElement("option");
+    opt.value = code;
+    opt.textContent = name;
+    select.append(opt);
   });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  if (typeof ScrollGambitI18n !== "undefined") {
-    document.documentElement.dir = ScrollGambitI18n.getUiDir();
-    document.documentElement.lang = ScrollGambitI18n.getUiLocale();
-    document.title = t("extName", [], "The Scroll Gambit");
-    applyI18n(document);
+function updateLanguageAutoOption() {
+  const autoOpt = $("languageSelect")?.querySelector('option[value="auto"]');
+  if (autoOpt) {
+    autoOpt.textContent = t("languageAuto", [], "Auto (Browser)");
   }
+}
+
+async function applyLanguageUI(langCode) {
+  if (typeof ScrollGambitI18n === "undefined") return;
+  await ScrollGambitI18n.loadLanguageOverride(langCode || "auto");
+  document.documentElement.dir = ScrollGambitI18n.getUiDir();
+  document.documentElement.lang = ScrollGambitI18n.getUiLocale();
+  document.title = t("extName", [], "The Scroll Gambit");
+  updateLanguageAutoOption();
+  applyI18n(document);
+  if (typeof ScrollGambitSync === "undefined" || !ScrollGambitSync.hasSyncApi()) {
+    setSyncStatus(t("syncLocalOnly", [], "Local only"));
+  }
+}
+
+async function loadPopupState() {
+  const data = await new Promise(resolve => {
+    chrome.storage.local.get(["puzzleAttempts", "userRating", "settings"], result => {
+      resolve(result || {});
+    });
+  });
+  state.attempts = (data.puzzleAttempts || [])
+    .filter(a => a && a.timestamp)
+    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+  state.rating = Math.round(data.userRating?.rating ?? DEFAULT_PUZZLE_RATING);
+  state.startRating = Math.round(data.userRating?.defaultPuzzleRating ?? DEFAULT_PUZZLE_RATING);
+  state.settings = mergeSettingsWithDefaults(data.settings);
+  await applyLanguageUI(state.settings.language);
+  renderStats();
+  renderSettings();
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  populateLanguageSelect();
   initNavigation();
   initPeriod();
   initSettings();
   initBackup();
-  loadPopupState();
+  await loadPopupState();
 
   if (typeof ScrollGambitSync !== "undefined") {
     await ScrollGambitSync.hydrateFromSync();
-    loadPopupState();
+    await loadPopupState();
   }
 });
 
@@ -487,11 +524,6 @@ const SWITCHES = {
 };
 
 function initSettings() {
-  chrome.storage.local.get("settings", data => {
-    state.settings = mergeSettingsWithDefaults(data.settings);
-    renderSettings();
-  });
-
   Object.entries(SWITCHES).forEach(([id, { key }]) => {
     $(id).addEventListener("click", () => {
       const next = !state.settings[key];
@@ -526,6 +558,14 @@ function initSettings() {
       };
       save({ enabledPlatforms: nextPlatforms });
     });
+  });
+
+  $("languageSelect")?.addEventListener("change", async e => {
+    const val = e.target.value || "auto";
+    save({ language: val });
+    await applyLanguageUI(val);
+    renderStats();
+    renderSettings();
   });
 }
 
@@ -581,7 +621,7 @@ function initBackup() {
       const text = await file.text();
       const parsed = JSON.parse(text);
       const res = await ScrollGambitSync.importBackupData(parsed);
-      loadPopupState();
+      await loadPopupState();
       setSyncStatus(t("statusMerged", [res.totalAttempts], `Merged ${res.totalAttempts} puzzles`), "ok");
     } catch {
       setSyncStatus(t("statusInvalidBackup", [], "Invalid backup file"), "err");
@@ -615,6 +655,11 @@ function renderSettings() {
     const enabled = s.enabledPlatforms?.[tile.dataset.platform] !== false;
     tile.setAttribute("aria-checked", String(enabled));
   });
+
+  const langSelect = $("languageSelect");
+  if (langSelect) {
+    langSelect.value = s.language || "auto";
+  }
 }
 
 /* Helpers */

@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Neveljavna varnostna kopija"
+  },
+  "settingLanguage": {
+    "message": "Jezik",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Samodejno (brskalnik)",
+    "description": "Option to automatically follow the browser language"
   }
 }

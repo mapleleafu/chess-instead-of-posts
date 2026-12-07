@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Fail sandaran tidak sah",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Bahasa",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatik (Pelayar)",
+    "description": "Option to automatically follow the browser language"
   }
 }

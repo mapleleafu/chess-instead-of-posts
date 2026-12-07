@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Невалиден архивен файл"
+  },
+  "settingLanguage": {
+    "message": "Език",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Автоматично (браузър)",
+    "description": "Option to automatically follow the browser language"
   }
 }

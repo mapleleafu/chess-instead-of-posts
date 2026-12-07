@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Érvénytelen mentési fájl"
+  },
+  "settingLanguage": {
+    "message": "Nyelv",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatikus (böngésző)",
+    "description": "Option to automatically follow the browser language"
   }
 }

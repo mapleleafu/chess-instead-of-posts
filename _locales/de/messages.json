@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Ungültige Backup-Datei",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Sprache",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatisch (Browser)",
+    "description": "Option to automatically follow the browser language"
   }
 }

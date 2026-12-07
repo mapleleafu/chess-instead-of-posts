@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Faili ya hifadhi rudufu si sahihi",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Lugha",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Otomatiki (Kivinjari)",
+    "description": "Option to automatically follow the browser language"
   }
 }

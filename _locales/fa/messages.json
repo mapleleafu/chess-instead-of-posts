@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "فایل پشتیبان نامعتبر است",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "زبان",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "خودکار (مرورگر)",
+    "description": "Option to automatically follow the browser language"
   }
 }

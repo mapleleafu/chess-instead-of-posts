@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "קובץ גיבוי לא תקין",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "שפה",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "אוטומטי (דפדפן)",
+    "description": "Option to automatically follow the browser language"
   }
 }

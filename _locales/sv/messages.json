@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Ogiltig säkerhetskopia",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Språk",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automatiskt (webbläsare)",
+    "description": "Option to automatically follow the browser language"
   }
 }

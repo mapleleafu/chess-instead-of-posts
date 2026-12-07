@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Vigane varukoopia fail",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Keel",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automaatne (brauser)",
+    "description": "Option to automatically follow the browser language"
   }
 }

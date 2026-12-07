@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Virheellinen varmuuskopiotiedosto",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Kieli",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automaattinen (selain)",
+    "description": "Option to automatically follow the browser language"
   }
 }

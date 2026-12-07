@@ -515,5 +515,13 @@
   },
   "statusInvalidBackup": {
     "message": "Некоректний файл резервної копії"
+  },
+  "settingLanguage": {
+    "message": "Мова",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Авто (браузер)",
+    "description": "Option to automatically follow the browser language"
   }
 }

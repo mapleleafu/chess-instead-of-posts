@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "Archivo de copia no válido",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "Idioma",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "Automático (navegador)",
+    "description": "Option to automatically follow the browser language"
   }
 }

@@ -638,5 +638,13 @@
   "statusInvalidBackup": {
     "message": "చెల్లని బ్యాకప్ ఫైల్",
     "description": "Status message when imported JSON file is invalid"
+  },
+  "settingLanguage": {
+    "message": "భాష",
+    "description": "Setting label for interface language selector"
+  },
+  "languageAuto": {
+    "message": "ఆటో (బ్రౌజర్)",
+    "description": "Option to automatically follow the browser language"
   }
 }

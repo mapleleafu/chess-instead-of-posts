@@ -2082,6 +2082,11 @@ const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) 
     const data = await loadAllData();
     if (generation !== runtimeState.renderGeneration) return;
 
+    if (typeof ScrollGambitI18n !== "undefined") {
+      await ScrollGambitI18n.loadLanguageOverride(data.settings.language);
+      if (generation !== runtimeState.renderGeneration) return;
+    }
+
     applyDocumentAttributes(data.settings);
 
     if (!isPlatformEnabled(data.settings, platformId) || isLoggedOutAuthPage(platformId)) {
@@ -2243,6 +2248,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   const puzzleModeChanged = oldSettings.puzzleMode !== newSettings.puzzleMode;
   const autoZenChanged = oldSettings.autoZenMode !== newSettings.autoZenMode;
   const boardThemeChanged = oldSettings.boardTheme !== newSettings.boardTheme;
+  const languageChanged = oldSettings.language !== newSettings.language;
 
   const container = document.getElementById("chess-container");
   if (boardThemeChanged && container) {
@@ -2251,6 +2257,18 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 
   if (autoZenChanged && container && runtimeState.activeView === "puzzle") {
     toggleZenModeManually(Boolean(newSettings.autoZenMode && puzzleState.isPuzzleMode));
+  }
+
+  if (languageChanged && typeof ScrollGambitI18n !== "undefined") {
+    ScrollGambitI18n.loadLanguageOverride(newSettings.language)
+      .catch(() => {})
+      .finally(() => {
+        syncPage({
+          forceRerender: true,
+          isInitialMount: Boolean(!wasEnabled || oldSettings.dailyPuzzlesDisabled),
+        });
+      });
+    return;
   }
 
   syncPage({
