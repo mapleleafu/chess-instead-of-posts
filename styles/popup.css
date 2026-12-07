@@ -316,6 +316,8 @@ button {
 .rating-delta {
   font-size: 14px;
   font-weight: 600;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .rating-delta.up {
@@ -596,6 +598,8 @@ button {
 
 .time-key .muted {
   color: var(--muted);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .t0 {
