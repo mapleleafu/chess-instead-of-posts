@@ -1,50 +1,348 @@
-/* Vertical centering for chess container */
+/* The Scroll Gambit — Editorial Chess Folio for LinkedIn */
 #chess-container {
+  --sg-surface: #ffffff;
+  --sg-linen: #f6f3ec;
+  --sg-mat: #efece3;
+  --sg-chip: #f2eee5;
+  --sg-chip-hover: #e7e2d6;
+  --sg-ink: #161513;
+  --sg-muted: #625e55;
+  --sg-subtle: #8f897d;
+  --sg-line: #e5e1d8;
+  --sg-line-strong: #cdc7ba;
+  --sg-accent: #1f5d3a;
+  --sg-accent-soft: rgba(31, 93, 58, 0.1);
+  --sg-vermilion: #c8432b;
+  --sg-vermilion-soft: rgba(200, 67, 43, 0.1);
+  --sg-board-light: #f4f1ea;
+  --sg-board-dark: #6c8b73;
+  --sg-board-coord-light: #536f5a;
+  --sg-last-light: #eae1a6;
+  --sg-last-dark: #98ab67;
+  --sg-serif: Georgia, "Iowan Old Style", "New York", "Times New Roman", serif;
+  --sg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --sg-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
   display: flex !important;
   flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 80vh !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 528px !important;
+  margin: 24px auto 32px !important;
+  padding: 0 !important;
+  background: var(--sg-surface) !important;
+  color: var(--sg-ink) !important;
+  border: 1px solid var(--sg-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(22, 21, 19, 0.04), 0 16px 40px -20px rgba(22, 21, 19, 0.14) !important;
+  overflow: hidden !important;
   box-sizing: border-box !important;
+  font-family: var(--sg-font) !important;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Ensure completion container also centers vertically */
-#chess-container.completion-container {
+#chess-container[data-board-theme="walnut"] {
+  --sg-board-light: #f4e9d7;
+  --sg-board-dark: #a67b5b;
+  --sg-board-coord-light: #875f42;
+  --sg-last-light: #f0db93;
+  --sg-last-dark: #c59b56;
+}
+
+#chess-container[data-board-theme="editorial"] {
+  --sg-board-light: #f4f1ea;
+  --sg-board-dark: #74736e;
+  --sg-board-coord-light: #595853;
+  --sg-last-light: #e6dea6;
+  --sg-last-dark: #9d986d;
+}
+
+#chess-container[data-surface-theme="dark"] {
+  --sg-surface: #1b1a17;
+  --sg-linen: #22211d;
+  --sg-mat: #262521;
+  --sg-chip: #2b2a25;
+  --sg-chip-hover: #35332d;
+  --sg-ink: #f0ede6;
+  --sg-muted: #a6a196;
+  --sg-subtle: #807b71;
+  --sg-line: #2f2e29;
+  --sg-line-strong: #47453e;
+  --sg-accent: #7cc495;
+  --sg-accent-soft: rgba(124, 196, 149, 0.15);
+  --sg-vermilion: #eb8c79;
+  --sg-vermilion-soft: rgba(235, 140, 121, 0.16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.65) !important;
+}
+
+#chess-container[data-surface-theme="dark"] .sg-turn-dot {
+  border-color: #f0ede6;
+}
+
+#chess-container[data-surface-theme="dark"] .sg-turn-dot[data-turn="b"] {
+  background: #131311;
+  border-color: #a6a196;
+}
+
+#chess-container *,
+#chess-container *::before,
+#chess-container *::after {
+  box-sizing: border-box;
+}
+
+/* Folio Masthead */
+#chess-container .sg-header {
   display: flex !important;
-  flex-direction: column !important;
   align-items: center !important;
-  justify-content: center !important;
-  min-height: 80vh !important;
-  box-sizing: border-box !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  height: 50px !important;
+  padding: 0 18px !important;
+  margin: 0 !important;
+  background: var(--sg-linen) !important;
+  border-bottom: 1px solid var(--sg-line) !important;
 }
 
-.move-dest {
-  background-image: radial-gradient(transparent 0%, transparent 79%, rgba(20, 85, 0, 0.3) 80%) !important;
+#chess-container .sg-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+  line-height: 1 !important;
 }
-.piece-capture {
-  background-image: radial-gradient(rgba(20, 85, 30, 0.5) 19%, rgba(0, 0, 0, 0) 20%) !important;
+
+#chess-container .sg-brand-mark {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  vertical-align: middle !important;
+  object-fit: contain !important;
 }
-.check {
+
+#chess-container .sg-brand-name {
+  font-family: var(--sg-serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--sg-ink) !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+
+#chess-container .sg-header-meta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  color: var(--sg-muted) !important;
+}
+
+#chess-container .sg-meta-item.num {
+  font-family: var(--sg-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+#chess-container .sg-meta-rating {
+  font-weight: 600;
+  color: var(--sg-ink);
+}
+
+#chess-container .sg-meta-bonus {
+  color: var(--sg-vermilion);
+  font-weight: 600;
+}
+
+#chess-container .sg-meta-sep {
+  color: var(--sg-line-strong);
+}
+
+/* Turn prompt */
+#chess-container .sg-status-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 18px 10px !important;
+  margin: 0 !important;
+  background: var(--sg-surface) !important;
+}
+
+#chess-container .sg-turn-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+
+#chess-container .sg-turn-dot {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  background: #ffffff;
+  border: 1.5px solid #161513;
+}
+
+#chess-container .sg-turn-dot[data-turn="b"] {
+  background: #161513;
+  border-color: #161513;
+}
+
+#chess-container #status {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--sg-ink);
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  transition: color 0.15s ease;
+}
+
+#chess-container #status[data-tone="success"] {
+  color: var(--sg-accent);
+  font-weight: 600 !important;
+}
+
+#chess-container #status[data-tone="error"] {
+  color: var(--sg-vermilion);
+  font-weight: 600 !important;
+}
+
+/* Recessed linen board mat */
+#chess-container .sg-board-stage {
+  padding: 0 18px 16px;
+  background: var(--sg-surface);
+}
+
+#chess-container .sg-board-mat {
+  padding: 13px;
+  border-radius: 12px;
+  background: var(--sg-mat);
+  border: 1px solid rgba(22, 21, 19, 0.06);
+  display: flex;
+  justify-content: center;
+}
+
+#chess-container #board {
+  width: min(464px, 100%) !important;
+}
+
+#chess-container #board .board-b72b1 {
+  box-sizing: content-box !important;
+  border: 1px solid rgba(22, 21, 19, 0.14) !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px -4px rgba(22, 21, 19, 0.16) !important;
+}
+
+#chess-container #board .square-55d63 {
+  box-sizing: content-box !important;
+}
+
+#chess-container #board img.piece-417db {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+#chess-container #board .white-1e1d7 {
+  background-color: var(--sg-board-light) !important;
+  color: var(--sg-board-coord-light) !important;
+}
+
+#chess-container #board .black-3c85d {
+  background-color: var(--sg-board-dark) !important;
+  color: var(--sg-board-light) !important;
+}
+
+#chess-container #board .notation-322f9 {
+  font-family: var(--sg-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  opacity: 0.78;
+}
+
+/* Tactile square states */
+#chess-container #board .square-55d63.selected {
+  box-shadow: inset 0 0 0 3px rgba(22, 21, 19, 0.55) !important;
+  background-image: linear-gradient(rgba(22, 21, 19, 0.1), rgba(22, 21, 19, 0.1)) !important;
+}
+
+#chess-container #board .move-dest {
+  background-image: radial-gradient(transparent 0%, transparent 66%, rgba(22, 21, 19, 0.26) 68%, rgba(22, 21, 19, 0.26) 83%, transparent 85%) !important;
+}
+
+#chess-container #board .piece-capture {
+  background-image: radial-gradient(rgba(22, 21, 19, 0.25) 0%, rgba(22, 21, 19, 0.25) 21%, transparent 23%) !important;
+}
+
+#chess-container #board .check {
   background-image: radial-gradient(
     ellipse at center,
-    rgb(255, 0, 0) 0%,
-    rgb(231, 0, 0) 25%,
-    rgba(169, 0, 0, 0) 89%,
-    rgba(158, 0, 0, 0) 100%
+    rgba(200, 67, 43, 0.85) 0%,
+    rgba(200, 67, 43, 0.52) 38%,
+    rgba(200, 67, 43, 0) 80%
   ) !important;
 }
-.square-55d63.white-1e1d7.last-move {
-  background-color: #cdd26a !important;
+
+#chess-container #board .square-55d63.white-1e1d7.last-move {
+  background-color: var(--sg-last-light) !important;
 }
-.square-55d63.black-3c85d.last-move {
-  background-color: #aaa23a !important;
+
+#chess-container #board .square-55d63.black-3c85d.last-move {
+  background-color: var(--sg-last-dark) !important;
 }
-.hint {
-  background-image: radial-gradient(
-    ellipse at center,
-    rgb(0, 255, 0) 0%,
-    rgb(0, 231, 0) 25%,
-    rgba(0, 169, 0, 0) 89%,
-    rgba(0, 158, 0, 0) 100%
-  ) !important;
+
+#chess-container #board .square-55d63.hint {
+  box-shadow: inset 0 0 0 3.5px rgba(31, 93, 58, 0.88) !important;
+  background-image: linear-gradient(rgba(31, 93, 58, 0.18), rgba(31, 93, 58, 0.18)) !important;
+}
+
+/* Bonus puzzle completion action bar */
+#chess-container .sg-bonus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--sg-accent-soft);
+  border-top: 1px solid var(--sg-line);
+}
+
+#chess-container .sg-bonus-bar span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sg-accent);
 }

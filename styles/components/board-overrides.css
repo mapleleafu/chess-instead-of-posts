@@ -18,36 +18,36 @@ body > .piece-417db {
 }
 #chess-container .mark {
   position: absolute;
-  top: 0%;
-  left: 90%;
-  transform: translate(-50%, -50%);
-  width: 25px;
-  height: 25px;
+  top: 6%;
+  right: 6%;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-weight: bold;
-  font-size: 18px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
   z-index: 10000;
-  animation: markPop 0.2s ease-out;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.28);
+  animation: markPop 0.18s ease-out;
 }
 #chess-container .mark.no-animation {
   animation: none !important;
 }
 #chess-container .mark.correct {
-  background: #15803d;
+  background: #1f5d3a;
 }
 #chess-container .mark.incorrect {
-  background: #dc2626;
+  background: #c8432b;
 }
 @keyframes markPop {
   0% {
-    transform: translate(-50%, -50%) scale(0);
+    transform: scale(0);
   }
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: scale(1);
   }
 }
 

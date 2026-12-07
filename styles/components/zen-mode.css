@@ -1,39 +1,97 @@
-#chess-container .zen-toggle {
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  cursor: pointer;
+#zenMode {
+  position: fixed;
+  inset: 0;
+  background: #131311;
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  gap: 14px;
+}
+
+#zenMode #chess-container {
+  --sg-surface: #1b1a17;
+  --sg-linen: #22211d;
+  --sg-mat: #262521;
+  --sg-chip: #2b2a25;
+  --sg-chip-hover: #35332d;
+  --sg-ink: #f0ede6;
+  --sg-muted: #a6a196;
+  --sg-subtle: #807b71;
+  --sg-line: #2f2e29;
+  --sg-line-strong: #47453e;
+  --sg-accent: #7cc495;
+  --sg-accent-soft: rgba(124, 196, 149, 0.14);
+  --sg-vermilion: #e58370;
+  --sg-vermilion-soft: rgba(229, 131, 112, 0.16);
+  margin: 0 !important;
+  box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+#zenMode #chess-container .sg-turn-dot {
+  border-color: #f0ede6;
+}
+
+#zenMode #chess-container .sg-turn-dot[data-turn="b"] {
+  background: #131311;
+  border-color: #a6a196;
+}
+
+#zenMode .zen-footer-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease;
-  margin-top: 16px;
+  gap: 12px;
 }
-#chess-container .zen-toggle svg {
-  width: 20px;
-  height: 20px;
+
+#zenMode .zen-toggle {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #2f2e29;
+  border-radius: 999px;
+  background: #1b1a17;
+  color: #f0ede6;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#zenMode .zen-toggle svg {
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#chess-container .zen-toggle:hover {
-  background: rgba(255, 255, 255, 0.2);
+
+#zenMode .zen-toggle:hover {
+  background: #2b2a25;
+  border-color: #47453e;
 }
-#chess-container .zen-toggle:focus-visible {
-  outline: 2px solid #fff;
+
+#zenMode .zen-toggle:focus-visible {
+  outline: 2px solid #f0ede6;
   outline-offset: 2px;
 }
-#chess-container .zen-controls {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+
+#zenMode .zen-hint {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: #807b71;
 }
+
 #chess-container .zen-controls.hidden {
-  opacity: 0;
-  transform: translateY(8px);
-  pointer-events: none;
-  visibility: hidden;
+  display: none !important;
+}
+
+#zenMode #chess-container .sg-header.hidden + .sg-status-bar.hidden + .sg-board-stage {
+  padding: 14px;
 }

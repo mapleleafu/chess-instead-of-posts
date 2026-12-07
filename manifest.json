@@ -1,7 +1,7 @@
 {
-  "name": "Chess Instead of Posts",
-  "description": "Blocks social media feed and shows daily chess puzzles instead.",
-  "version": "1.0",
+  "name": "The Scroll Gambit",
+  "description": "Sacrifice your social media feed for a daily chess puzzle. Works on LinkedIn, X, Facebook, Instagram, Reddit, and YouTube.",
+  "version": "2.0",
   "manifest_version": 3,
   "icons": {
     "16": "static/images/icons/icon-16x16.png",
@@ -29,13 +29,20 @@
     {
       "js": [
         "utils/constants.js",
+        "utils/platforms.js",
         "scripts/early-hide.js"
       ],
       "css": [
         "styles/hide.css"
       ],
       "matches": [
-        "*://*.linkedin.com/*"
+        "*://*.linkedin.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.reddit.com/*",
+        "*://*.youtube.com/*"
       ],
       "run_at": "document_start"
     },
@@ -60,7 +67,13 @@
         "styles/components/modal.css"
       ],
       "matches": [
-        "*://*.linkedin.com/*"
+        "*://*.linkedin.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.reddit.com/*",
+        "*://*.youtube.com/*"
       ],
       "run_at": "document_idle"
     }
@@ -79,7 +92,13 @@
         "templates/*"
       ],
       "matches": [
-        "*://*.linkedin.com/*"
+        "*://*.linkedin.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.reddit.com/*",
+        "*://*.youtube.com/*"
       ]
     }
   ]

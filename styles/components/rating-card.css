@@ -1,152 +1,106 @@
+#chess-container #rating-cards {
+  width: 100%;
+  margin: 0 !important;
+  border-top: 1px solid var(--sg-line);
+  background: var(--sg-surface);
+}
+
 #chess-container .rating-battle-card {
-  display: flex;
-  align-items: stretch;
-  background: #1e293b;
-  border-radius: 14px;
-  position: relative;
-  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.35);
-  overflow: hidden;
-  min-height: 112px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  font-family: var(--sg-font);
+  animation: sgFadeUp 0.22s ease-out;
 }
+
 #chess-container .rating-player-side {
-  flex: 1;
+  padding: 14px 18px;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  min-width: 0;
-}
-#chess-container .chess-piece-bg {
-  font-size: 34px;
-  line-height: 1;
-}
-#chess-container .your-side .chess-piece-bg {
-  color: #4ade80;
-}
-#chess-container .puzzle-side .chess-piece-bg {
-  color: #f87171;
-}
-#chess-container .rating-content {
-  flex: 1;
-  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
   text-align: left;
+  min-width: 0;
 }
+
+#chess-container .rating-player-side + .rating-player-side {
+  border-left: 1px solid var(--sg-line);
+}
+
 #chess-container .rating-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #cbd5e1;
-  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sg-muted);
 }
+
 #chess-container .rating-main {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
+
 #chess-container .rating-number {
-  font-size: 28px;
-  font-weight: 800;
-  color: #fff;
+  font-family: var(--sg-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-#chess-container .tier-badge,
-#chess-container .difficulty-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px var(--tier-color, var(--diff-color, rgba(255, 255, 255, 0.2)));
-}
-#chess-container .difficulty-badge {
-  box-shadow: inset 0 0 0 1px var(--diff-color, rgba(255, 255, 255, 0.2));
-}
-#chess-container .tier-icon,
-#chess-container .diff-icon {
-  font-size: 12px;
-}
-#chess-container .tier-name,
-#chess-container .diff-name {
-  font-size: 11px;
+  font-size: 24px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--sg-ink);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
+
+#chess-container .rating-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sg-muted);
+}
+
 #chess-container .rating-change {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+  gap: 2px;
+  font-family: var(--sg-mono);
   font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
 }
+
 #chess-container .rating-change svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.25;
+  stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 #chess-container .rating-change.positive {
-  background: rgba(74, 222, 128, 0.14);
-  color: #4ade80;
+  color: var(--sg-accent);
 }
+
 #chess-container .rating-change.negative {
-  background: rgba(248, 113, 113, 0.14);
-  color: #f87171;
+  color: var(--sg-vermilion);
 }
-#chess-container .change-label {
-  font-weight: 500;
-  opacity: 0.85;
+
+@keyframes sgFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-#chess-container .vs-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  position: relative;
-}
-#chess-container .vs-circle {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #334155;
-  box-shadow: 0 0 0 4px #1e293b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#chess-container .vs-text {
-  color: #e2e8f0;
-  font-size: 11px;
-  font-weight: 700;
-}
-#chess-container .rating-battle-card.very-hard .vs-circle {
-  background: #b91c1c;
-}
-#chess-container .rating-battle-card.very-easy .vs-circle {
-  background: #15803d;
-}
-@media (max-width: 480px) {
+
+@media (max-width: 420px) {
   #chess-container .rating-battle-card {
-    flex-direction: column;
-    min-height: auto;
+    grid-template-columns: 1fr;
   }
-  #chess-container .rating-player-side {
-    padding: 16px;
-  }
-  #chess-container .vs-divider {
-    width: 100%;
-    height: 1px;
+  #chess-container .rating-player-side + .rating-player-side {
+    border-left: 0;
+    border-top: 1px solid var(--sg-line);
   }
 }

@@ -1,133 +1,59 @@
 <div align="center">
 
-<img src="static/images/icons/icon-128x128.png" alt="Chess Instead of Posts" width="64">
+<img src="static/images/icons/icon-128x128.png" alt="The Scroll Gambit" width="64">
 
-# Chess Instead of Posts
+# The Scroll Gambit
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store-blue?logo=google-chrome)](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add%20ons-orange?logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-*Transform your social media into chess mastery. One puzzle at a time.*
+*Sacrifice your feed. Sharpen your mind.*
 
 </div>
 
 ---
 
-<div align="center">
-  <img src="public/images/details.png" alt="Chess Instead of Posts" width="800">
-</div>
+## What it does
 
-## 🎯 What it does
+**The Scroll Gambit** replaces distracting social media home feeds with a daily chess tactic matched to your Glicko-2 rating—while keeping messages, profiles, search, and direct links untouched.
 
-Instead of getting lost in endless social media posts, you'll solve chess puzzles perfectly matched to your skill level.
+## Supported Platforms
 
-<div align="center">
-  <img src="public/images/example1.png" alt="Chess on LinkedIn" width="600">
-</div>
+| Platform | Blocked Feed | Left Untouched |
+|----------|--------------|----------------|
+| **LinkedIn** | `/feed` | Profiles, jobs, messaging, single post links |
+| **X (Twitter)** | `/home` | Profiles, bookmarks, DMs, search, threads |
+| **Facebook** | `/` | Groups, messages, marketplace, profiles |
+| **Instagram** | `/` | Direct messages, profiles, individual posts |
+| **Reddit** | `/`, `/r/popular`, `/r/all`, `/hot`, `/best` | Subreddits (`/r/...`), post threads, search |
+| **YouTube** | `/` | Videos (`/watch`), search, channels, playlists |
 
-## ✨ Features
+Every platform can be toggled on or off individually—and live without reloading—from the extension popup.
 
-<table>
-<tr>
-<td width="50%">
+## Features
 
-### 🧩 **Smart Puzzle Matching**
-- **Adaptive Mode**: Puzzles scale with your rating
-- **Daily Mode**: Community competition
-- Beginner to grandmaster difficulty
+- **Adaptive & Shared Puzzles:** Match tactics to your live Glicko-2 rating or play the same daily puzzle as everyone else, plus unrated bonus puzzles after you finish.
+- **Click-to-Move & Drag-and-Drop:** Play smoothly on trackpad or mouse, with hints, board flip, and 3 live board themes (*Club Green*, *Walnut*, *Editorial*).
+- **Zero-Flash, React-Safe Blocking:** Feeds, sidebars, Shorts/Stories, and sort/composer clutter are hidden immediately at `document_start` via attribute-gated CSS—never mutating React/Polymer DOM trees, and restoring instantaneously when paused.
+- **Analytics Popup:** Interactive hover-scrubbing rating curve, 8 progression tiers (*Beginner* → *Grandmaster*), streak tracking, 18-week activity heatmap, and solve-speed breakdown in light & dark modes.
+- **Zen Mode:** Full-screen distraction-free dark board (`Esc` to exit).
+- **100% Local & Free:** Zero telemetry, no account required, all stats stay in `chrome.storage.local`.
 
-</td>
-<td width="50%">
+## Installation
 
-### 📊 **Comprehensive Analytics** 
-- Real-time rating tracking
-- Activity heatmaps
-- Performance insights
-
-</td>
-</tr>
-<tr>
-<td>
-
-### 💰 **Completely Free**
-- No premium features
-- No subscriptions
-- Full functionality for everyone
-
-</td>
-<td>
-
-### 🏆 **8-Tier Progression**
-- Beginner → Grandmaster
-- Visual badges & milestones
-- Clear improvement goals
-
-</td>
-</tr>
-<tr>
-<td colspan="2">
-
-### 🧘 **Distraction-Free Experience**
-- **Zen Mode**: Board-only focus
-- **Instant Blocking**: No feed flash
-- Clean, minimal interface
-
-</td>
-</tr>
-</table>
-
-<div align="center">
-  <img src="public/images/analytics.png" alt="Analytics Dashboard" width="700">
-</div>
-
----
-
-## 🚀 How it works
-
-```
-1️⃣ Install → 2️⃣ Visit Supported Platforms → 3️⃣ Solve Puzzles → 4️⃣ Track Progress → 5️⃣ Level Up
-```
-
-## 🌐 Supported Platforms
-
-| Platform | Status |
-|----------|--------|
-| **LinkedIn** | ✅ Available |
-| **Twitter** | 🔜 Coming Soon |
-| **Instagram** | 🔜 Coming Soon |
-| **TikTok** | 🔜 Coming Soon |
-
----
-
-## 🔧 Installation
-
-**[Chrome Web Store](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)**  
-**[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)**
+- **[Chrome Web Store](https://chromewebstore.google.com/detail/chess-instead-of-posts/jaagjgijdgnpfmmjnkdeianmmhebfglf)**
+- **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/chess-instead-of-posts)**
 
 <details>
-<summary><strong>📦 Install from source</strong></summary>
+<summary><strong>Install from source</strong></summary>
 
 1. Clone this repository
-2. Open Chrome → `chrome://extensions/`
-3. Enable "Developer mode"
-4. Click "Load unpacked" → select folder
+2. Open `chrome://extensions/` and enable **Developer mode**
+3. Click **Load unpacked** and select this folder
 
 </details>
 
----
+## Contributing
 
-## 🔒 Privacy & Technical
-
-- 🚫 **No data collection** - everything stays local
-- 📱 **No account required** - install and play
-- ⚡ **Lightweight** - minimal performance impact
-- 🧠 **Glicko-2 rating system** - accurate skill assessment
-
----
-
-## 🤝 Contributing
-
-Issues and PRs welcome! Made with ❤️ for chess enthusiasts.
-
----
+Issues and pull requests are welcome. Licensed under [MIT](./LICENSE).

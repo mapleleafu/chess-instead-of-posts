@@ -1,36 +1,53 @@
+<div class="sg-header">
+  <div class="sg-brand">
+    <img class="sg-brand-mark" src="{{logoUrl}}" alt="" />
+    <span class="sg-brand-name">The Scroll Gambit</span>
+  </div>
+</div>
+
 <div class="completion-hero {{statusClass}}">
   <div class="hero-icon" aria-hidden="true">{{statusIcon}}</div>
   <h1 class="hero-title">{{statusTitle}}</h1>
-  <p class="hero-sub">{{statusSubtitle}}</p>
 </div>
 
 <div class="completion-stats-grid">
   <div class="stat-card">
-    <div class="stat-label">Your rating</div>
-    <div class="stat-value">{{userRating}}</div>
-    <div class="tier-chip" style="--tier-color: {{userTierColor}};">
-      <span class="tier-chip-icon" aria-hidden="true">{{userTierIcon}}</span>
-      <span>{{userTierName}}</span>
+    <div class="stat-label">Rating</div>
+    <div class="stat-value-row">
+      <span class="stat-value">{{userRating}}</span>
+      {{ratingDeltaHtml}}
     </div>
-    {{ratingDeltaHtml}}
+    <div class="stat-sub">{{userTierName}}</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Puzzle rating</div>
-    <div class="stat-value">{{puzzleRating}}</div>
-    <div class="diff-chip" style="--diff-color: {{difficultyColor}};">
-      <span>{{difficultyLabel}}</span>
+    <div class="stat-label">Puzzle</div>
+    <div class="stat-value-row">
+      <span class="stat-value">{{puzzleRating}}</span>
     </div>
+    <div class="stat-sub">{{difficultyLabel}}</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Time spent</div>
-    <div class="stat-value">{{timeSpent}}</div>
+    <div class="stat-label">Time</div>
+    <div class="stat-value-row">
+      <span class="stat-value">{{timeSpent}}</span>
+    </div>
+    <div class="stat-sub">{{streakSub}}</div>
   </div>
 </div>
 
-<div class="completion-actions">
-  <button id="solveAgainBtn" class="chess-btn chess-btn-primary large-btn">
-    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-    <span>Replay Puzzle</span>
-  </button>
+<div class="completion-footer">
+  <div class="completion-actions">
+    <button id="solveAgainBtn" type="button" class="chess-btn large-btn">
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+      <span>Replay</span>
+    </button>
+    <button id="bonusPuzzleBtn" type="button" class="chess-btn secondary-large-btn">
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <span>Bonus puzzle</span>
+    </button>
+  </div>
+  <div class="sg-countdown-wrap">
+    <div class="sg-countdown-track" aria-hidden="true"><span id="sg-countdown-fill"></span></div>
+    <div class="next-info" id="nextInfo" aria-live="off"></div>
+  </div>
 </div>
-<div class="next-info" id="nextInfo" aria-live="off"></div>

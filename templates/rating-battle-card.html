@@ -1,34 +1,18 @@
 <div class="rating-battle-card {{difficultyClass}}">
   <div class="rating-player-side your-side">
-    <div class="chess-piece-bg" aria-hidden="true">♔</div>
-    <div class="rating-content">
-      <div class="rating-label">Your rating</div>
-      <div class="rating-main" title="±{{userRatingRd}} RD">
-        <span class="rating-number">{{userRating}}</span>
-        <div class="tier-badge" style="--tier-color: {{userTierColor}};">
-          <span class="tier-icon" aria-hidden="true">{{userTierIcon}}</span>
-          <span class="tier-name">{{userTierName}}</span>
-        </div>
-      </div>
+    <div class="rating-label">You</div>
+    <div class="rating-main" title="±{{userRatingRd}} RD">
+      <span class="rating-number">{{userRating}}</span>
       {{ratingChangeHtml}}
     </div>
-  </div>
-
-  <div class="vs-divider" aria-hidden="true">
-    <div class="vs-circle"><span class="vs-text">vs</span></div>
+    <div class="rating-meta">{{userTierName}}</div>
   </div>
 
   <div class="rating-player-side puzzle-side">
-    <div class="chess-piece-bg" aria-hidden="true">♚</div>
-    <div class="rating-content">
-      <div class="rating-label">Puzzle rating</div>
-      <div class="rating-main">
-        <span class="rating-number">{{puzzleRating}}</span>
-        <div class="difficulty-badge" style="--diff-color: {{puzzleDiffColor}};">
-          <span class="diff-icon" aria-hidden="true">{{difficultyIcon}}</span>
-          <span class="diff-name">{{puzzleDiffLabel}}</span>
-        </div>
-      </div>
+    <div class="rating-label">Puzzle</div>
+    <div class="rating-main">
+      <span class="rating-number">{{puzzleRating}}</span>
     </div>
+    <div class="rating-meta">{{puzzleDiffLabel}}</div>
   </div>
 </div>

@@ -2,75 +2,92 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Chess Instead of Posts</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>The Scroll Gambit</title>
     <link rel="stylesheet" href="styles/popup.css" />
     <script src="utils/constants.js"></script>
+    <script src="utils/platforms.js"></script>
   </head>
   <body>
-    <div id="statsView">
-      <header class="bar bar--stats">
-        <h1 class="brand">
-          <img class="brand-mark" src="static/images/icons/logo-small.svg" alt="" />
-          Chess Instead of Posts
-        </h1>
-        <button id="openSettings" class="icon-btn" aria-label="Settings">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path
-              d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-          </svg>
-        </button>
-      </header>
+    <header class="masthead">
+      <div class="brand">
+        <img class="brand-mark" src="static/images/icons/logo-small.svg" alt="" />
+        <h1>The Scroll Gambit</h1>
+      </div>
+      <button class="switch" role="switch" id="extensionOn" aria-label="Enable The Scroll Gambit"></button>
+    </header>
 
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tabStats" aria-selected="true" aria-controls="statsView">Overview</button>
+      <button class="tab" role="tab" id="tabSettings" aria-selected="false" aria-controls="settingsView">Settings</button>
+    </nav>
+
+    <div class="paused-banner" id="pausedBanner" hidden>
+      <span>Paused</span>
+      <button type="button" id="resumeBtn">Resume</button>
+    </div>
+
+    <div id="statsView" role="tabpanel" aria-labelledby="tabStats">
       <div id="emptyState" class="empty" hidden>
-        <div class="empty-rating num" id="emptyRating">1500</div>
-        <p>Your first puzzle sets your rating</p>
-        <button id="openLinkedIn" class="btn">Open LinkedIn</button>
+        <div class="empty-card">
+          <div class="empty-rating num" id="emptyRating">1500</div>
+          <p class="empty-title">Solve your first puzzle</p>
+          <button id="openLinkedIn" class="btn-primary">Open LinkedIn</button>
+        </div>
       </div>
 
-      <main id="stats" class="stats" hidden>
-        <section aria-label="Rating">
-          <div class="rating-head">
-            <span class="muted">Rating</span>
-            <div class="seg" role="radiogroup" aria-label="Period" id="period">
+      <main id="stats" class="canvas" hidden>
+        <section class="hero-card" aria-label="Rating">
+          <div class="hero-top">
+            <span class="hero-label">Rating</span>
+            <div class="seg seg--dark" role="radiogroup" aria-label="Period" id="period">
               <button role="radio" class="num" data-days="7">7D</button>
               <button role="radio" class="num" data-days="30">30D</button>
               <button role="radio" class="num" data-days="90">90D</button>
               <button role="radio" class="num" data-days="all">All</button>
             </div>
           </div>
+
           <div class="rating-now">
             <span class="rating-value num" id="ratingValue"></span>
             <span class="rating-delta num" id="ratingDelta"></span>
           </div>
-          <svg class="chart" id="ratingChart" role="img" width="388" height="112" viewBox="0 0 388 112"></svg>
-          <div class="chart-axis muted"><span id="chartFrom"></span><span>Today</span></div>
+
+          <div class="chart-wrap" id="chartWrap">
+            <svg class="chart" id="ratingChart" role="img" width="352" height="104" viewBox="0 0 352 104"></svg>
+            <div class="chart-tooltip num" id="chartTooltip" hidden></div>
+          </div>
+          <div class="chart-axis"><span id="chartFrom"></span><span>Today</span></div>
+
           <div class="tier">
             <span class="tier-name" id="tierName"></span>
             <div class="tier-bar" role="progressbar" id="tierBar" aria-valuemin="0" aria-valuemax="100"><span></span></div>
-            <span class="muted" id="tierNext"></span>
+            <span class="tier-next" id="tierNext"></span>
           </div>
         </section>
 
-        <dl class="kpis">
-          <div class="kpi">
-            <dt>Success</dt>
-            <dd class="num"><span id="kpiRate"></span><span class="kpi-sub" id="kpiRateSub"></span></dd>
+        <dl class="bento-kpis">
+          <div class="bento-tile">
+            <dt>Accuracy</dt>
+            <dd class="num" id="kpiRate"></dd>
+            <span class="kpi-sub" id="kpiRateSub"></span>
           </div>
-          <div class="kpi">
-            <dt>Avg time</dt>
-            <dd class="num"><span id="kpiTime"></span><span class="kpi-sub" id="kpiTimeSub"></span></dd>
+          <div class="bento-tile">
+            <dt>Avg pace</dt>
+            <dd class="num" id="kpiTime"></dd>
+            <span class="kpi-sub" id="kpiTimeSub"></span>
           </div>
-          <div class="kpi">
+          <div class="bento-tile">
             <dt>Streak</dt>
-            <dd class="num"><span id="kpiStreak"></span><span class="kpi-sub" id="kpiStreakSub"></span></dd>
+            <dd class="num" id="kpiStreak"></dd>
+            <span class="kpi-sub" id="kpiStreakSub"></span>
           </div>
         </dl>
 
-        <section aria-labelledby="activityTitle">
-          <div class="section-head">
+        <section class="sheet" aria-labelledby="activityTitle">
+          <div class="sheet-head">
             <h2 id="activityTitle">Activity</h2>
-            <span class="muted">18 weeks</span>
+            <span class="sheet-meta" id="heatReadout"></span>
           </div>
           <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
           <div class="heat" id="heat" role="img"></div>
@@ -80,10 +97,10 @@
           </div>
         </section>
 
-        <section aria-labelledby="timeTitle">
-          <div class="section-head">
-            <h2 id="timeTitle">Solve time</h2>
-            <span class="muted" id="timeCount"></span>
+        <section class="sheet" aria-labelledby="timeTitle">
+          <div class="sheet-head">
+            <h2 id="timeTitle">Solve speed</h2>
+            <span class="sheet-meta num" id="timeCount"></span>
           </div>
           <div class="time-bar" id="timeBar" role="img"></div>
           <div class="time-key" id="timeKey"></div>
@@ -91,66 +108,124 @@
       </main>
     </div>
 
-    <div id="settingsView" hidden>
-      <header class="bar bar--settings">
-        <button id="closeSettings" class="icon-btn" aria-label="Back to stats">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-        </button>
-        <h1>Settings</h1>
-      </header>
+    <div id="settingsView" role="tabpanel" aria-labelledby="tabSettings" hidden>
+      <main class="canvas settings-body" id="settingsBody">
+        <section class="sheet" aria-labelledby="platformsTitle">
+          <div class="sheet-head">
+            <h2 id="platformsTitle">Platforms</h2>
+          </div>
+          <div class="surface-grid" id="platformList">
+            <button class="surface-tile" role="checkbox" data-platform="linkedin">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>LinkedIn</span>
+            </button>
+            <button class="surface-tile" role="checkbox" data-platform="x">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>X</span>
+            </button>
+            <button class="surface-tile" role="checkbox" data-platform="facebook">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>Facebook</span>
+            </button>
+            <button class="surface-tile" role="checkbox" data-platform="instagram">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>Instagram</span>
+            </button>
+            <button class="surface-tile" role="checkbox" data-platform="reddit">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>Reddit</span>
+            </button>
+            <button class="surface-tile" role="checkbox" data-platform="youtube">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>
+              <span>YouTube</span>
+            </button>
+          </div>
+        </section>
 
-      <main class="settings">
-        <div class="master" id="master">
-          <span id="masterLabel"></span>
-          <button class="switch" role="switch" id="extensionOn" aria-labelledby="masterLabel"></button>
-        </div>
+        <section class="sheet" aria-labelledby="themeTitle">
+          <div class="sheet-head">
+            <h2 id="themeTitle">Board</h2>
+          </div>
+          <div class="theme-grid" role="radiogroup" aria-labelledby="themeTitle" id="boardTheme">
+            <button type="button" class="theme-card" role="radio" data-theme="club">
+              <span class="mini-board mini-board--club" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span class="theme-name">Club Green</span>
+            </button>
+            <button type="button" class="theme-card" role="radio" data-theme="walnut">
+              <span class="mini-board mini-board--walnut" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span class="theme-name">Walnut</span>
+            </button>
+            <button type="button" class="theme-card" role="radio" data-theme="editorial">
+              <span class="mini-board mini-board--editorial" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span class="theme-name">Editorial</span>
+            </button>
+          </div>
+        </section>
 
-        <div class="settings-body" id="settingsBody">
-          <section aria-labelledby="puzzlesTitle">
+        <section class="sheet sheet--rows" aria-labelledby="puzzlesTitle">
+          <div class="sheet-head">
             <h2 id="puzzlesTitle">Puzzles</h2>
-            <div class="rows">
-              <div class="row">
-                <span id="dailyLabel">Daily puzzle</span>
-                <button class="switch" role="switch" id="dailyOn" aria-labelledby="dailyLabel"></button>
-              </div>
-              <div class="row">
-                <span id="zenLabel">Start in zen mode</span>
-                <button class="switch" role="switch" id="zenOn" aria-labelledby="zenLabel"></button>
-              </div>
-              <div class="row">
-                <span id="modeLabel">Puzzle pick</span>
-                <div class="seg seg--text" role="radiogroup" aria-labelledby="modeLabel" id="puzzleMode">
-                  <button role="radio" data-mode="adaptive">Adaptive</button>
-                  <button role="radio" data-mode="daily">Shared</button>
-                </div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <span id="dailyLabel" class="row-title">Daily puzzle</span>
+              <button class="switch" role="switch" id="dailyOn" aria-labelledby="dailyLabel"></button>
+            </div>
+            <div class="row">
+              <span id="zenLabel" class="row-title">Auto zen mode</span>
+              <button class="switch" role="switch" id="zenOn" aria-labelledby="zenLabel"></button>
+            </div>
+            <div class="row">
+              <span id="modeLabel" class="row-title">Selection</span>
+              <div class="seg seg--light" role="radiogroup" aria-labelledby="modeLabel" id="puzzleMode">
+                <button role="radio" data-mode="adaptive">Adaptive</button>
+                <button role="radio" data-mode="daily">Shared</button>
               </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section aria-labelledby="soundTitle">
+        <section class="sheet sheet--rows" aria-labelledby="distractionsTitle">
+          <div class="sheet-head">
+            <h2 id="distractionsTitle">Distractions</h2>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <span id="sidebarsLabel" class="row-title">Hide sidebars &amp; suggestions</span>
+              <button class="switch" role="switch" id="sidebarsOn" aria-labelledby="sidebarsLabel"></button>
+            </div>
+            <div class="row">
+              <span id="shortsLabel" class="row-title">Hide Shorts &amp; Stories</span>
+              <button class="switch" role="switch" id="shortsOn" aria-labelledby="shortsLabel"></button>
+            </div>
+            <div class="row">
+              <span id="composersLabel" class="row-title">Hide composers &amp; sort bars</span>
+              <button class="switch" role="switch" id="composersOn" aria-labelledby="composersLabel"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet" aria-labelledby="soundTitle">
+          <div class="sheet-head">
             <h2 id="soundTitle">Sound</h2>
-            <div class="sound" id="sound">
-              <button class="icon-btn" id="mute" aria-label="Mute">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M11 5 6 9H2v6h4l5 4V5z" />
-                  <path id="muteWaves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
-                </svg>
-              </button>
-              <input type="range" id="volume" min="0" max="100" step="5" aria-label="Volume" />
-              <output class="num" id="volumeOut" for="volume"></output>
-            </div>
-          </section>
-
-          <section aria-labelledby="hideTitle">
-            <h2 id="hideTitle">Hide on LinkedIn</h2>
-            <div class="rows" id="hideList">
-              <button class="check" role="checkbox" data-key="hideFeedEntry"><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>Post composer</button>
-              <button class="check" role="checkbox" data-key="hideDropdown"><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>Sort by menu</button>
-              <button class="check" role="checkbox" data-key="hideLayoutAside"><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>Right sidebar</button>
-              <button class="check" role="checkbox" data-key="hideSidebar"><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg></span>Left sidebar</button>
-            </div>
-          </section>
-        </div>
+            <output class="sheet-meta num" id="volumeOut" for="volume"></output>
+          </div>
+          <div class="sound" id="sound">
+            <button class="icon-btn" id="mute" aria-label="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                <path id="muteWaves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+              </svg>
+            </button>
+            <input type="range" id="volume" min="0" max="100" step="5" aria-label="Volume" />
+          </div>
+        </section>
       </main>
     </div>
 

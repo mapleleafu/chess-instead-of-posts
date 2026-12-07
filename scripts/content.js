@@ -2,6 +2,10 @@ const boardState = {
   board: null,
   game: null,
   isBoardLocked: false,
+  selectedSquare: null,
+  dragStartedOnSelected: false,
+  lastDropSelectAt: 0,
+  lastDropSquare: null,
 };
 
 const puzzleState = {
@@ -10,6 +14,8 @@ const puzzleState = {
   fen: null,
   currentMoveIndex: 0,
   isPuzzleMode: true,
+  isBonus: false,
+  isReplay: false,
   startTime: null,
   hasIncorrectMoves: false,
   rating: null,
@@ -21,6 +27,7 @@ const userState = {
   glickoRanking: null,
   isRatingUpdated: false,
   ratingChange: null,
+  streak: 0,
 };
 
 const svgIcon = (paths, className = "btn-icon") =>
@@ -77,6 +84,7 @@ const runtimeState = {
   activeView: null, // null | 'puzzle' | 'completion'
   activePuzzleId: null,
   activePuzzleMode: null,
+  manualPlayMode: null, // null | 'replay' | 'bonus'
   isSyncing: false,
   pendingSync: false,
   pendingForceRerender: false,
@@ -88,17 +96,13 @@ const runtimeState = {
   countdownInterval: null,
 };
 
+const getCurrentPlatform = () => detectPlatformFromUrl(window.location.href);
+
 const checkSite = () => {
-  if (window.__CIOP__?.isLinkedInFeedPage) {
-    return window.__CIOP__.isLinkedInFeedPage(window.location.href);
-  }
-  try {
-    const parsed = new URL(window.location.href);
-    const pathname = parsed.pathname.replace(/\/+$/, "") || "/";
-    return /(^|\.)linkedin\.com$/i.test(parsed.hostname) && pathname === "/feed";
-  } catch {
-    return false;
-  }
+  const platformId = getCurrentPlatform();
+  if (!platformId) return false;
+  if (!isFeedRouteForPlatform(platformId, window.location.href)) return false;
+  return !isLoggedOutAuthPage(platformId);
 };
 
 const applyDocumentAttributes = settings => {
@@ -108,16 +112,20 @@ const applyDocumentAttributes = settings => {
   }
   const root = document.documentElement;
   if (!root) return;
-  const merged = { ...DEFAULT_SETTINGS, ...settings };
-  if (!checkSite() || merged.extensionDisabled) {
+  const merged = mergeSettingsWithDefaults(settings);
+  const platformId = getCurrentPlatform();
+  if (!platformId || !checkSite() || !isPlatformEnabled(merged, platformId)) {
     clearDocumentAttributes();
     return;
   }
   root.setAttribute("data-ciop-active", "true");
-  root.setAttribute("data-ciop-hide-feed-entry", merged.hideFeedEntry ? "true" : "false");
-  root.setAttribute("data-ciop-hide-dropdown", merged.hideDropdown ? "true" : "false");
-  root.setAttribute("data-ciop-hide-aside", merged.hideLayoutAside ? "true" : "false");
-  root.setAttribute("data-ciop-hide-sidebar", merged.hideSidebar ? "true" : "false");
+  root.setAttribute("data-ciop-platform", platformId);
+  if (platformId === "linkedin") {
+    root.setAttribute("data-ciop-hide-feed-entry", merged.hideFeedEntry ? "true" : "false");
+    root.setAttribute("data-ciop-hide-dropdown", merged.hideDropdown ? "true" : "false");
+    root.setAttribute("data-ciop-hide-aside", merged.hideLayoutAside ? "true" : "false");
+    root.setAttribute("data-ciop-hide-sidebar", merged.hideSidebar ? "true" : "false");
+  }
 };
 
 const clearDocumentAttributes = () => {
@@ -128,6 +136,7 @@ const clearDocumentAttributes = () => {
   const root = document.documentElement;
   if (!root) return;
   root.removeAttribute("data-ciop-active");
+  root.removeAttribute("data-ciop-platform");
   root.removeAttribute("data-ciop-hide-feed-entry");
   root.removeAttribute("data-ciop-hide-dropdown");
   root.removeAttribute("data-ciop-hide-aside");
@@ -188,20 +197,7 @@ const clearActiveTimers = () => {
 };
 
 const getChessMountTarget = () => {
-  const mainEl = document.querySelector("main");
-  if (!mainEl) return null;
-
-  const mainFeed = mainEl.querySelector('[data-testid="mainFeed"]');
-  if (mainFeed && !mainFeed.matches('[componentkey*="container-update-list_mainFeed"]')) {
-    return mainFeed;
-  }
-
-  const lazyContainer = mainEl.querySelector('[componentkey*="container-update-list_mainFeed"]');
-  if (lazyContainer?.parentElement && mainEl.contains(lazyContainer.parentElement) && lazyContainer.parentElement !== mainEl) {
-    return lazyContainer.parentElement;
-  }
-
-  return mainEl;
+  return getPlatformMountTarget(getCurrentPlatform());
 };
 
 const findSafeCardWrapper = (element, stopBoundary, excludedElements = []) => {
@@ -243,6 +239,86 @@ const findSortByTrigger = root => {
     const text = (el.innerText || el.textContent || "").trim();
     return /^Sort by\b/i.test(text);
   });
+};
+
+const tagRedditElements = onFeedRoute => {
+  const mainEl = document.querySelector("main#main-content, main.main, main");
+
+  // Tag logged-out signup card / Popular Communities / Related Posts sidebars that may lack stable IDs
+  querySelectorAllSafe("aside, nav, section, div", document.body).forEach(el => {
+    if (isInsideExtensionUI(el) || el.id === "chess-container" || el.hasAttribute("data-ciop-role")) return;
+    if (mainEl && (el === mainEl || el.contains(mainEl))) return;
+    if (el.querySelector("header, reddit-header-large, shreddit-post, #chess-container")) return;
+    const text = (el.textContent || "").trim();
+    if (!text || text.length > 1800) return;
+
+    const isLeftPromo = /Join the most real place on the internet/i.test(text) && el.offsetWidth > 0 && el.offsetWidth < 420;
+    const isRightAside = el.tagName === "ASIDE" && (/Popular Communities|Related Answers|More posts you may like/i.test(text) || el.offsetWidth < 420);
+    if (isLeftPromo || isRightAside) {
+      setCiopRole(el, "sidebar-distraction");
+    }
+  });
+
+  if (mainEl && document.documentElement.getAttribute("data-ciop-hide-sidebars") === "true") {
+    let ancestor = mainEl.parentElement;
+    while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+      const cs = getComputedStyle(ancestor);
+      const cols = cs.gridTemplateColumns && cs.gridTemplateColumns !== "none" ? cs.gridTemplateColumns.trim().split(/\s+/) : [];
+      const hasMultiColGrid = (cs.display === "grid" || cs.display === "inline-grid") && cols.length > 1;
+      const hasLeftSidebarOffset = parseFloat(cs.paddingLeft) >= 120 || parseFloat(cs.marginLeft) >= 120;
+      if (hasMultiColGrid || hasLeftSidebarOffset) {
+        if (ancestor.getAttribute("data-ciop-role") !== "reddit-layout-center") {
+          ancestor.setAttribute("data-ciop-role", "reddit-layout-center");
+        }
+      }
+      ancestor = ancestor.parentElement;
+    }
+  }
+
+  if (onFeedRoute && mainEl) {
+    // Hide the Best / Everywhere / View sort bar row right above the feed on Reddit home
+    const sortEl = querySelectorSafe('shreddit-sort-dropdown, [slot="feed-controls"]', mainEl.parentElement || document);
+    if (sortEl && !isInsideExtensionUI(sortEl)) {
+      let row = sortEl;
+      while (
+        row.parentElement &&
+        row.parentElement !== mainEl &&
+        row.parentElement !== document.body &&
+        !row.parentElement.querySelector("#chess-container, shreddit-feed, shreddit-post")
+      ) {
+        row = row.parentElement;
+      }
+      setCiopRole(row, "sort-bar");
+    }
+  }
+};
+
+const tagPlatformElements = () => {
+  const root = document.documentElement;
+  const platformId = getCurrentPlatform();
+  if (!platformId || !root.hasAttribute("data-ciop-platform")) return;
+
+  const onFeedRoute = root.getAttribute("data-ciop-active") === "true";
+
+  if (platformId === "linkedin" && onFeedRoute) {
+    tagLinkedInElements();
+    return;
+  }
+
+  if (platformId === "reddit") {
+    tagRedditElements(onFeedRoute);
+    return;
+  }
+
+  if (platformId === "instagram" && onFeedRoute) {
+    const mainEl = document.querySelector('main[role="main"]') || document.querySelector("main");
+    if (!mainEl) return;
+    [...mainEl.children].forEach(child => {
+      if (isInsideExtensionUI(child) || child.id === "chess-container" || child.querySelector("#chess-container")) return;
+      if (child.querySelector('form#loginForm, input[name="username"]')) return;
+      setCiopRole(child, "feed-extra");
+    });
+  }
 };
 
 const tagLinkedInElements = () => {
@@ -309,7 +385,7 @@ const tagLinkedInElements = () => {
   }
 };
 
-const teardownExtensionUI = ({ clearTags = true } = {}) => {
+const teardownExtensionUI = ({ clearTags = true, resetManualMode = true } = {}) => {
   runtimeState.renderGeneration++;
   clearActiveTimers();
 
@@ -317,6 +393,10 @@ const teardownExtensionUI = ({ clearTags = true } = {}) => {
   if (zenMode) {
     zenMode.remove();
     document.body.style.overflow = "";
+    if (zenKeyHandler) {
+      document.removeEventListener("keydown", zenKeyHandler);
+      zenKeyHandler = null;
+    }
   }
 
   if (boardState.board) {
@@ -346,6 +426,9 @@ const teardownExtensionUI = ({ clearTags = true } = {}) => {
   runtimeState.activeView = null;
   runtimeState.activePuzzleId = null;
   runtimeState.activePuzzleMode = null;
+  if (resetManualMode) {
+    runtimeState.manualPlayMode = null;
+  }
 
   if (clearTags) {
     clearCiopRoles();
@@ -431,16 +514,16 @@ const updateRatingCards = async (hideRatingChange = false) => {
 
     ratingSection = document.createElement("div");
     ratingSection.id = "rating-cards";
-    ratingSection.style.cssText = `
-      position: relative;
-      margin-top: 24px;
-    `;
 
     const chessButtons = document.getElementById("chess-buttons");
     container.insertBefore(ratingSection, chessButtons);
   }
 
   const userRating = Math.round(userState.rating?.getRating() || 1500);
+  const headerRatingEl = document.getElementById("sg-header-rating");
+  if (headerRatingEl) {
+    headerRatingEl.textContent = String(userRating);
+  }
   const puzzleDiff = puzzleState.rating ? getPuzzleDifficulty(puzzleState.rating) : null;
   const userTier = getUserTier(userRating);
 
@@ -449,11 +532,10 @@ const updateRatingCards = async (hideRatingChange = false) => {
 
   const ratingChangeHtml =
     userState.ratingChange && !hideRatingChange
-      ? `<div class="rating-change ${userState.ratingChange > 0 ? "positive" : "negative"}">
+      ? `<span class="rating-change ${userState.ratingChange > 0 ? "positive" : "negative"}">
          ${userState.ratingChange > 0 ? ICONS.up : ICONS.down}
-         <span class="change-value">${userState.ratingChange > 0 ? "+" : ""}${userState.ratingChange}</span>
-         <span class="change-label">points</span>
-       </div>`
+         <span class="change-value">${userState.ratingChange > 0 ? "+" : "−"}${Math.abs(userState.ratingChange)}</span>
+       </span>`
       : "";
 
   const template = await loadTemplate("rating-battle-card");
@@ -514,8 +596,9 @@ const highlightSquare = (square, isHint = false) => {
 };
 
 const removeHighlights = () => {
+  boardState.selectedSquare = null;
   document.querySelectorAll("#board .square-55d63").forEach(square => {
-    square.classList.remove("move-dest", "piece-capture", "hint");
+    square.classList.remove("move-dest", "piece-capture", "hint", "selected");
   });
 };
 
@@ -555,6 +638,7 @@ const removeCheckHighlight = () => {
 };
 
 const savePuzzleAttempt = async options => {
+  if (puzzleState.isBonus || puzzleState.isReplay) return;
   const { isSolved = false, isFinished = false } = options || {};
 
   if (!userState.isRatingUpdated) {
@@ -648,11 +732,19 @@ const updateBoardPosition = (fen, animate = true) => {
   boardState.board.position(fen, animate ? { animate: true } : false);
 };
 
-const updateStatus = text => {
+const updateStatus = (text, tone = "neutral") => {
   const status = document.getElementById("status");
   if (!status) return;
 
   status.textContent = text;
+  status.dataset.tone = tone;
+};
+
+const updateTurnIndicator = color => {
+  const dot = document.getElementById("sg-turn-dot");
+  if (dot) {
+    dot.dataset.turn = color === "Black" || color === "b" ? "b" : "w";
+  }
 };
 
 const updateStatusText = () => {
@@ -695,13 +787,53 @@ const loadPuzzlesFromCSV = async () => {
   return { puzzles, totalPuzzles: puzzles.length };
 };
 
+const computeCurrentStreak = attempts => {
+  if (!Array.isArray(attempts) || attempts.length === 0) return 0;
+  const DAY_MS = 86400000;
+  const startOfDay = d => {
+    const dt = new Date(d);
+    dt.setHours(0, 0, 0, 0);
+    return dt.getTime();
+  };
+  const solvedDays = new Set();
+  attempts.forEach(a => {
+    if (a?.isSolved && a.timestamp) solvedDays.add(startOfDay(a.timestamp));
+  });
+  let day = startOfDay(Date.now());
+  if (!solvedDays.has(day)) day -= DAY_MS;
+  let streak = 0;
+  while (solvedDays.has(day)) {
+    streak++;
+    day -= DAY_MS;
+  }
+  return streak;
+};
+
+const showPostSolveBar = ({ label = "Bonus puzzle solved", buttonLabel = "Next bonus" } = {}) => {
+  const container = document.getElementById("chess-container");
+  if (!container || container.querySelector(".sg-bonus-bar")) return;
+  const bar = document.createElement("div");
+  bar.className = "sg-bonus-bar";
+  bar.innerHTML = `
+    <span>${label}</span>
+    <button id="nextBonusBtn" type="button" class="chess-btn">${buttonLabel}</button>
+  `;
+  const buttons = document.getElementById("chess-buttons");
+  container.insertBefore(bar, buttons);
+  bar.querySelector("#nextBonusBtn")?.addEventListener("click", async () => {
+    const settings = await getSettings();
+    await startBonusPuzzle(settings);
+  });
+};
+
 const initiatePuzzle = () => {
   if (!puzzleState.moves || puzzleState.moves.length === 0) return;
 
   const generation = runtimeState.renderGeneration;
   const playerColor = boardState.game.turn() === "b" ? "White" : "Black";
   toggleLockBoard(true);
-  updateStatus(`Your turn. Find the best move for ${playerColor}.`);
+  updateTurnIndicator(playerColor);
+  updateStatus(`${playerColor} to move`);
 
   if (runtimeState.initiateTimer) {
     clearTimeout(runtimeState.initiateTimer);
@@ -738,15 +870,21 @@ const validateUserMove = move => {
     if (puzzleState.currentMoveIndex >= puzzleState.moves.length) {
       playConfettiEffect();
       playSound("Victory");
-      updateStatus("Success! Puzzle completed.");
+      updateStatus("Solved", "success");
       puzzleState.isPuzzleMode = false;
       toggleLockBoard(false);
       toggleZenModeManually(false);
-      if (!puzzleState.hasIncorrectMoves) savePuzzleAttempt({ isSolved: true });
+      if (puzzleState.isBonus) {
+        showPostSolveBar({ label: "Bonus solved", buttonLabel: "Next bonus" });
+      } else if (puzzleState.isReplay) {
+        showPostSolveBar({ label: "Replay solved", buttonLabel: "Bonus puzzle" });
+      } else if (!puzzleState.hasIncorrectMoves) {
+        savePuzzleAttempt({ isSolved: true });
+      }
       return true;
     }
 
-    updateStatus("Best move! Keep going...");
+    updateStatus("Best move", "success");
     const generation = runtimeState.renderGeneration;
     if (runtimeState.opponentMoveTimer) {
       clearTimeout(runtimeState.opponentMoveTimer);
@@ -760,7 +898,7 @@ const validateUserMove = move => {
   } else {
     playSound("Error");
     putMark(move.to, false);
-    updateStatus("That's not the move! Try something else.");
+    updateStatus("Try again", "error");
 
     if (!puzzleState.hasIncorrectMoves) {
       puzzleState.hasIncorrectMoves = true;
@@ -845,8 +983,51 @@ const onDragStart = (square, piece) => {
     return false;
   }
 
+  boardState.dragStartedOnSelected = boardState.selectedSquare === square;
+  boardState.selectedSquare = null;
   highlightPossibleMoves(square);
   return true;
+};
+
+const attachClickToMove = () => {
+  const boardEl = document.getElementById("board");
+  if (!boardEl || boardEl.dataset.clickBound === "true") return;
+  boardEl.dataset.clickBound = "true";
+
+  boardEl.addEventListener("click", e => {
+    if (!boardState.game || boardState.isBoardLocked || boardState.game.game_over()) return;
+    const squareEl = e.target.closest?.(".square-55d63");
+    if (!squareEl) return;
+    const match = squareEl.className.match(/square-([a-h][1-8])/);
+    if (!match) return;
+    const clickedSquare = match[1];
+    if (clickedSquare === boardState.lastDropSquare && Date.now() - boardState.lastDropSelectAt < 80) return;
+
+    if (boardState.selectedSquare) {
+      if (boardState.selectedSquare === clickedSquare) {
+        removeHighlights();
+        return;
+      }
+
+      const legalMoves = boardState.game.moves({ square: boardState.selectedSquare, verbose: true });
+      const isLegalTarget = legalMoves.some(m => m.to === clickedSquare);
+      if (isLegalTarget) {
+        const from = boardState.selectedSquare;
+        removeHighlights();
+        makeMove(from, clickedSquare, { isUserMove: true, animate: true });
+        return;
+      }
+    }
+
+    const piece = boardState.game.get(clickedSquare);
+    if (piece && piece.color === boardState.game.turn()) {
+      highlightPossibleMoves(clickedSquare);
+      boardState.selectedSquare = clickedSquare;
+      squareEl.classList.add("selected");
+    } else {
+      removeHighlights();
+    }
+  });
 };
 
 const highlightPossibleMoves = square => {
@@ -862,6 +1043,28 @@ const highlightPossibleMoves = square => {
 
 const onDrop = (from, to) => {
   if (boardState.game.game_over() || boardState.isBoardLocked) return "snapback";
+
+  // Clicking own piece without dragging toggles click-to-move selection
+  if (from === to) {
+    const wasSelected = boardState.dragStartedOnSelected;
+    boardState.dragStartedOnSelected = false;
+    boardState.lastDropSelectAt = Date.now();
+    boardState.lastDropSquare = from;
+    if (wasSelected) {
+      removeHighlights();
+    } else {
+      highlightPossibleMoves(from);
+      boardState.selectedSquare = from;
+      document.querySelector(`#board .square-${from}`)?.classList.add("selected");
+    }
+    return "snapback";
+  }
+
+  boardState.dragStartedOnSelected = false;
+  if (to === "offboard") {
+    removeHighlights();
+    return "snapback";
+  }
 
   const result = makeMove(from, to, { isUserMove: true, animate: false });
   return result === "snapback" ? "snapback" : undefined;
@@ -910,6 +1113,7 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
 
   const container = document.createElement("div");
   container.id = "chess-container";
+  container.dataset.surfaceTheme = detectHostDarkSurface() ? "dark" : "light";
   applyContainerStyles(container);
   container.classList.add("completion-container");
 
@@ -921,32 +1125,32 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
   const userTier = getUserTier(userRating);
 
   const statusIcon = isSuccess ? ICONS.check : ICONS.cross;
-  const statusTitle = isSuccess ? "Puzzle Cracked" : "Puzzle Failed";
-  const statusSubtitle = isSuccess ? "Brilliant! You found the best moves." : "Keep training—tomorrow brings a new challenge.";
+  const statusTitle = isSuccess ? "Puzzle Solved" : "Puzzle Missed";
+  const puzzleRatingRounded = Math.round(puzzle.puzzleRating) || "—";
+  const streakSub = userState.streak > 0 ? `${userState.streak}d streak` : "";
 
   const ratingDeltaHtml =
     ratingDelta !== null
-      ? `<div class="delta-chip ${ratingDelta >= 0 ? "delta-up" : "delta-down"}">
-         ${ratingDelta >= 0 ? "+" + ratingDelta : ratingDelta}
-       </div>`
+      ? `<span class="delta-chip ${ratingDelta >= 0 ? "delta-up" : "delta-down"}">${ratingDelta >= 0 ? "+" + ratingDelta : "−" + Math.abs(ratingDelta)}</span>`
       : "";
 
   const template = await loadTemplate("completion-message");
   if (renderGen !== runtimeState.renderGeneration || !checkSite()) return;
   container.innerHTML = renderTemplate(template, {
+    logoUrl: chrome.runtime.getURL("static/images/icons/logo-small.svg"),
     statusClass: isSuccess ? "success" : "failed",
     statusIcon,
     statusTitle,
-    statusSubtitle,
     userRating,
     userTierColor: userTier.color,
     userTierIcon: userTier.icon,
     userTierName: userTier.name,
     ratingDeltaHtml,
-    puzzleRating: Math.round(puzzle.puzzleRating) || "—",
+    puzzleRating: puzzleRatingRounded,
     difficultyColor: difficulty.color,
     difficultyLabel: difficulty.label,
     timeSpent,
+    streakSub,
   });
 
   mountTarget.appendChild(container);
@@ -965,13 +1169,20 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
       return;
     }
     const now = new Date();
-    const tomorrow = new Date();
+    const startOfToday = new Date(now);
+    startOfToday.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(now);
     tomorrow.setHours(24, 0, 0, 0);
     const diff = Math.max(0, Math.floor((tomorrow - now) / 1000));
+    const elapsedPct = Math.min(100, Math.max(0, ((now - startOfToday) / 86400000) * 100));
+    const fillEl = document.getElementById("sg-countdown-fill");
+    if (fillEl) {
+      fillEl.style.width = `${elapsedPct.toFixed(1)}%`;
+    }
     const h = Math.floor(diff / 3600);
     const m = Math.floor((diff % 3600) / 60);
     const s = diff % 60;
-    el.textContent = `New daily puzzle in ${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
+    el.textContent = `Next in ${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
     if (diff === 0 && runtimeState.countdownInterval) {
       clearInterval(runtimeState.countdownInterval);
       runtimeState.countdownInterval = null;
@@ -981,10 +1192,31 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
   const solveAgainBtn = container.querySelector("#solveAgainBtn");
   if (solveAgainBtn) {
     solveAgainBtn.addEventListener("click", async () => {
+      runtimeState.manualPlayMode = "replay";
       const settings = await getSettings();
-      await setupPuzzle(puzzle, settings, mutationDetected);
+      await setupPuzzle(puzzle, settings, true, { isBonus: false, isReplay: true });
     });
   }
+
+  const bonusBtn = container.querySelector("#bonusPuzzleBtn");
+  if (bonusBtn) {
+    bonusBtn.addEventListener("click", async () => {
+      runtimeState.manualPlayMode = "bonus";
+      const settings = await getSettings();
+      await startBonusPuzzle(settings);
+    });
+  }
+};
+
+const startBonusPuzzle = async settings => {
+  runtimeState.manualPlayMode = "bonus";
+  const puzzles = await ensurePuzzlesLoaded();
+  if (!puzzles?.length) return;
+  const target = userState.rating?.getRating() || DEFAULT_PUZZLE_RATING;
+  const candidates = puzzles.filter(p => p.id !== puzzleState.id && p.rating && Math.abs(p.rating - target) <= 220);
+  const pool = candidates.length > 0 ? candidates : puzzles;
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  await setupPuzzle(formatPuzzle(picked), settings, true, { isBonus: true, isReplay: false });
 };
 
 const playConfettiEffect = () => {
@@ -1031,21 +1263,10 @@ const playConfettiEffect = () => {
 };
 
 const applyContainerStyles = container => {
-  container.style.cssText = `
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15);
-    margin: 20px auto;
-    width: 100%;
-    max-width: 500px;
-    text-align: center;
-  `;
+  container.style.cssText = "";
 };
 
-const createChessboard = async fenCode => {
+const createChessboard = async (fenCode, settings = {}) => {
   const mountTarget = getChessMountTarget();
   if (!mountTarget) return false;
 
@@ -1062,13 +1283,14 @@ const createChessboard = async fenCode => {
     return false;
   }
 
-  const container = createBoardContainer();
+  const container = createBoardContainer(settings);
   if (DEBUG_MODE) await createDebugButtons(container);
   injectStyles();
   mountTarget.appendChild(container);
 
   initializeGame(fenCode);
   setupBoard(fenCode);
+  attachClickToMove();
   attachEventListeners();
   updateButtonStates();
   runtimeState.activeView = "puzzle";
@@ -1143,48 +1365,60 @@ const createDebugButtons = async container => {
 };
 
 const removeExistingElements = () => {
-  teardownExtensionUI({ clearTags: false });
+  teardownExtensionUI({ clearTags: false, resetManualMode: false });
 };
 
-const createBoardContainer = () => {
+const createBoardContainer = (settings = {}) => {
   const container = document.createElement("div");
   container.id = "chess-container";
-  container.style.cssText = `
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15);
-    margin: 20px auto;
-    margin-top: 0px;
-    width: 100%;
-    max-width: 500px;
-  `;
+  container.dataset.boardTheme = settings.boardTheme || DEFAULT_SETTINGS.boardTheme;
+  container.dataset.surfaceTheme = detectHostDarkSurface() ? "dark" : "light";
+
+  const logoUrl = chrome.runtime.getURL("static/images/icons/logo-small.svg");
+  const currentRating = Math.round(userState.rating?.getRating() || DEFAULT_PUZZLE_RATING);
+  const metaParts = [];
+  if (puzzleState.isBonus) metaParts.push(`<span class="sg-meta-item sg-meta-bonus">Bonus</span>`);
+  else if (puzzleState.isReplay) metaParts.push(`<span class="sg-meta-item">Replay</span>`);
+  if (userState.streak > 0) metaParts.push(`<span class="sg-meta-item num" title="Streak">${userState.streak}d</span>`);
+  metaParts.push(`<span class="sg-meta-item sg-meta-rating num" id="sg-header-rating" title="Rating">${currentRating}</span>`);
 
   container.innerHTML = `
-    <div id="board" style="width: min(400px, 100%);"></div>
-      <div id="chess-buttons" style="
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        justify-content: center;
-        padding: 20px 0;
-      ">
-        <button id="flipBtn" class="chess-btn chess-btn-secondary" data-tooltip="Flip the board orientation">
-          ${ICONS.flip}<span>Flip Board</span>
+    <div class="sg-header">
+      <div class="sg-brand">
+        <img class="sg-brand-mark" src="${logoUrl}" alt="" />
+        <span class="sg-brand-name">The Scroll Gambit</span>
+      </div>
+      <div class="sg-header-meta">${metaParts.join('<span class="sg-meta-sep" aria-hidden="true">·</span>')}</div>
+    </div>
+    <div class="sg-status-bar">
+      <div class="sg-turn-group">
+        <span class="sg-turn-dot" id="sg-turn-dot" data-turn="w" aria-hidden="true"></span>
+        <div id="status" role="status"></div>
+      </div>
+    </div>
+    <div class="sg-board-stage">
+      <div class="sg-board-mat">
+        <div id="board"></div>
+      </div>
+    </div>
+    <div id="chess-buttons">
+      <div class="sg-btn-group">
+        <button id="flipBtn" type="button" class="chess-btn" data-tooltip="Flip board">
+          ${ICONS.flip}<span>Flip</span>
         </button>
-        <button id="hintBtn" class="chess-btn chess-btn-primary" data-tooltip="Get a hint for the next move">
-          ${ICONS.hint}<span>Hint</span>
-        </button>
-        <button id="viewNextBtn" class="chess-btn chess-btn-primary" data-tooltip="Show the next move in the solution">
-          ${ICONS.next}<span>Next Move</span>
-        </button>
-        <button id="zenBtn" class="chess-btn chess-btn-accent" data-tooltip="Enter distraction-free zen mode">
-          ${ICONS.zen}<span>Zen Mode</span>
+        <button id="zenBtn" type="button" class="chess-btn" data-tooltip="Zen mode">
+          ${ICONS.zen}<span>Zen</span>
         </button>
       </div>
-    <div id="status" role="status"></div>
+      <div class="sg-btn-group">
+        <button id="hintBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Show hint">
+          ${ICONS.hint}<span>Hint</span>
+        </button>
+        <button id="viewNextBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Show next move">
+          ${ICONS.next}<span>Solution</span>
+        </button>
+      </div>
+    </div>
   `;
 
   return container;
@@ -1470,7 +1704,7 @@ const viewNextMove = async () => {
 
   const { helpWarningShown } = await chrome.storage.local.get("helpWarningShown");
 
-  if (!helpWarningShown && !userState.isRatingUpdated) {
+  if (!puzzleState.isBonus && !puzzleState.isReplay && !helpWarningShown && !userState.isRatingUpdated) {
     addModalAnimations();
     const proceed = await showHelpWarningModal();
     if (!proceed) return;
@@ -1482,9 +1716,8 @@ const viewNextMove = async () => {
     const to = nextMove.slice(2, 4);
     const isLastMove = checkIsLastMove();
 
-    makeMove(from, to, { isUserMove: true, animate: true });
-
     puzzleState.hasIncorrectMoves = true;
+    makeMove(from, to, { isUserMove: true, animate: true });
     savePuzzleAttempt({ isSolved: false, isFinished: isLastMove });
   }
 };
@@ -1494,7 +1727,7 @@ const hintMove = async () => {
 
   const { helpWarningShown } = await chrome.storage.local.get("helpWarningShown");
 
-  if (!helpWarningShown && !userState.isRatingUpdated) {
+  if (!puzzleState.isBonus && !puzzleState.isReplay && !helpWarningShown && !userState.isRatingUpdated) {
     addModalAnimations();
     const proceed = await showHelpWarningModal();
     if (!proceed) return;
@@ -1540,34 +1773,32 @@ const toggleZenControls = (eyeToggle, forceState = null) => {
   if (!document.getElementById("zenMode")) return;
 
   const buttonsDiv = document.getElementById("chess-buttons");
-  const statusDiv = document.getElementById("status");
+  const statusBar = document.querySelector("#chess-container .sg-status-bar");
+  const headerBar = document.querySelector("#chess-container .sg-header");
   const ratingCards = document.getElementById("rating-cards");
 
   const currentlyVisible = !buttonsDiv?.classList.contains("hidden");
   const shouldShow = forceState !== null ? forceState : !currentlyVisible;
 
-  eyeToggle.innerHTML = shouldShow ? ICONS.eyeOff : ICONS.eye;
+  eyeToggle.innerHTML = `${shouldShow ? ICONS.eyeOff : ICONS.eye}<span>${shouldShow ? "Hide" : "Controls"}</span>`;
   eyeToggle.setAttribute("aria-label", shouldShow ? "Hide controls" : "Show controls");
   eyeToggle.setAttribute("aria-pressed", String(shouldShow));
 
-  if (buttonsDiv) {
-    buttonsDiv.classList.toggle("hidden", !shouldShow);
-  }
-  if (statusDiv) {
-    statusDiv.classList.toggle("hidden", !shouldShow);
-  }
-  if (ratingCards) {
-    ratingCards.classList.toggle("hidden", !shouldShow);
-  }
+  [buttonsDiv, statusBar, headerBar, ratingCards].forEach(el => {
+    if (el) el.classList.toggle("hidden", !shouldShow);
+  });
 
   return shouldShow;
 };
 
+let zenKeyHandler = null;
+
 const toggleZenMode = () => {
   const zenMode = document.getElementById("zenMode");
   const chessContainer = document.getElementById("chess-container");
-  const statusDiv = document.getElementById("status");
   const buttonsDiv = document.getElementById("chess-buttons");
+  const statusBar = document.querySelector("#chess-container .sg-status-bar");
+  const headerBar = document.querySelector("#chess-container .sg-header");
   const ratingCards = document.getElementById("rating-cards");
 
   if (zenMode) {
@@ -1578,67 +1809,54 @@ const toggleZenMode = () => {
     zenMode.remove();
     document.body.style.overflow = "";
 
-    const eyeToggle = document.querySelector(".zen-toggle");
-    if (eyeToggle) eyeToggle.remove();
+    if (zenKeyHandler) {
+      document.removeEventListener("keydown", zenKeyHandler);
+      zenKeyHandler = null;
+    }
 
-    // Restore original text color and show controls
-    if (statusDiv) statusDiv.style.color = "";
-
-    if (buttonsDiv) {
-      buttonsDiv.classList.remove("zen-controls", "hidden");
-    }
-    if (statusDiv) {
-      statusDiv.classList.remove("zen-controls", "hidden");
-    }
-    if (ratingCards) {
-      ratingCards.classList.remove("zen-controls", "hidden");
-    }
+    [buttonsDiv, statusBar, headerBar, ratingCards].forEach(el => {
+      if (el) el.classList.remove("zen-controls", "hidden");
+    });
   } else {
+    if (!chessContainer) return;
+
     const zenContainer = document.createElement("div");
     zenContainer.id = "zenMode";
-    zenContainer.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.98);
-      z-index: 9995;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    `;
+
+    const footerBar = document.createElement("div");
+    footerBar.className = "zen-footer-bar";
 
     const eyeToggle = document.createElement("button");
     eyeToggle.className = "zen-toggle";
     eyeToggle.type = "button";
-
     eyeToggle.addEventListener("click", () => {
       toggleZenControls(eyeToggle);
     });
 
-    if (statusDiv) {
-      statusDiv.insertAdjacentElement("afterend", eyeToggle);
-    }
+    const hintSpan = document.createElement("span");
+    hintSpan.className = "zen-hint";
+    hintSpan.textContent = "Esc";
 
-    zenContainer.appendChild(chessContainer);
+    footerBar.append(eyeToggle, hintSpan);
+    zenContainer.append(chessContainer, footerBar);
     document.body.appendChild(zenContainer);
     document.body.style.overflow = "hidden";
 
-    // Force white text in zen mode and add zen-controls class
-    if (statusDiv) {
-      statusDiv.style.color = "white";
-      statusDiv.classList.add("zen-controls");
-    }
-
-    if (buttonsDiv) buttonsDiv.classList.add("zen-controls");
-    if (ratingCards) ratingCards.classList.add("zen-controls");
+    [buttonsDiv, statusBar, headerBar, ratingCards].forEach(el => {
+      if (el) el.classList.add("zen-controls");
+    });
 
     toggleZenControls(eyeToggle, false);
 
+    zenKeyHandler = e => {
+      if (e.key === "Escape" && document.getElementById("zenMode")) {
+        toggleZenMode();
+      }
+    };
+    document.addEventListener("keydown", zenKeyHandler);
+
     zenContainer.addEventListener("click", e => {
       if (e.target === zenContainer) {
-        toggleZenControls(eyeToggle);
         toggleZenMode();
       }
     });
@@ -1656,7 +1874,7 @@ const applyPuzzleSettings = (settings, mutationDetected = false) => {
   }
 };
 
-const setupPuzzle = async (puzzle, settings = {}, mutationDetected = false) => {
+const setupPuzzle = async (puzzle, settings = {}, mutationDetected = false, options = {}) => {
   puzzleState.moves = puzzle.puzzleMoves?.split?.(" ") || puzzle.puzzleMoves || [];
   puzzleState.id = puzzle.puzzleId || null;
   puzzleState.fen = puzzle.puzzleFen || null;
@@ -1665,11 +1883,13 @@ const setupPuzzle = async (puzzle, settings = {}, mutationDetected = false) => {
   userState.isRatingUpdated = puzzle?.isUserRatingUpdated || false;
   userState.ratingChange = puzzle?.ratingChange || null;
   puzzleState.isPuzzleMode = true;
+  puzzleState.isBonus = Boolean(options.isBonus);
+  puzzleState.isReplay = Boolean(options.isReplay);
   puzzleState.startTime = Date.now();
   puzzleState.currentMoveIndex = 0;
   puzzleState.hasIncorrectMoves = false;
 
-  const mounted = await createChessboard(puzzle.puzzleFen);
+  const mounted = await createChessboard(puzzle.puzzleFen, settings);
   if (!mounted) return false;
 
   runtimeState.activePuzzleId = puzzleState.id;
@@ -1681,10 +1901,9 @@ const setupPuzzle = async (puzzle, settings = {}, mutationDetected = false) => {
 
 const getSettings = async () => {
   const { settings } = await chrome.storage.local.get("settings");
+  const mergedSettings = mergeSettingsWithDefaults(settings);
 
-  const mergedSettings = { ...DEFAULT_SETTINGS, ...settings };
-
-  if (!settings || Object.keys(settings).length < Object.keys(DEFAULT_SETTINGS).length) {
+  if (!settings || !settings.enabledPlatforms || Object.keys(settings).length < Object.keys(DEFAULT_SETTINGS).length) {
     await chrome.storage.local.set({ settings: mergedSettings });
   }
 
@@ -1785,7 +2004,8 @@ const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) 
   const generation = runtimeState.renderGeneration;
 
   try {
-    if (!checkSite()) {
+    const platformId = getCurrentPlatform();
+    if (!platformId) {
       clearDocumentAttributes();
       if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
         teardownExtensionUI({ clearTags: true });
@@ -1794,16 +2014,26 @@ const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) 
     }
 
     const data = await loadAllData();
-    if (generation !== runtimeState.renderGeneration || !checkSite()) return;
+    if (generation !== runtimeState.renderGeneration) return;
 
     applyDocumentAttributes(data.settings);
 
-    if (data.settings?.extensionDisabled) {
+    if (!isPlatformEnabled(data.settings, platformId) || isLoggedOutAuthPage(platformId)) {
       restoreLinkedInFeed();
       return;
     }
 
-    tagLinkedInElements();
+    // Non-feed route (e.g. Reddit post thread, YouTube /watch, X profile):
+    // keep Layer 2 site-wide sidebar/Shorts hiding active, remove any chess board.
+    if (!checkSite()) {
+      if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
+        teardownExtensionUI({ clearTags: false });
+      }
+      tagPlatformElements();
+      return;
+    }
+
+    tagPlatformElements();
 
     if (data.settings?.dailyPuzzlesDisabled) {
       teardownExtensionUI({ clearTags: false });
@@ -1821,6 +2051,30 @@ const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) 
     const targetView = shouldShowCompletion ? "completion" : "puzzle";
 
     const existingContainer = document.getElementById("chess-container");
+    if (forceRerender) {
+      runtimeState.manualPlayMode = null;
+    }
+
+    const isHoldingManualPuzzle =
+      !forceRerender &&
+      Boolean(runtimeState.manualPlayMode) &&
+      Boolean(existingContainer?.isConnected) &&
+      runtimeState.activeView === "puzzle";
+    const isHoldingJustSolvedDaily =
+      !forceRerender &&
+      Boolean(existingContainer?.isConnected) &&
+      runtimeState.activeView === "puzzle" &&
+      !puzzleState.isPuzzleMode &&
+      runtimeState.activePuzzleId === puzzle.puzzleId &&
+      runtimeState.activePuzzleMode === data.settings.puzzleMode;
+
+    if (isHoldingManualPuzzle || isHoldingJustSolvedDaily) {
+      if (!document.getElementById("zenMode") && existingContainer.parentElement !== mountTarget) {
+        mountTarget.appendChild(existingContainer);
+      }
+      return;
+    }
+
     const isSamePuzzle =
       runtimeState.activePuzzleId === puzzle.puzzleId && runtimeState.activePuzzleMode === data.settings.puzzleMode;
 
@@ -1831,6 +2085,7 @@ const syncPage = async ({ forceRerender = false, isInitialMount = false } = {}) 
       return;
     }
 
+    userState.streak = computeCurrentStreak(data.puzzleAttempts);
     await initializeUserRating();
     if (generation !== runtimeState.renderGeneration || !checkSite()) return;
 
@@ -1858,15 +2113,15 @@ const handleUrlChangeImmediate = () => {
   const currentHref = window.location.href;
   if (currentHref === runtimeState.lastHref) return false;
   runtimeState.lastHref = currentHref;
+  runtimeState.manualPlayMode = null;
+
+  const cached = window.__CIOP__?.readCachedSettings?.() || DEFAULT_SETTINGS;
+  applyDocumentAttributes(cached);
 
   if (!checkSite()) {
-    clearDocumentAttributes();
     if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
-      teardownExtensionUI({ clearTags: true });
+      teardownExtensionUI({ clearTags: false });
     }
-  } else {
-    const cached = window.__CIOP__?.readCachedSettings?.() || DEFAULT_SETTINGS;
-    applyDocumentAttributes(cached);
   }
   return true;
 };
@@ -1878,7 +2133,7 @@ const scheduleDomSync = ({ immediateUrlCheck = false } = {}) => {
     runtimeState.domSyncTimer = null;
     const urlChangedLater = handleUrlChangeImmediate();
 
-    if (!checkSite()) {
+    if (!getCurrentPlatform()) {
       clearDocumentAttributes();
       if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
         teardownExtensionUI({ clearTags: true });
@@ -1893,49 +2148,64 @@ const scheduleDomSync = ({ immediateUrlCheck = false } = {}) => {
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== "local" || !changes.settings) return;
 
-  const oldSettings = { ...DEFAULT_SETTINGS, ...(changes.settings.oldValue || {}) };
-  const newSettings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+  const oldSettings = mergeSettingsWithDefaults(changes.settings.oldValue);
+  const newSettings = mergeSettingsWithDefaults(changes.settings.newValue);
+  const platformId = getCurrentPlatform();
 
   applyDocumentAttributes(newSettings);
 
-  if (!checkSite()) {
-    teardownExtensionUI({ clearTags: true });
-    return;
-  }
-
-  if (newSettings.extensionDisabled) {
+  if (!platformId || !isPlatformEnabled(newSettings, platformId) || isLoggedOutAuthPage(platformId)) {
     restoreLinkedInFeed();
     return;
   }
 
+  if (!checkSite()) {
+    if (document.getElementById("chess-container") || document.getElementById("zenMode")) {
+      teardownExtensionUI({ clearTags: false });
+    }
+    tagPlatformElements();
+    return;
+  }
+
   if (newSettings.dailyPuzzlesDisabled) {
-    tagLinkedInElements();
+    tagPlatformElements();
     teardownExtensionUI({ clearTags: false });
     return;
   }
 
+  const wasEnabled = isPlatformEnabled(oldSettings, platformId);
   const puzzleModeChanged = oldSettings.puzzleMode !== newSettings.puzzleMode;
   const autoZenChanged = oldSettings.autoZenMode !== newSettings.autoZenMode;
+  const boardThemeChanged = oldSettings.boardTheme !== newSettings.boardTheme;
 
-  if (autoZenChanged && document.getElementById("chess-container") && runtimeState.activeView === "puzzle") {
+  const container = document.getElementById("chess-container");
+  if (boardThemeChanged && container) {
+    container.dataset.boardTheme = newSettings.boardTheme || DEFAULT_SETTINGS.boardTheme;
+  }
+
+  if (autoZenChanged && container && runtimeState.activeView === "puzzle") {
     toggleZenModeManually(Boolean(newSettings.autoZenMode && puzzleState.isPuzzleMode));
   }
 
   syncPage({
     forceRerender: puzzleModeChanged,
-    isInitialMount: Boolean(oldSettings.extensionDisabled || oldSettings.dailyPuzzlesDisabled),
+    isInitialMount: Boolean(!wasEnabled || oldSettings.dailyPuzzlesDisabled),
   });
 });
 
 const observer = new MutationObserver(mutations => {
   const urlChanged = handleUrlChangeImmediate();
-  if (!urlChanged && !checkSite()) return;
+  if (!urlChanged && !getCurrentPlatform()) return;
 
   let relevant = urlChanged;
   if (!relevant) {
+    const isExtNode = node =>
+      node?.nodeType === 1 &&
+      (node.id === "chess-container" || node.id === "zenMode" || node.id === "help-warning-modal" || isInsideExtensionUI(node));
     for (const mutation of mutations) {
       if (isInsideExtensionUI(mutation.target)) continue;
-      if (mutation.addedNodes.length > 0 || mutation.removedNodes.length > 0) {
+      const changedNodes = [...mutation.addedNodes, ...mutation.removedNodes];
+      if (changedNodes.some(n => !isExtNode(n))) {
         relevant = true;
         break;
       }

@@ -1,44 +1,246 @@
-/* Hide the main LinkedIn feed posts and loaders only when extension is active on /feed */
-html[data-ciop-active="true"] .scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"],
-html[data-ciop-active="true"] .scaffold-finite-scroll,
-html[data-ciop-active="true"] [componentkey*="FeedType_MAIN_FEED"],
-html[data-ciop-active="true"] [data-testid="mainFeed"] [role="listitem"],
-html[data-ciop-active="true"] [data-testid="mainFeed"] [role="progressbar"],
-html[data-ciop-active="true"] [componentkey*="container-update-list_mainFeed"] [role="progressbar"],
+/* ==========================================================================
+   The Scroll Gambit — Two-Layer Attribute-Gated Blocking
+   - Layer 1: html[data-ciop-active="true"][data-ciop-platform="..."]
+              Blocks the home feed stream on feed routes.
+   - Layer 2: html[data-ciop-platform="..."][data-ciop-hide-*="true"]
+              Hides sidebars, recommendation rails, Shorts/Stories, and sort/composer
+              clutter across the platform while keeping intentional views (videos,
+              posts, DMs, profiles, search) usable.
+   ========================================================================== */
+
+/* Dynamically tagged roles */
 html[data-ciop-active="true"] [data-ciop-role="feed-extra"] {
   display: none !important;
 }
 
-/* When both feed entry and sort dropdown are hidden, hide the entire lazy feed container unless it hosts the chess board */
-html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"][data-ciop-hide-dropdown="true"] [componentkey*="container-update-list_mainFeed"]:not(:has(#chess-container)) {
+html[data-ciop-platform][data-ciop-hide-sidebars="true"] [data-ciop-role="sidebar-distraction"] {
   display: none !important;
 }
 
-/* Hide "Start a post" feed entry box when enabled */
-html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"] .share-box-feed-entry__closed-share-box,
-html[data-ciop-active="true"][data-ciop-hide-feed-entry="true"] [data-ciop-role="feed-entry"] {
+html[data-ciop-active="true"][data-ciop-hide-composers="true"] [data-ciop-role="sort-bar"] {
   display: none !important;
 }
 
-/* Hide "Sort by" dropdown when enabled */
-html[data-ciop-active="true"][data-ciop-hide-dropdown="true"] .artdeco-dropdown:has(.feed-index-sort-border),
-html[data-ciop-active="true"][data-ciop-hide-dropdown="true"] [data-ciop-role="sort-dropdown"] {
+/* ==========================================================================
+   LINKEDIN
+   ========================================================================== */
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] .scaffold-finite-scroll__content[data-finite-scroll-hotkey-context="FEED"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] .scaffold-finite-scroll,
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] [componentkey*="FeedType_MAIN_FEED"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] [data-testid="mainFeed"] [role="listitem"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] [data-testid="mainFeed"] [role="progressbar"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"] [componentkey*="container-update-list_mainFeed"] [role="progressbar"] {
   display: none !important;
 }
 
-/* Hide right-hand layout aside when enabled */
-html[data-ciop-active="true"][data-ciop-hide-aside="true"] .scaffold-layout__aside,
-html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label="Aside"],
-html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label*="Aside" i],
-html[data-ciop-active="true"][data-ciop-hide-aside="true"] aside[aria-label*="LinkedIn News" i],
-html[data-ciop-active="true"][data-ciop-hide-aside="true"] [data-ciop-role="aside"] {
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-feed-entry="true"][data-ciop-hide-dropdown="true"] [componentkey*="container-update-list_mainFeed"]:not(:has(#chess-container)) {
   display: none !important;
 }
 
-/* Hide left-hand sidebar when enabled */
-html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] .scaffold-layout__sidebar,
-html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] aside[aria-label="Sidebar"],
-html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] aside[aria-label*="Sidebar" i],
-html[data-ciop-active="true"][data-ciop-hide-sidebar="true"] [data-ciop-role="sidebar"] {
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-feed-entry="true"] .share-box-feed-entry__closed-share-box,
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-feed-entry="true"] [data-ciop-role="feed-entry"] {
+  display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-dropdown="true"] .artdeco-dropdown:has(.feed-index-sort-border),
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-dropdown="true"] [data-ciop-role="sort-dropdown"] {
+  display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-aside="true"] .scaffold-layout__aside,
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-aside="true"] aside[aria-label="Aside"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-aside="true"] aside[aria-label*="Aside" i],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-aside="true"] aside[aria-label*="LinkedIn News" i],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-aside="true"] [data-ciop-role="aside"] {
+  display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-sidebar="true"] .scaffold-layout__sidebar,
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-sidebar="true"] aside[aria-label="Sidebar"],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-sidebar="true"] aside[aria-label*="Sidebar" i],
+html[data-ciop-active="true"][data-ciop-platform="linkedin"][data-ciop-hide-sidebar="true"] [data-ciop-role="sidebar"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   X / TWITTER
+   ========================================================================== */
+html[data-ciop-active="true"][data-ciop-platform="x"] [data-testid="primaryColumn"] section[role="region"]:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="x"] [data-testid="primaryColumn"] [aria-label*="Timeline: Your Home Timeline" i]:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="x"] [data-testid="primaryColumn"] [data-testid="cellInnerDiv"],
+html[data-ciop-active="true"][data-ciop-platform="x"] [data-testid="primaryColumn"] [data-testid="tweet"],
+html[data-ciop-active="true"][data-ciop-platform="x"] [data-testid="primaryColumn"] [role="progressbar"] {
+  display: none !important;
+}
+
+/* X right-hand Trending / Who to follow / Premium sidebar (site-wide) */
+html[data-ciop-platform="x"][data-ciop-hide-sidebars="true"] [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   FACEBOOK
+   ========================================================================== */
+html[data-ciop-active="true"][data-ciop-platform="facebook"] div[role="feed"]:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="facebook"] [data-pagelet="Feed"]:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="facebook"] [data-pagelet*="FeedUnit"],
+html[data-ciop-active="true"][data-ciop-platform="facebook"] div[role="main"] [role="progressbar"] {
+  display: none !important;
+}
+
+html[data-ciop-platform="facebook"][data-ciop-hide-sidebars="true"] [data-pagelet="RightRail"],
+html[data-ciop-platform="facebook"][data-ciop-hide-sidebars="true"] div[role="complementary"] {
+  display: none !important;
+}
+
+html[data-ciop-platform="facebook"][data-ciop-hide-shorts="true"] [data-pagelet="Stories"],
+html[data-ciop-platform="facebook"][data-ciop-hide-shorts="true"] [aria-label="Stories" i],
+html[data-ciop-platform="facebook"][data-ciop-hide-shorts="true"] [aria-label*="Reels" i] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   INSTAGRAM
+   ========================================================================== */
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main article,
+html[data-ciop-active="true"][data-ciop-platform="instagram"] main [role="progressbar"] {
+  display: none !important;
+}
+
+html[data-ciop-platform="instagram"][data-ciop-hide-shorts="true"] main [role="menu"] {
+  display: none !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="instagram"][data-ciop-hide-sidebars="true"] aside {
+  display: none !important;
+}
+
+/* ==========================================================================
+   REDDIT (Shreddit + Old Reddit)
+   ========================================================================== */
+/* Home feed replacement */
+html[data-ciop-active="true"][data-ciop-platform="reddit"] shreddit-feed:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="reddit"] shreddit-post,
+html[data-ciop-active="true"][data-ciop-platform="reddit"] community-highlight-carousel,
+html[data-ciop-active="true"][data-ciop-platform="reddit"] faceplate-batch:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="reddit"] #siteTable,
+html[data-ciop-active="true"][data-ciop-platform="reddit"] .sitetable.linklisting {
+  display: none !important;
+}
+
+/* Site-wide Reddit sidebars (left nav / signup promo + right Popular Communities & Related Posts) */
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] #left-sidebar-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] left-sidebar-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] flex-left-nav-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] left-nav-pane,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] reddit-sidebar-nav,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [id*="left-sidebar"],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [class*="flex-left-nav-container"],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] #right-sidebar-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] right-sidebar-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] shreddit-right-rail,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] pdp-right-rail,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [id*="right-sidebar"],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [class*="pdp-right-rail"],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] shreddit-async-loader[bundlename*="right_rail" i],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] shreddit-async-loader[bundlename*="left_sidebar" i],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] aside[aria-label*="Popular" i],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] aside[aria-label*="Related" i],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] .side {
+  display: none !important;
+}
+
+/* Center Reddit main content cleanly once sidebars are hidden */
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"],
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] body,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] shreddit-app {
+  --left-sidebar-width: 0px !important;
+  --shreddit-left-sidebar-width: 0px !important;
+  --flex-nav-expanded-size: 0px !important;
+  --flex-nav-collapsed-size: 0px !important;
+}
+
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] shreddit-app .grid-container:has(main),
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] #subgrid-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] .subgrid-container:has(main),
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] .main-container:has(main),
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [data-ciop-role="reddit-layout-center"] {
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-inline: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-inline: auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] #subgrid-container,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] .subgrid-container:has(main),
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] .main-container:has(main),
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] [data-ciop-role="reddit-layout-center"] > *,
+html[data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] main#main-content {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  margin-inline: auto !important;
+}
+
+html[data-ciop-platform="reddit"]:not([data-ciop-active="true"])[data-ciop-hide-sidebars="true"] main#main-content {
+  max-width: 780px !important;
+  width: 100% !important;
+  padding-inline: 16px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ciop-active="true"][data-ciop-platform="reddit"][data-ciop-hide-sidebars="true"] main#main-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Reddit home sort bar (Best / Everywhere / View) & footer clutter */
+html[data-ciop-active="true"][data-ciop-platform="reddit"][data-ciop-hide-composers="true"] shreddit-sort-dropdown,
+html[data-ciop-active="true"][data-ciop-platform="reddit"][data-ciop-hide-composers="true"] [slot="feed-controls"],
+html[data-ciop-active="true"][data-ciop-platform="reddit"][data-ciop-hide-composers="true"] shreddit-feed-page-loading {
+  display: none !important;
+}
+
+/* ==========================================================================
+   YOUTUBE
+   ========================================================================== */
+/* Homepage recommendation grid */
+html[data-ciop-active="true"][data-ciop-platform="youtube"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="youtube"] ytd-browse[page-subtype="home"] ytd-two-column-browse-results-renderer:not(:has(#chess-container)),
+html[data-ciop-active="true"][data-ciop-platform="youtube"] ytd-browse[page-subtype="home"] #contents:not(:has(#chess-container)) {
+  display: none !important;
+}
+
+/* Site-wide YouTube watch sidebar recommendations + end-screen video cards */
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] ytd-watch-next-secondary-results-renderer,
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] ytd-watch-flexy #secondary,
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] ytd-watch-flexy #related,
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] .ytp-endscreen-content,
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] .ytp-ce-element {
+  display: none !important;
+}
+
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] ytd-watch-flexy #columns {
+  justify-content: center !important;
+}
+
+html[data-ciop-platform="youtube"][data-ciop-hide-sidebars="true"] ytd-watch-flexy #primary {
+  max-width: 1120px !important;
+  margin-inline: auto !important;
+}
+
+/* YouTube Shorts shelves & nav items */
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-reel-shelf-renderer,
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ciop-platform="youtube"][data-ciop-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
   display: none !important;
 }

@@ -15,7 +15,7 @@ const state = {
   rating: DEFAULT_PUZZLE_RATING,
   startRating: DEFAULT_PUZZLE_RATING,
   period: readPeriod(),
-  settings: { ...DEFAULT_SETTINGS },
+  settings: mergeSettingsWithDefaults(null),
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -35,8 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Navigation */
 
 function initNavigation() {
-  $("openSettings").addEventListener("click", () => showView("settings"));
-  $("closeSettings").addEventListener("click", () => showView("stats"));
+  $("tabStats").addEventListener("click", () => showView("stats"));
+  $("tabSettings").addEventListener("click", () => showView("settings"));
+  $("resumeBtn").addEventListener("click", () => save({ extensionDisabled: false }));
   $("openLinkedIn").addEventListener("click", () => {
     chrome.tabs.create({ url: "https://www.linkedin.com/feed/" });
     window.close();
@@ -44,14 +45,15 @@ function initNavigation() {
 }
 
 function showView(view) {
-  const settings = view === "settings";
-  $("statsView").hidden = settings;
-  $("settingsView").hidden = !settings;
+  const isSettings = view === "settings";
+  $("statsView").hidden = isSettings;
+  $("settingsView").hidden = !isSettings;
+  $("tabStats").setAttribute("aria-selected", String(!isSettings));
+  $("tabSettings").setAttribute("aria-selected", String(isSettings));
   window.scrollTo(0, 0);
-  $(settings ? "closeSettings" : "openSettings").focus();
 }
 
-/* Radio groups: arrow keys move the selection */
+/* Radio groups */
 
 function initRadioGroup(group, onPick) {
   const radios = [...group.querySelectorAll('[role="radio"]')];
@@ -139,10 +141,15 @@ function renderRating(attempts, from) {
   $("ratingValue").textContent = now;
   const deltaEl = $("ratingDelta");
   deltaEl.textContent = delta > 0 ? `+${delta}` : delta < 0 ? `−${-delta}` : "±0";
-  deltaEl.className = `rating-delta num ${delta > 0 ? "up" : delta < 0 ? "down" : "muted"}`;
+  deltaEl.className = `rating-delta num ${delta > 0 ? "up" : delta < 0 ? "down" : "flat"}`;
   $("chartFrom").textContent = formatDay(from);
 
-  drawRatingChart([start, ...rated.map(a => Math.round(a.userRatingAfter)).slice(0, -1), now], start, now, from);
+  const pointsData = [
+    { val: start, label: formatDay(from) },
+    ...rated.slice(0, -1).map(a => ({ val: Math.round(a.userRatingAfter), label: formatDay(new Date(a.timestamp)) })),
+    { val: now, label: "Today" },
+  ];
+  drawRatingChart(pointsData, start, now, from);
 
   const tierIndex = TIER_THRESHOLDS.findLastIndex(t => now >= t.min);
   const tier = TIER_THRESHOLDS[Math.max(0, tierIndex)];
@@ -153,41 +160,93 @@ function renderRating(attempts, from) {
   bar.firstElementChild.style.width = `${pct}%`;
   bar.setAttribute("aria-valuenow", pct);
   bar.setAttribute("aria-label", next ? `Progress to ${next.name}` : `${tier.name}, top title`);
-  $("tierNext").innerHTML = next ? `<span class="num" style="color: var(--ink)">${next.min - now}</span> to ${next.name}` : "Top title";
+  $("tierNext").innerHTML = next ? `<strong>${next.min - now}</strong> to ${next.name}` : "Top title";
 }
 
-function drawRatingChart(series, start, now, from) {
+function drawRatingChart(pointsData, start, now, from) {
   const svg = $("ratingChart");
-  const W = 388;
+  const tooltip = $("chartTooltip");
+  const W = 352;
   const H = 104;
-  const values = series.length > 1 ? series : [now, now];
-  const lo = Math.min(...values) - 15;
-  const hi = Math.max(...values) + 15;
-  const y = v => 8 + ((hi - v) / (hi - lo)) * (H - 8);
-  const x = i => (i * W) / (values.length - 1);
-  const points = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const data = pointsData.length > 1 ? pointsData : [pointsData[0], { val: now, label: "Today" }];
+  const values = data.map(d => d.val);
+  const lo = Math.min(...values) - 18;
+  const hi = Math.max(...values) + 18;
+  const y = v => 10 + ((hi - v) / (hi - lo)) * (H - 16);
+  const x = i => (i * W) / (data.length - 1);
+  const coords = data.map((d, i) => ({ x: x(i), y: y(d.val), ...d }));
+  const pointsAttr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
 
   svg.replaceChildren();
+
+  const defs = el("defs", {});
+  const grad = el("linearGradient", { id: "sgAreaGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
+  grad.append(
+    el("stop", { offset: "0%", "stop-color": "var(--hero-accent)", "stop-opacity": "0.28" }),
+    el("stop", { offset: "100%", "stop-color": "var(--hero-accent)", "stop-opacity": "0.0" })
+  );
+  defs.append(grad);
+  svg.append(defs);
+
   const threshold = TIER_THRESHOLDS.filter(t => t.min > lo && t.min < hi).sort((a, b) => Math.abs(a.min - now) - Math.abs(b.min - now))[0];
   if (threshold) {
     const ty = y(threshold.min).toFixed(1);
     svg.append(
-      el("line", { x1: 0, x2: W, y1: ty, y2: ty, stroke: "var(--line-strong)", "stroke-dasharray": "3 4" }),
-      el("text", { x: 0, y: (ty - 4).toFixed(1), "font-size": 10, fill: "var(--muted)" }, `${threshold.name} ${threshold.min}`)
+      el("line", { x1: 0, x2: W, y1: ty, y2: ty, stroke: "rgba(244,241,234,0.18)", "stroke-dasharray": "3 4" }),
+      el("text", { x: 0, y: (ty - 4).toFixed(1), "font-size": 9.5, fill: "var(--hero-muted)" }, `${threshold.name} ${threshold.min}`)
     );
   }
+
+  const hoverLine = el("line", { x1: 0, x2: 0, y1: 6, y2: H, stroke: "rgba(244,241,234,0.28)", "stroke-width": 1, visibility: "hidden" });
+  const hoverDot = el("circle", { cx: 0, cy: 0, r: 4, fill: "var(--hero-ink)", stroke: "var(--hero-bg)", "stroke-width": 2, visibility: "hidden" });
+
   svg.append(
-    el("polygon", { points: `0,${H} ${points} ${W},${H}`, fill: "var(--accent-soft)" }),
+    el("polygon", { points: `0,${H} ${pointsAttr} ${W},${H}`, fill: "url(#sgAreaGrad)" }),
     el("polyline", {
-      points,
+      points: pointsAttr,
       fill: "none",
-      stroke: "var(--accent)",
-      "stroke-width": 2,
+      stroke: "var(--hero-accent)",
+      "stroke-width": 2.25,
       "stroke-linejoin": "round",
       "stroke-linecap": "round",
     }),
-    el("circle", { cx: W, cy: y(now).toFixed(1), r: 4, fill: "var(--accent)", stroke: "var(--bg)", "stroke-width": 2 })
+    el("circle", { cx: W, cy: y(now).toFixed(1), r: 6.5, fill: "rgba(124,196,149,0.24)" }),
+    el("circle", { cx: W, cy: y(now).toFixed(1), r: 3.5, fill: "var(--hero-accent)", stroke: "var(--hero-bg)", "stroke-width": 1.8 }),
+    hoverLine,
+    hoverDot
   );
+
+  svg.onmousemove = e => {
+    const rect = svg.getBoundingClientRect();
+    const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * W;
+    let closest = coords[0];
+    let minDist = Infinity;
+    for (const c of coords) {
+      const d = Math.abs(c.x - relX);
+      if (d < minDist) {
+        minDist = d;
+        closest = c;
+      }
+    }
+    hoverLine.setAttribute("x1", closest.x.toFixed(1));
+    hoverLine.setAttribute("x2", closest.x.toFixed(1));
+    hoverLine.setAttribute("visibility", "visible");
+    hoverDot.setAttribute("cx", closest.x.toFixed(1));
+    hoverDot.setAttribute("cy", closest.y.toFixed(1));
+    hoverDot.setAttribute("visibility", "visible");
+
+    tooltip.textContent = `${closest.val} · ${closest.label}`;
+    tooltip.hidden = false;
+    const pct = Math.max(14, Math.min(86, (closest.x / W) * 100));
+    tooltip.style.left = `${pct}%`;
+  };
+
+  svg.onmouseleave = () => {
+    hoverLine.setAttribute("visibility", "hidden");
+    hoverDot.setAttribute("visibility", "hidden");
+    tooltip.hidden = true;
+  };
+
   svg.setAttribute("aria-label", `Rating went from ${start} to ${now} since ${formatDay(from)}`);
 }
 
@@ -213,12 +272,12 @@ function renderKpis(current, previous) {
     const diff = t - avg(previous);
     setSub("kpiTimeSub", `${signed(diff)}s`, -diff);
   } else {
-    setSub("kpiTimeSub", "per puzzle", 0);
+    setSub("kpiTimeSub", "", 0);
   }
 
   const streak = currentStreak(state.attempts);
-  $("kpiStreak").textContent = `${streak} ${streak === 1 ? "day" : "days"}`;
-  setSub("kpiStreakSub", `best ${Math.max(streak, bestStreak(state.attempts))}`, 0);
+  $("kpiStreak").textContent = `${streak}d`;
+  setSub("kpiStreakSub", `Best ${Math.max(streak, bestStreak(state.attempts))}d`, 0);
 }
 
 function setSub(id, text, direction) {
@@ -271,6 +330,7 @@ function renderHeatmap() {
 
   const heat = $("heat");
   const months = $("heatMonths");
+  const readout = $("heatReadout");
   heat.replaceChildren();
   months.replaceChildren(document.createElement("span"));
 
@@ -283,7 +343,8 @@ function renderHeatmap() {
     heat.append(span);
   });
 
-  let activeDays = 0;
+  let totalSolved = 0;
+  let totalMissed = 0;
   for (let i = 0; i < HEAT_WEEKS * 7; i++) {
     const date = addDays(first, i);
     const day = byDay.get(date.getTime());
@@ -292,21 +353,34 @@ function renderHeatmap() {
     cell.style.gridRow = String((i % 7) + 1);
     cell.style.gridColumn = String(Math.floor(i / 7) + 2);
     const label = formatDay(date);
+    let summary = `${label} · No puzzle`;
     if (date > today) {
       cell.dataset.s = "future";
+      summary = "";
     } else if (day?.solved) {
       cell.dataset.s = String(Math.min(3, day.solved));
-      cell.title = `${label}: ${day.solved} solved`;
-      activeDays++;
+      summary = `${label} · ${day.solved} solved`;
+      totalSolved += day.solved;
     } else if (day?.missed) {
       cell.dataset.s = "miss";
-      cell.title = `${label}: missed`;
-    } else {
-      cell.title = `${label}: no puzzle`;
+      summary = `${label} · Missed`;
+      totalMissed += day.missed;
+    }
+    if (summary) {
+      cell.title = summary;
+      cell.addEventListener("mouseenter", () => {
+        readout.textContent = summary;
+      });
     }
     if (date.getTime() === today.getTime()) cell.classList.add("today");
     heat.append(cell);
   }
+
+  const defaultSummary = `${totalSolved} solved · ${totalMissed} missed`;
+  readout.textContent = defaultSummary;
+  heat.onmouseleave = () => {
+    readout.textContent = defaultSummary;
+  };
 
   for (let w = 0; w < HEAT_WEEKS; w++) {
     const monday = addDays(first, w * 7);
@@ -315,7 +389,7 @@ function renderHeatmap() {
     months.append(span);
   }
 
-  heat.setAttribute("aria-label", `Solved puzzles on ${activeDays} of the last ${HEAT_WEEKS} weeks' days`);
+  heat.setAttribute("aria-label", `Solved ${totalSolved} puzzles over the last ${HEAT_WEEKS} weeks`);
 }
 
 function renderSolveTime(attempts) {
@@ -350,19 +424,34 @@ const SWITCHES = {
   extensionOn: { key: "extensionDisabled", invert: true },
   dailyOn: { key: "dailyPuzzlesDisabled", invert: true },
   zenOn: { key: "autoZenMode", invert: false },
+  sidebarsOn: { key: "hideSidebars", invert: false },
+  shortsOn: { key: "hideShortsAndStories", invert: false },
+  composersOn: { key: "hideComposersAndSort", invert: false },
 };
 
 function initSettings() {
   chrome.storage.local.get("settings", data => {
-    state.settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+    state.settings = mergeSettingsWithDefaults(data.settings);
     renderSettings();
   });
 
   Object.entries(SWITCHES).forEach(([id, { key }]) => {
-    $(id).addEventListener("click", () => save({ [key]: !state.settings[key] }));
+    $(id).addEventListener("click", () => {
+      const next = !state.settings[key];
+      const patch = { [key]: next };
+      if (key === "hideSidebars") {
+        patch.hideLayoutAside = next;
+        patch.hideSidebar = next;
+      } else if (key === "hideComposersAndSort") {
+        patch.hideFeedEntry = next;
+        patch.hideDropdown = next;
+      }
+      save(patch);
+    });
   });
 
   initRadioGroup($("puzzleMode"), radio => save({ puzzleMode: radio.dataset.mode }));
+  initRadioGroup($("boardTheme"), radio => save({ boardTheme: radio.dataset.theme }));
 
   $("mute").addEventListener("click", () => save({ soundsDisabled: !state.settings.soundsDisabled }));
   $("volume").addEventListener("input", e => {
@@ -371,13 +460,20 @@ function initSettings() {
   });
   $("volume").addEventListener("change", e => save({ soundVolume: Number(e.target.value), soundsDisabled: false }));
 
-  document.querySelectorAll("#hideList .check").forEach(check => {
-    check.addEventListener("click", () => save({ [check.dataset.key]: !state.settings[check.dataset.key] }));
+  document.querySelectorAll("#platformList .surface-tile").forEach(tile => {
+    tile.addEventListener("click", () => {
+      const id = tile.dataset.platform;
+      const nextPlatforms = {
+        ...state.settings.enabledPlatforms,
+        [id]: !state.settings.enabledPlatforms[id],
+      };
+      save({ enabledPlatforms: nextPlatforms });
+    });
   });
 }
 
 function save(patch) {
-  state.settings = { ...state.settings, ...patch };
+  state.settings = mergeSettingsWithDefaults({ ...state.settings, ...patch });
   chrome.storage.local.set({ settings: state.settings });
   renderSettings();
 }
@@ -389,13 +485,13 @@ function renderSettings() {
   });
 
   const on = !s.extensionDisabled;
-  $("master").classList.toggle("paused", !on);
-  $("masterLabel").textContent = on ? "Chess Instead of Posts is on" : "Paused · LinkedIn shows as normal";
+  $("pausedBanner").hidden = on;
   const body = $("settingsBody");
   body.classList.toggle("paused", !on);
   body.inert = !on;
 
   selectRadio($("puzzleMode"), r => r.dataset.mode === (s.puzzleMode || "adaptive"));
+  selectRadio($("boardTheme"), r => r.dataset.theme === (s.boardTheme || "club"));
 
   const muted = Boolean(s.soundsDisabled);
   $("sound").classList.toggle("muted", muted);
@@ -404,8 +500,9 @@ function renderSettings() {
   $("volume").value = s.soundVolume;
   $("volumeOut").textContent = muted ? "Off" : `${s.soundVolume}%`;
 
-  document.querySelectorAll("#hideList .check").forEach(check => {
-    check.setAttribute("aria-checked", String(Boolean(s[check.dataset.key])));
+  document.querySelectorAll("#platformList .surface-tile").forEach(tile => {
+    const enabled = s.enabledPlatforms?.[tile.dataset.platform] !== false;
+    tile.setAttribute("aria-checked", String(enabled));
   });
 }
 

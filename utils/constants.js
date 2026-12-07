@@ -21,17 +21,31 @@ const RELEASE_DATE = new Date("2025-08-01").getTime();
 const DEFAULT_PUZZLE_RATING = 1500;
 const DEBUG_MODE = false;
 
+const DEFAULT_ENABLED_PLATFORMS = {
+  linkedin: true,
+  x: true,
+  facebook: true,
+  instagram: true,
+  reddit: true,
+  youtube: true,
+};
+
 const DEFAULT_SETTINGS = {
   extensionDisabled: false,
   dailyPuzzlesDisabled: false,
   puzzleMode: "adaptive", // 'adaptive', 'daily'
+  boardTheme: "club", // 'club', 'walnut', 'editorial'
   soundVolume: 30,
   soundsDisabled: false,
   autoZenMode: false,
+  hideSidebars: true,
+  hideShortsAndStories: true,
+  hideComposersAndSort: true,
   hideFeedEntry: true,
   hideDropdown: true,
   hideLayoutAside: true,
   hideSidebar: true,
+  enabledPlatforms: { ...DEFAULT_ENABLED_PLATFORMS },
 };
 
 const SOUND_PATHS = {
