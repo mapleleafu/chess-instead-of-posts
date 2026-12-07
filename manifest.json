@@ -1,7 +1,7 @@
 {
   "name": "The Scroll Gambit",
-  "description": "Replace social media feeds with a daily chess puzzle on YouTube, Instagram, TikTok, X, Reddit, Facebook, and LinkedIn.",
-  "version": "2.0.0",
+  "description": "Replace social media feeds with a daily chess puzzle matched to your rating.",
+  "version": "2.0.1",
   "manifest_version": 3,
   "icons": {
     "16": "static/images/icons/icon-16x16.png",
