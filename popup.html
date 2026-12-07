@@ -8,44 +8,45 @@
     <script src="utils/constants.js"></script>
     <script src="utils/platforms.js"></script>
     <script src="utils/sync-storage.js"></script>
+    <script src="utils/i18n.js"></script>
   </head>
   <body>
     <header class="masthead">
       <div class="brand">
         <img class="brand-mark" src="static/images/icons/logo-small.svg" alt="" />
-        <h1>The Scroll Gambit</h1>
+        <h1 data-i18n="extName">The Scroll Gambit</h1>
       </div>
-      <button class="switch" role="switch" id="extensionOn" aria-label="Enable The Scroll Gambit"></button>
+      <button class="switch" role="switch" id="extensionOn" aria-label="Enable The Scroll Gambit" data-i18n-aria="ariaEnableExtension"></button>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button class="tab" role="tab" id="tabStats" aria-selected="true" aria-controls="statsView">Overview</button>
-      <button class="tab" role="tab" id="tabSettings" aria-selected="false" aria-controls="settingsView">Settings</button>
+    <nav class="tabs" role="tablist" aria-label="Views" data-i18n-aria="ariaViews">
+      <button class="tab" role="tab" id="tabStats" aria-selected="true" aria-controls="statsView" data-i18n="tabOverview">Overview</button>
+      <button class="tab" role="tab" id="tabSettings" aria-selected="false" aria-controls="settingsView" data-i18n="tabSettings">Settings</button>
     </nav>
 
     <div class="paused-banner" id="pausedBanner" hidden>
-      <span>Paused</span>
-      <button type="button" id="resumeBtn">Resume</button>
+      <span data-i18n="pausedLabel">Paused</span>
+      <button type="button" id="resumeBtn" data-i18n="btnResume">Resume</button>
     </div>
 
     <div id="statsView" role="tabpanel" aria-labelledby="tabStats">
       <div id="emptyState" class="empty" hidden>
         <div class="empty-card">
           <div class="empty-rating num" id="emptyRating">1500</div>
-          <p class="empty-title">Solve your first puzzle</p>
-          <button id="openLinkedIn" class="btn-primary">Open LinkedIn</button>
+          <p class="empty-title" data-i18n="emptyTitle">Solve your first puzzle</p>
+          <button id="openLinkedIn" class="btn-primary" data-i18n="btnOpenFeed">Open LinkedIn</button>
         </div>
       </div>
 
       <main id="stats" class="canvas" hidden>
-        <section class="hero-card" aria-label="Rating">
+        <section class="hero-card" aria-label="Rating" data-i18n-aria="labelRating">
           <div class="hero-top">
-            <span class="hero-label">Rating</span>
-            <div class="seg seg--dark" role="radiogroup" aria-label="Period" id="period">
+            <span class="hero-label" data-i18n="labelRating">Rating</span>
+            <div class="seg seg--dark" role="radiogroup" aria-label="Period" data-i18n-aria="ariaPeriod" id="period">
               <button role="radio" class="num" data-days="7">7D</button>
               <button role="radio" class="num" data-days="30">30D</button>
               <button role="radio" class="num" data-days="90">90D</button>
-              <button role="radio" class="num" data-days="all">All</button>
+              <button role="radio" class="num" data-days="all" data-i18n="periodAll">All</button>
             </div>
           </div>
 
@@ -58,7 +59,7 @@
             <svg class="chart" id="ratingChart" role="img" width="352" height="104" viewBox="0 0 352 104"></svg>
             <div class="chart-tooltip num" id="chartTooltip" hidden></div>
           </div>
-          <div class="chart-axis"><span id="chartFrom"></span><span>Today</span></div>
+          <div class="chart-axis"><span id="chartFrom"></span><span data-i18n="labelToday">Today</span></div>
 
           <div class="tier">
             <span class="tier-name" id="tierName"></span>
@@ -69,17 +70,17 @@
 
         <dl class="bento-kpis">
           <div class="bento-tile">
-            <dt>Accuracy</dt>
+            <dt data-i18n="kpiAccuracy">Accuracy</dt>
             <dd class="num" id="kpiRate"></dd>
             <span class="kpi-sub" id="kpiRateSub"></span>
           </div>
           <div class="bento-tile">
-            <dt>Avg pace</dt>
+            <dt data-i18n="kpiAvgPace">Avg pace</dt>
             <dd class="num" id="kpiTime"></dd>
             <span class="kpi-sub" id="kpiTimeSub"></span>
           </div>
           <div class="bento-tile">
-            <dt>Streak</dt>
+            <dt data-i18n="kpiStreak">Streak</dt>
             <dd class="num" id="kpiStreak"></dd>
             <span class="kpi-sub" id="kpiStreakSub"></span>
           </div>
@@ -87,20 +88,20 @@
 
         <section class="sheet" aria-labelledby="activityTitle">
           <div class="sheet-head">
-            <h2 id="activityTitle">Activity</h2>
+            <h2 id="activityTitle" data-i18n="sectionActivity">Activity</h2>
             <span class="sheet-meta" id="heatReadout"></span>
           </div>
           <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
           <div class="heat" id="heat" role="img"></div>
           <div class="legend" aria-hidden="true">
-            <span><span class="swatch" style="background: var(--heat-3)"></span>Solved</span>
-            <span><span class="swatch" style="background: var(--miss)"></span>Missed</span>
+            <span><span class="swatch" style="background: var(--heat-3)"></span><span data-i18n="legendSolved">Solved</span></span>
+            <span><span class="swatch" style="background: var(--miss)"></span><span data-i18n="legendMissed">Missed</span></span>
           </div>
         </section>
 
         <section class="sheet" aria-labelledby="timeTitle">
           <div class="sheet-head">
-            <h2 id="timeTitle">Solve speed</h2>
+            <h2 id="timeTitle" data-i18n="sectionSolveSpeed">Solve speed</h2>
             <span class="sheet-meta num" id="timeCount"></span>
           </div>
           <div class="time-bar" id="timeBar" role="img"></div>
@@ -113,7 +114,7 @@
       <main class="canvas settings-body" id="settingsBody">
         <section class="sheet" aria-labelledby="platformsTitle">
           <div class="sheet-head">
-            <h2 id="platformsTitle">Platforms</h2>
+            <h2 id="platformsTitle" data-i18n="sectionPlatforms">Platforms</h2>
           </div>
           <div class="surface-grid" id="platformList">
             <button class="surface-tile" role="checkbox" data-platform="linkedin">
@@ -149,48 +150,48 @@
 
         <section class="sheet" aria-labelledby="themeTitle">
           <div class="sheet-head">
-            <h2 id="themeTitle">Board</h2>
+            <h2 id="themeTitle" data-i18n="sectionBoard">Board</h2>
           </div>
           <div class="theme-grid" role="radiogroup" aria-labelledby="themeTitle" id="boardTheme">
             <button type="button" class="theme-card" role="radio" data-theme="club">
               <span class="mini-board mini-board--club" aria-hidden="true">
                 <i></i><i></i><i></i><i></i>
               </span>
-              <span class="theme-name">Club Green</span>
+              <span class="theme-name" data-i18n="themeClub">Club Green</span>
             </button>
             <button type="button" class="theme-card" role="radio" data-theme="walnut">
               <span class="mini-board mini-board--walnut" aria-hidden="true">
                 <i></i><i></i><i></i><i></i>
               </span>
-              <span class="theme-name">Walnut</span>
+              <span class="theme-name" data-i18n="themeWalnut">Walnut</span>
             </button>
             <button type="button" class="theme-card" role="radio" data-theme="editorial">
               <span class="mini-board mini-board--editorial" aria-hidden="true">
                 <i></i><i></i><i></i><i></i>
               </span>
-              <span class="theme-name">Editorial</span>
+              <span class="theme-name" data-i18n="themeEditorial">Editorial</span>
             </button>
           </div>
         </section>
 
         <section class="sheet sheet--rows" aria-labelledby="puzzlesTitle">
           <div class="sheet-head">
-            <h2 id="puzzlesTitle">Puzzles</h2>
+            <h2 id="puzzlesTitle" data-i18n="sectionPuzzles">Puzzles</h2>
           </div>
           <div class="rows">
             <div class="row">
-              <span id="dailyLabel" class="row-title">Daily puzzle</span>
+              <span id="dailyLabel" class="row-title" data-i18n="settingDailyPuzzle">Daily puzzle</span>
               <button class="switch" role="switch" id="dailyOn" aria-labelledby="dailyLabel"></button>
             </div>
             <div class="row">
-              <span id="zenLabel" class="row-title">Auto zen mode</span>
+              <span id="zenLabel" class="row-title" data-i18n="settingAutoZen">Auto zen mode</span>
               <button class="switch" role="switch" id="zenOn" aria-labelledby="zenLabel"></button>
             </div>
             <div class="row">
-              <span id="modeLabel" class="row-title">Selection</span>
+              <span id="modeLabel" class="row-title" data-i18n="settingSelection">Selection</span>
               <div class="seg seg--light" role="radiogroup" aria-labelledby="modeLabel" id="puzzleMode">
-                <button role="radio" data-mode="adaptive">Adaptive</button>
-                <button role="radio" data-mode="daily">Shared</button>
+                <button role="radio" data-mode="adaptive" data-i18n="modeAdaptive">Adaptive</button>
+                <button role="radio" data-mode="daily" data-i18n="modeShared">Shared</button>
               </div>
             </div>
           </div>
@@ -198,19 +199,19 @@
 
         <section class="sheet sheet--rows" aria-labelledby="distractionsTitle">
           <div class="sheet-head">
-            <h2 id="distractionsTitle">Distractions</h2>
+            <h2 id="distractionsTitle" data-i18n="sectionDistractions">Distractions</h2>
           </div>
           <div class="rows">
             <div class="row">
-              <span id="sidebarsLabel" class="row-title">Hide sidebars &amp; suggestions</span>
+              <span id="sidebarsLabel" class="row-title" data-i18n="settingHideSidebars">Hide sidebars &amp; suggestions</span>
               <button class="switch" role="switch" id="sidebarsOn" aria-labelledby="sidebarsLabel"></button>
             </div>
             <div class="row">
-              <span id="shortsLabel" class="row-title">Hide Shorts &amp; Stories</span>
+              <span id="shortsLabel" class="row-title" data-i18n="settingHideShorts">Hide Shorts &amp; Stories</span>
               <button class="switch" role="switch" id="shortsOn" aria-labelledby="shortsLabel"></button>
             </div>
             <div class="row">
-              <span id="composersLabel" class="row-title">Hide composers &amp; sort bars</span>
+              <span id="composersLabel" class="row-title" data-i18n="settingHideComposers">Hide composers &amp; sort bars</span>
               <button class="switch" role="switch" id="composersOn" aria-labelledby="composersLabel"></button>
             </div>
           </div>
@@ -218,28 +219,28 @@
 
         <section class="sheet" aria-labelledby="soundTitle">
           <div class="sheet-head">
-            <h2 id="soundTitle">Sound</h2>
+            <h2 id="soundTitle" data-i18n="sectionSound">Sound</h2>
             <output class="sheet-meta num" id="volumeOut" for="volume"></output>
           </div>
           <div class="sound" id="sound">
-            <button class="icon-btn" id="mute" aria-label="Mute">
+            <button class="icon-btn" id="mute" aria-label="Mute" data-i18n-aria="ariaMute">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M11 5 6 9H2v6h4l5 4V5z" />
                 <path id="muteWaves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
               </svg>
             </button>
-            <input type="range" id="volume" min="0" max="100" step="5" aria-label="Volume" />
+            <input type="range" id="volume" min="0" max="100" step="5" aria-label="Volume" data-i18n-aria="ariaVolume" />
           </div>
         </section>
 
         <section class="sheet" aria-labelledby="backupTitle">
           <div class="sheet-head">
-            <h2 id="backupTitle">Sync &amp; backup</h2>
-            <span class="sheet-meta" id="syncStatus">Browser sync on</span>
+            <h2 id="backupTitle" data-i18n="sectionSyncBackup">Sync &amp; backup</h2>
+            <span class="sheet-meta" id="syncStatus" data-i18n="syncOn">Browser sync on</span>
           </div>
           <div class="backup-actions">
-            <button type="button" class="btn-outline" id="exportBackup">Export JSON</button>
-            <button type="button" class="btn-outline" id="importBackup">Import JSON</button>
+            <button type="button" class="btn-outline" id="exportBackup" data-i18n="btnExportJson">Export JSON</button>
+            <button type="button" class="btn-outline" id="importBackup" data-i18n="btnImportJson">Import JSON</button>
             <input type="file" id="importFile" accept="application/json,.json" hidden />
           </div>
         </section>

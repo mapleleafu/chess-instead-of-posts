@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Zamenjajte vire družbenih omrežij z dnevno šahovsko nalogo, prilagojeno vašemu rejtingu."
+  },
+  "modeBonus": {
+    "message": "Bonus"
+  },
+  "modeReplay": {
+    "message": "Ponovitev"
+  },
+  "streakDays": {
+    "message": "$DAYS$d",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Beli na potezi"
+  },
+  "blackToMove": {
+    "message": "Črni na potezi"
+  },
+  "statusSolved": {
+    "message": "Rešeno"
+  },
+  "statusBestMove": {
+    "message": "Najboljša poteza"
+  },
+  "statusTryAgain": {
+    "message": "Poskusite znova"
+  },
+  "bonusSolved": {
+    "message": "Bonus rešen"
+  },
+  "replaySolved": {
+    "message": "Ponovitev rešena"
+  },
+  "nextBonus": {
+    "message": "Naslednji bonus"
+  },
+  "bonusPuzzle": {
+    "message": "Bonus naloga"
+  },
+  "gameOverCheckmate": {
+    "message": "Igre je konec, $COLOR$ je matiran.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Igre je konec, remi"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ je v šahu.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Beli"
+  },
+  "colorBlack": {
+    "message": "Črni"
+  },
+  "btnFlip": {
+    "message": "Obrni"
+  },
+  "tipFlip": {
+    "message": "Obrni šahovnico"
+  },
+  "btnZen": {
+    "message": "Zen"
+  },
+  "tipZen": {
+    "message": "Vklopi zen način brez motenj"
+  },
+  "btnHint": {
+    "message": "Namig"
+  },
+  "tipHint": {
+    "message": "Pridobi namig za naslednjo potezo"
+  },
+  "tipBoardLocked": {
+    "message": "Šahovnica je zaklenjena"
+  },
+  "tipNoHints": {
+    "message": "Namigi niso na voljo"
+  },
+  "btnSolution": {
+    "message": "Rešitev"
+  },
+  "tipSolution": {
+    "message": "Prikaži naslednjo potezo rešitve"
+  },
+  "tipNoMoreMoves": {
+    "message": "Ni več potez"
+  },
+  "zenControls": {
+    "message": "Kontrole"
+  },
+  "zenHide": {
+    "message": "Skrij"
+  },
+  "zenShowControlsAria": {
+    "message": "Prikaži kontrole"
+  },
+  "zenHideControlsAria": {
+    "message": "Skrij kontrole"
+  },
+  "puzzleSolved": {
+    "message": "Naloga rešena"
+  },
+  "puzzleMissed": {
+    "message": "Naloga zgrešena"
+  },
+  "labelRating": {
+    "message": "Rejting"
+  },
+  "labelPuzzle": {
+    "message": "Naloga"
+  },
+  "labelTime": {
+    "message": "Čas"
+  },
+  "labelYou": {
+    "message": "Vi"
+  },
+  "streakLabel": {
+    "message": "Niz $DAYS$d",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Ponovi"
+  },
+  "nextIn": {
+    "message": "Naslednja čez $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Uporabiti pomoč?"
+  },
+  "helpWarningBody": {
+    "message": "Namigi in rešitve označijo današnjo nalogo kot zgrešeno in znižajo vaš rejting."
+  },
+  "btnCancel": {
+    "message": "Prekliči"
+  },
+  "btnContinue": {
+    "message": "Nadaljuj"
+  },
+  "diffUnrated": {
+    "message": "Brez rejtinga"
+  },
+  "diffBeginner": {
+    "message": "Začetnik"
+  },
+  "diffEasy": {
+    "message": "Lahko"
+  },
+  "diffMedium": {
+    "message": "Srednje"
+  },
+  "diffHard": {
+    "message": "Težko"
+  },
+  "diffExpert": {
+    "message": "Strokovnjak"
+  },
+  "diffMaster": {
+    "message": "Mojster"
+  },
+  "tierBeginner": {
+    "message": "Začetnik"
+  },
+  "tierNovice": {
+    "message": "Novinec"
+  },
+  "tierIntermediate": {
+    "message": "Srednji"
+  },
+  "tierAdvanced": {
+    "message": "Napredni"
+  },
+  "tierExpert": {
+    "message": "Strokovnjak"
+  },
+  "tierMaster": {
+    "message": "Mojster"
+  },
+  "tierIM": {
+    "message": "Mednarodni mojster"
+  },
+  "tierGM": {
+    "message": "Velemojster"
+  },
+  "ariaEnableExtension": {
+    "message": "Omogoči The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Pogledi"
+  },
+  "ariaPeriod": {
+    "message": "Obdobje"
+  },
+  "tabOverview": {
+    "message": "Pregled"
+  },
+  "tabSettings": {
+    "message": "Nastavitve"
+  },
+  "pausedLabel": {
+    "message": "Začasno ustavljeno"
+  },
+  "btnResume": {
+    "message": "Nadaljuj"
+  },
+  "emptyTitle": {
+    "message": "Rešite svojo prvo nalogo"
+  },
+  "btnOpenFeed": {
+    "message": "Odpri LinkedIn"
+  },
+  "periodAll": {
+    "message": "Vse"
+  },
+  "labelToday": {
+    "message": "Danes"
+  },
+  "kpiAccuracy": {
+    "message": "Natančnost"
+  },
+  "kpiAvgPace": {
+    "message": "Povpr. tempo"
+  },
+  "kpiStreak": {
+    "message": "Niz"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ od $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ o. t.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Rekord $DAYS$d",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ do $TIER$",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Najvišji naziv"
+  },
+  "ariaProgressTo": {
+    "message": "Napredek do naziva $TIER$",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, najvišji naziv",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Rejting se je spremenil s $START$ na $NOW$ od $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Aktivnost"
+  },
+  "legendSolved": {
+    "message": "Rešeno"
+  },
+  "legendMissed": {
+    "message": "Zgrešeno"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ rešenih · $MISSED$ zgrešenih",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Brez naloge",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · Rešeno: $COUNT$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Zgrešeno",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Rešene naloge v zadnjih $WEEKS$ tednih: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Hitrost reševanja"
+  },
+  "puzzleCountOne": {
+    "message": "1 naloga"
+  },
+  "puzzleCountMany": {
+    "message": "Nalog: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Platforme"
+  },
+  "sectionBoard": {
+    "message": "Šahovnica"
+  },
+  "themeClub": {
+    "message": "Klubska zelena"
+  },
+  "themeWalnut": {
+    "message": "Oreh"
+  },
+  "themeEditorial": {
+    "message": "Uredniška"
+  },
+  "sectionPuzzles": {
+    "message": "Naloge"
+  },
+  "settingDailyPuzzle": {
+    "message": "Dnevna naloga"
+  },
+  "settingAutoZen": {
+    "message": "Samodejni zen način"
+  },
+  "settingSelection": {
+    "message": "Izbira"
+  },
+  "modeAdaptive": {
+    "message": "Prilagodljiva"
+  },
+  "modeShared": {
+    "message": "Skupna"
+  },
+  "sectionDistractions": {
+    "message": "Motnje"
+  },
+  "settingHideSidebars": {
+    "message": "Skrij stranske vrstice in predloge"
+  },
+  "settingHideShorts": {
+    "message": "Skrij Shorts in Zgodbe"
+  },
+  "settingHideComposers": {
+    "message": "Skrij polja za objave in razvrščanje"
+  },
+  "sectionSound": {
+    "message": "Zvok"
+  },
+  "ariaMute": {
+    "message": "Utišaj"
+  },
+  "ariaVolume": {
+    "message": "Glasnost"
+  },
+  "soundOff": {
+    "message": "Izkl."
+  },
+  "sectionSyncBackup": {
+    "message": "Sinhronizacija in varnostna kopija"
+  },
+  "syncOn": {
+    "message": "Sinhronizacija brskalnika vkl."
+  },
+  "syncLocalOnly": {
+    "message": "Samo lokalno"
+  },
+  "btnExportJson": {
+    "message": "Izvozi JSON"
+  },
+  "btnImportJson": {
+    "message": "Uvozi JSON"
+  },
+  "statusExported": {
+    "message": "Izvoženih nalog: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Izvoz ni uspel"
+  },
+  "statusMerged": {
+    "message": "Združenih nalog: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Neveljavna varnostna kopija"
+  }
+}

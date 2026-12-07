@@ -57,14 +57,14 @@ const SOUND_PATHS = {
 };
 
 const TIER_THRESHOLDS = [
-  { min: 0, max: 1199, icon: "🎯", color: "#94a3b8", name: "Beginner" },
-  { min: 1200, max: 1399, icon: "🥉", color: "#cd7f32", name: "Novice" },
-  { min: 1400, max: 1599, icon: "🥈", color: "#c0c0c0", name: "Intermediate" },
-  { min: 1600, max: 1799, icon: "🥇", color: "#ffd700", name: "Advanced" },
-  { min: 1800, max: 1999, icon: "💎", color: "#b91c1c", name: "Expert" },
-  { min: 2000, max: 2199, icon: "⚔️", color: "#7c3aed", name: "Master" },
-  { min: 2200, max: 2399, icon: "🏆", color: "#0891b2", name: "International Master" },
-  { min: 2400, max: Infinity, icon: "👑", color: "#dc2626", name: "Grandmaster" },
+  { min: 0, max: 1199, icon: "🎯", color: "#94a3b8", name: "Beginner", key: "tierBeginner" },
+  { min: 1200, max: 1399, icon: "🥉", color: "#cd7f32", name: "Novice", key: "tierNovice" },
+  { min: 1400, max: 1599, icon: "🥈", color: "#c0c0c0", name: "Intermediate", key: "tierIntermediate" },
+  { min: 1600, max: 1799, icon: "🥇", color: "#ffd700", name: "Advanced", key: "tierAdvanced" },
+  { min: 1800, max: 1999, icon: "💎", color: "#b91c1c", name: "Expert", key: "tierExpert" },
+  { min: 2000, max: 2199, icon: "⚔️", color: "#7c3aed", name: "Master", key: "tierMaster" },
+  { min: 2200, max: 2399, icon: "🏆", color: "#0891b2", name: "International Master", key: "tierIM" },
+  { min: 2400, max: Infinity, icon: "👑", color: "#dc2626", name: "Grandmaster", key: "tierGM" },
 ];
 
 const DIFFICULTY_ICONS = {

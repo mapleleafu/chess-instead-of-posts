@@ -225,7 +225,7 @@
   line-height: 1.25 !important;
   margin: 0 !important;
   padding: 0 !important;
-  text-align: left !important;
+  text-align: start !important;
   transition: color 0.15s ease;
 }
 
@@ -256,6 +256,7 @@
 
 #chess-container #board {
   width: min(464px, 100%) !important;
+  direction: ltr !important;
 }
 
 #chess-container #board .board-b72b1 {

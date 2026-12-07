@@ -464,7 +464,8 @@ const restoreLinkedInFeed = () => {
   teardownExtensionUI({ clearTags: true });
 };
 
-const getMoveColor = () => (boardState.game.turn() === "w" ? "White" : "Black");
+const getMoveColor = () =>
+  boardState.game.turn() === "w" ? t("colorWhite", [], "White") : t("colorBlack", [], "Black");
 
 const initializeUserRating = async () => {
   userState.glickoRanking = new glicko2.Glicko2({
@@ -569,13 +570,14 @@ const updateRatingCards = async (hideRatingChange = false) => {
     userRatingRd: Math.round(userState.rating.getRd()),
     userTierColor: userTier.color,
     userTierIcon: userTier.icon,
-    userTierName: userTier.name,
+    userTierName: t(userTier.key, [], userTier.name),
     ratingChangeHtml,
     puzzleRating: Math.round(puzzleState.rating),
     puzzleDiffColor: puzzleDiff?.color || "",
     puzzleDiffLabel: puzzleDiff?.label || "",
-    difficultyIcon: getDifficultyIcon(puzzleDiff?.label),
+    difficultyIcon: getDifficultyIcon(puzzleDiff?.key),
   });
+  applyI18n(ratingSection);
 };
 
 const showPuzzleRating = async (hideRatingChange = false) => {
@@ -583,13 +585,13 @@ const showPuzzleRating = async (hideRatingChange = false) => {
 };
 
 const getPuzzleDifficulty = rating => {
-  if (!rating) return { label: "Unrated", color: "#6b7280" };
-  if (rating < 800) return { label: "Beginner", color: "#10b981" };
-  if (rating < 1200) return { label: "Easy", color: "#22c55e" };
-  if (rating < 1600) return { label: "Medium", color: "#f59e0b" };
-  if (rating < 2000) return { label: "Hard", color: "#ef4444" };
-  if (rating < 2400) return { label: "Expert", color: "#dc2626" };
-  return { label: "Master", color: "#7c3aed" };
+  if (!rating) return { key: "Unrated", label: t("diffUnrated", [], "Unrated"), color: "#6b7280" };
+  if (rating < 800) return { key: "Beginner", label: t("diffBeginner", [], "Beginner"), color: "#10b981" };
+  if (rating < 1200) return { key: "Easy", label: t("diffEasy", [], "Easy"), color: "#22c55e" };
+  if (rating < 1600) return { key: "Medium", label: t("diffMedium", [], "Medium"), color: "#f59e0b" };
+  if (rating < 2000) return { key: "Hard", label: t("diffHard", [], "Hard"), color: "#ef4444" };
+  if (rating < 2400) return { key: "Expert", label: t("diffExpert", [], "Expert"), color: "#dc2626" };
+  return { key: "Master", label: t("diffMaster", [], "Master"), color: "#7c3aed" };
 };
 
 const getKingSquare = color => {
@@ -777,13 +779,15 @@ const updateStatusText = () => {
   const moveColor = getMoveColor();
 
   if (boardState.game.in_checkmate()) {
-    updateStatus(`Game over, ${moveColor} is in checkmate.`);
+    updateStatus(t("gameOverCheckmate", [moveColor], `Game over, ${moveColor} is in checkmate.`));
   } else if (boardState.game.in_draw()) {
-    updateStatus("Game over, drawn position");
+    updateStatus(t("gameOverDraw", [], "Game over, drawn position"));
   } else if (boardState.game.in_check()) {
-    updateStatus(`${moveColor} is in check.`);
+    updateStatus(t("sideInCheck", [moveColor], `${moveColor} is in check.`));
   } else {
-    updateStatus(`${moveColor} to move.`);
+    updateStatus(
+      boardState.game.turn() === "w" ? t("whiteToMove", [], "White to move") : t("blackToMove", [], "Black to move")
+    );
   }
 };
 
@@ -833,18 +837,25 @@ const computeCurrentStreak = attempts => {
   return streak;
 };
 
-const showPostSolveBar = ({ label = "Bonus puzzle solved", buttonLabel = "Next bonus" } = {}) => {
+const showPostSolveBar = ({
+  label = t("bonusSolved", [], "Bonus solved"),
+  buttonLabel = t("nextBonus", [], "Next bonus"),
+} = {}) => {
   const container = document.getElementById("chess-container");
   if (!container || container.querySelector(".sg-bonus-bar")) return;
   const bar = document.createElement("div");
   bar.className = "sg-bonus-bar";
-  bar.innerHTML = `
-    <span>${label}</span>
-    <button id="nextBonusBtn" type="button" class="chess-btn">${buttonLabel}</button>
-  `;
+  const labelSpan = document.createElement("span");
+  labelSpan.textContent = label;
+  const nextBtn = document.createElement("button");
+  nextBtn.id = "nextBonusBtn";
+  nextBtn.type = "button";
+  nextBtn.className = "chess-btn";
+  nextBtn.textContent = buttonLabel;
+  bar.append(labelSpan, nextBtn);
   const buttons = document.getElementById("chess-buttons");
   container.insertBefore(bar, buttons);
-  bar.querySelector("#nextBonusBtn")?.addEventListener("click", async () => {
+  nextBtn.addEventListener("click", async () => {
     const settings = await getSettings();
     await startBonusPuzzle(settings);
   });
@@ -854,10 +865,10 @@ const initiatePuzzle = () => {
   if (!puzzleState.moves || puzzleState.moves.length === 0) return;
 
   const generation = runtimeState.renderGeneration;
-  const playerColor = boardState.game.turn() === "b" ? "White" : "Black";
+  const isPlayerWhite = boardState.game.turn() === "b";
   toggleLockBoard(true);
-  updateTurnIndicator(playerColor);
-  updateStatus(`${playerColor} to move`);
+  updateTurnIndicator(isPlayerWhite ? "w" : "b");
+  updateStatus(isPlayerWhite ? t("whiteToMove", [], "White to move") : t("blackToMove", [], "Black to move"));
 
   if (runtimeState.initiateTimer) {
     clearTimeout(runtimeState.initiateTimer);
@@ -894,21 +905,27 @@ const validateUserMove = move => {
     if (puzzleState.currentMoveIndex >= puzzleState.moves.length) {
       playConfettiEffect();
       playSound("Victory");
-      updateStatus("Solved", "success");
+      updateStatus(t("statusSolved", [], "Solved"), "success");
       puzzleState.isPuzzleMode = false;
       toggleLockBoard(false);
       toggleZenModeManually(false);
       if (puzzleState.isBonus) {
-        showPostSolveBar({ label: "Bonus solved", buttonLabel: "Next bonus" });
+        showPostSolveBar({
+          label: t("bonusSolved", [], "Bonus solved"),
+          buttonLabel: t("nextBonus", [], "Next bonus"),
+        });
       } else if (puzzleState.isReplay) {
-        showPostSolveBar({ label: "Replay solved", buttonLabel: "Bonus puzzle" });
+        showPostSolveBar({
+          label: t("replaySolved", [], "Replay solved"),
+          buttonLabel: t("bonusPuzzle", [], "Bonus puzzle"),
+        });
       } else if (!puzzleState.hasIncorrectMoves) {
         savePuzzleAttempt({ isSolved: true });
       }
       return true;
     }
 
-    updateStatus("Best move", "success");
+    updateStatus(t("statusBestMove", [], "Best move"), "success");
     const generation = runtimeState.renderGeneration;
     if (runtimeState.opponentMoveTimer) {
       clearTimeout(runtimeState.opponentMoveTimer);
@@ -922,7 +939,7 @@ const validateUserMove = move => {
   } else {
     playSound("Error");
     putMark(move.to, false);
-    updateStatus("Try again", "error");
+    updateStatus(t("statusTryAgain", [], "Try again"), "error");
 
     if (!puzzleState.hasIncorrectMoves) {
       puzzleState.hasIncorrectMoves = true;
@@ -1137,6 +1154,7 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
 
   const container = document.createElement("div");
   container.id = "chess-container";
+  container.dir = typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.getUiDir() : "ltr";
   container.dataset.surfaceTheme = detectHostDarkSurface() ? "dark" : "light";
   applyContainerStyles(container);
   container.classList.add("completion-container");
@@ -1149,9 +1167,9 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
   const userTier = getUserTier(userRating);
 
   const statusIcon = isSuccess ? ICONS.check : ICONS.cross;
-  const statusTitle = isSuccess ? "Puzzle Solved" : "Puzzle Missed";
+  const statusTitle = isSuccess ? t("puzzleSolved", [], "Puzzle Solved") : t("puzzleMissed", [], "Puzzle Missed");
   const puzzleRatingRounded = Math.round(puzzle.puzzleRating) || "—";
-  const streakSub = userState.streak > 0 ? `${userState.streak}d streak` : "";
+  const streakSub = userState.streak > 0 ? t("streakLabel", [userState.streak], `${userState.streak}d streak`) : "";
 
   const ratingDeltaHtml =
     ratingDelta !== null
@@ -1168,7 +1186,7 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
     userRating,
     userTierColor: userTier.color,
     userTierIcon: userTier.icon,
-    userTierName: userTier.name,
+    userTierName: t(userTier.key, [], userTier.name),
     ratingDeltaHtml,
     puzzleRating: puzzleRatingRounded,
     difficultyColor: difficulty.color,
@@ -1176,6 +1194,7 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
     timeSpent,
     streakSub,
   });
+  applyI18n(container);
 
   mountTarget.appendChild(container);
   runtimeState.activeView = "completion";
@@ -1206,7 +1225,8 @@ const createCompletionMessage = async (puzzle, mutationDetected) => {
     const h = Math.floor(diff / 3600);
     const m = Math.floor((diff % 3600) / 60);
     const s = diff % 60;
-    el.textContent = `Next in ${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
+    const timeStr = `${h}h ${m.toString().padStart(2, "0")}m ${s.toString().padStart(2, "0")}s`;
+    el.textContent = t("nextIn", [timeStr], `Next in ${timeStr}`);
     if (diff === 0 && runtimeState.countdownInterval) {
       clearInterval(runtimeState.countdownInterval);
       runtimeState.countdownInterval = null;
@@ -1395,22 +1415,23 @@ const removeExistingElements = () => {
 const createBoardContainer = (settings = {}) => {
   const container = document.createElement("div");
   container.id = "chess-container";
+  container.dir = typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.getUiDir() : "ltr";
   container.dataset.boardTheme = settings.boardTheme || DEFAULT_SETTINGS.boardTheme;
   container.dataset.surfaceTheme = detectHostDarkSurface() ? "dark" : "light";
 
   const logoUrl = chrome.runtime.getURL("static/images/icons/logo-small.svg");
   const currentRating = Math.round(userState.rating?.getRating() || DEFAULT_PUZZLE_RATING);
   const metaParts = [];
-  if (puzzleState.isBonus) metaParts.push(`<span class="sg-meta-item sg-meta-bonus">Bonus</span>`);
-  else if (puzzleState.isReplay) metaParts.push(`<span class="sg-meta-item">Replay</span>`);
-  if (userState.streak > 0) metaParts.push(`<span class="sg-meta-item num" title="Streak">${userState.streak}d</span>`);
-  metaParts.push(`<span class="sg-meta-item sg-meta-rating num" id="sg-header-rating" title="Rating">${currentRating}</span>`);
+  if (puzzleState.isBonus) metaParts.push(`<span class="sg-meta-item sg-meta-bonus" data-i18n="modeBonus">Bonus</span>`);
+  else if (puzzleState.isReplay) metaParts.push(`<span class="sg-meta-item" data-i18n="modeReplay">Replay</span>`);
+  if (userState.streak > 0) metaParts.push(`<span class="sg-meta-item num" id="sg-header-streak" data-i18n-title="kpiStreak"></span>`);
+  metaParts.push(`<span class="sg-meta-item sg-meta-rating num" id="sg-header-rating" data-i18n-title="labelRating">${currentRating}</span>`);
 
   container.innerHTML = `
     <div class="sg-header">
       <div class="sg-brand">
         <img class="sg-brand-mark" src="${logoUrl}" alt="" />
-        <span class="sg-brand-name">The Scroll Gambit</span>
+        <span class="sg-brand-name" data-i18n="extName">The Scroll Gambit</span>
       </div>
       <div class="sg-header-meta">${metaParts.join('<span class="sg-meta-sep" aria-hidden="true">·</span>')}</div>
     </div>
@@ -1427,23 +1448,29 @@ const createBoardContainer = (settings = {}) => {
     </div>
     <div id="chess-buttons">
       <div class="sg-btn-group">
-        <button id="flipBtn" type="button" class="chess-btn" data-tooltip="Flip board">
-          ${ICONS.flip}<span>Flip</span>
+        <button id="flipBtn" type="button" class="chess-btn" data-tooltip="Flip board" data-i18n-tooltip="tipFlip">
+          ${ICONS.flip}<span data-i18n="btnFlip">Flip</span>
         </button>
-        <button id="zenBtn" type="button" class="chess-btn" data-tooltip="Zen mode">
-          ${ICONS.zen}<span>Zen</span>
+        <button id="zenBtn" type="button" class="chess-btn" data-tooltip="Enter distraction-free zen mode" data-i18n-tooltip="tipZen">
+          ${ICONS.zen}<span data-i18n="btnZen">Zen</span>
         </button>
       </div>
       <div class="sg-btn-group">
-        <button id="hintBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Show hint">
-          ${ICONS.hint}<span>Hint</span>
+        <button id="hintBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Get a hint for the next move" data-i18n-tooltip="tipHint">
+          ${ICONS.hint}<span data-i18n="btnHint">Hint</span>
         </button>
-        <button id="viewNextBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Show next move">
-          ${ICONS.next}<span>Solution</span>
+        <button id="viewNextBtn" type="button" class="chess-btn chess-btn--help" data-tooltip="Show the next move in the solution" data-i18n-tooltip="tipSolution">
+          ${ICONS.next}<span data-i18n="btnSolution">Solution</span>
         </button>
       </div>
     </div>
   `;
+
+  const streakEl = container.querySelector("#sg-header-streak");
+  if (streakEl) {
+    streakEl.textContent = t("streakDays", [userState.streak], `${userState.streak}d`);
+  }
+  applyI18n(container);
 
   return container;
 };
@@ -1578,22 +1605,29 @@ const updateButtonStates = () => {
 
   if (canShowHint) {
     hintBtn.classList.remove("disabled");
-    hintBtn.setAttribute("data-tooltip", "Get a hint for the next move");
+    hintBtn.setAttribute("data-tooltip", t("tipHint", [], "Get a hint for the next move"));
   } else {
     hintBtn.classList.add("disabled");
-    hintBtn.setAttribute("data-tooltip", boardState.isBoardLocked ? "Board is locked" : "No hints available for this position");
+    hintBtn.setAttribute(
+      "data-tooltip",
+      boardState.isBoardLocked ? t("tipBoardLocked", [], "Board is locked") : t("tipNoHints", [], "No hints available")
+    );
   }
 
   if (canViewNext) {
     viewNextBtn.classList.remove("disabled");
-    viewNextBtn.setAttribute("data-tooltip", "Show the next move in the solution");
+    viewNextBtn.setAttribute("data-tooltip", t("tipSolution", [], "Show the next move in the solution"));
   } else {
     viewNextBtn.classList.add("disabled");
-    viewNextBtn.setAttribute("data-tooltip", boardState.isBoardLocked ? "Board is locked" : "No more moves available");
+    viewNextBtn.setAttribute(
+      "data-tooltip",
+      boardState.isBoardLocked ? t("tipBoardLocked", [], "Board is locked") : t("tipNoMoreMoves", [], "No more moves available")
+    );
   }
 
+  flipBtn.setAttribute("data-tooltip", t("tipFlip", [], "Flip board"));
   zenBtn.classList.remove("disabled");
-  zenBtn.setAttribute("data-tooltip", "Enter distraction-free zen mode");
+  zenBtn.setAttribute("data-tooltip", t("tipZen", [], "Enter distraction-free zen mode"));
 
   [hintBtn, viewNextBtn, flipBtn, zenBtn].forEach(btn => {
     btn.setAttribute("aria-disabled", String(btn.classList.contains("disabled")));
@@ -1654,10 +1688,12 @@ const showHelpWarningModal = async () => {
   return new Promise(async resolve => {
     const modal = document.createElement("div");
     modal.id = "help-warning-modal";
+    modal.dir = typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.getUiDir() : "ltr";
     const previousFocus = document.activeElement;
 
     const template = await loadTemplate("help-warning-modal");
     modal.innerHTML = template;
+    applyI18n(modal);
     document.body.appendChild(modal);
 
     const cancelBtn = modal.querySelector("#help-cancel");
@@ -1804,8 +1840,13 @@ const toggleZenControls = (eyeToggle, forceState = null) => {
   const currentlyVisible = !buttonsDiv?.classList.contains("hidden");
   const shouldShow = forceState !== null ? forceState : !currentlyVisible;
 
-  eyeToggle.innerHTML = `${shouldShow ? ICONS.eyeOff : ICONS.eye}<span>${shouldShow ? "Hide" : "Controls"}</span>`;
-  eyeToggle.setAttribute("aria-label", shouldShow ? "Hide controls" : "Show controls");
+  const toggleText = shouldShow ? t("zenHide", [], "Hide") : t("zenControls", [], "Controls");
+  eyeToggle.innerHTML = `${shouldShow ? ICONS.eyeOff : ICONS.eye}<span></span>`;
+  eyeToggle.querySelector("span").textContent = toggleText;
+  eyeToggle.setAttribute(
+    "aria-label",
+    shouldShow ? t("zenHideControlsAria", [], "Hide controls") : t("zenShowControlsAria", [], "Show controls")
+  );
   eyeToggle.setAttribute("aria-pressed", String(shouldShow));
 
   [buttonsDiv, statusBar, headerBar, ratingCards].forEach(el => {
@@ -1846,6 +1887,7 @@ const toggleZenMode = () => {
 
     const zenContainer = document.createElement("div");
     zenContainer.id = "zenMode";
+    zenContainer.dir = typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.getUiDir() : "ltr";
 
     const footerBar = document.createElement("div");
     footerBar.className = "zen-footer-bar";

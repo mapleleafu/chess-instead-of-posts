@@ -18,12 +18,12 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  text-align: left;
+  text-align: start;
   min-width: 0;
 }
 
 #chess-container .rating-player-side + .rating-player-side {
-  border-left: 1px solid var(--sg-line);
+  border-inline-start: 1px solid var(--sg-line);
 }
 
 #chess-container .rating-label {
@@ -100,7 +100,7 @@
     grid-template-columns: 1fr;
   }
   #chess-container .rating-player-side + .rating-player-side {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--sg-line);
   }
 }

@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "فید شبکه‌های اجتماعی را با یک معمای روزانه شطرنج متناسب با ریتینگ خود جایگزین کنید.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "ویژه",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "تکرار",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$ روز",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "نوبت سفید",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "نوبت سیاه",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "حل شد",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "بهترین حرکت",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "دوباره تلاش کنید",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "معمای ویژه حل شد",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "تکرار حل شد",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "معمای ویژه بعدی",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "معمای ویژه",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "بازی تمام شد، $COLOR$ کیش و مات شد.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "بازی تمام شد، تساوی",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ در وضعیت کیش است.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "سفید",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "سیاه",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "چرخش",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "چرخاندن صفحه",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "ذن",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "ورود به حالت ذن بدون حواس‌پرتی",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "راهنما",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "دریافت راهنما برای حرکت بعدی",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "صفحه قفل است",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "راهنمایی موجود نیست",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "راه‌حل",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "نمایش حرکت بعدی راه‌حل",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "حرکت دیگری باقی نمانده است",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "کنترل‌ها",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "پنهان کردن",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "نمایش کنترل‌ها",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "پنهان کردن کنترل‌ها",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "معما حل شد",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "معما از دست رفت",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "ریتینگ",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "معما",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "زمان",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "شما",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "روند $DAYS$ روزه",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "تکرار",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "بعدی تا $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "استفاده از کمک؟",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "استفاده از راهنما و راه‌حل معمای امروز را حل‌نشده ثبت می‌کند و ریتینگ شما را کاهش می‌دهد.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "لغو",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "ادامه",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "بدون ریتینگ",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "مبتدی",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "آسان",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "متوسط",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "سخت",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "حرفه‌ای",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "استاد",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "مبتدی",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "تازه‌کار",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "متوسط",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "پیشرفته",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "حرفه‌ای",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "استاد",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "استاد بین‌المللی",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "استادبزرگ",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "فعال‌سازی The Scroll Gambit",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "نماها",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "بازه زمانی",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "نمای کلی",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "تنظیمات",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "متوقف شده",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "ازسرگیری",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "اولین معمای خود را حل کنید",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "باز کردن LinkedIn",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "همه",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "امروز",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "دقت",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "میانگین سرعت",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "روند",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ از $TOTAL$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ امتیاز",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "بهترین $DAYS$ روز",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ تا $TIER$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "بالاترین عنوان",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "پیشرفت به سوی $TIER$",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$، بالاترین عنوان",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "ریتینگ از $DATE$ از $START$ به $NOW$ تغییر کرد",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "فعالیت",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "حل‌شده",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "از دست رفته",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ حل‌شده · $MISSED$ از دست رفته",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · بدون معما",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ حل‌شده",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · از دست رفته",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "$COUNT$ معما در $WEEKS$ هفته گذشته حل شده است",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "سرعت حل",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "۱ معما",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ معما",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "پلتفرم‌ها",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "صفحه شطرنج",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "سبز باشگاهی",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "گردویی",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "تحریریه",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "معماها",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "معمای روزانه",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "حالت ذن خودکار",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "انتخاب معما",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "تطبیقی",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "مشترک",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "عوامل حواس‌پرتی",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "پنهان کردن نوارهای کناری و پیشنهادها",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "پنهان کردن Shorts و استوری‌ها",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "پنهان کردن کادرهای پست و نوارهای مرتب‌سازی",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "صدا",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "بی‌صدا",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "میزان صدا",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "خاموش",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "همگام‌سازی و پشتیبان‌گیری",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "همگام‌سازی مرورگر روشن است",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "فقط محلی",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "خروجی JSON",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "ورودی JSON",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ معما خروجی گرفته شد",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "خروجی گرفتن ناموفق بود",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ معما ادغام شد",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "فایل پشتیبان نامعتبر است",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

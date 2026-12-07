@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "சமூக ஊடக ஊட்டங்களுக்கு பதிலாக உங்கள் மதிப்பீட்டிற்கேற்ற தினசரி சதுரங்கப் புதிர்.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "போனஸ்",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "மறுஆட்டம்",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$நா",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "வெள்ளை நகர்த்தவும்",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "கருப்பு நகர்த்தவும்",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "தீர்க்கப்பட்டது",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "சிறந்த நகர்வு",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "மீண்டும் முயலவும்",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "போனஸ் தீர்க்கப்பட்டது",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "மறுஆட்டம் தீர்க்கப்பட்டது",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "அடுத்த போனஸ்",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "போனஸ் புதிர்",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "ஆட்டம் முடிந்தது, $COLOR$ செக்மேட் ஆனது.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "ஆட்டம் முடிந்தது, சமநிலை",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ செக்கில் உள்ளது.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "வெள்ளை",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "கருப்பு",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "திருப்பு",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "பலகையைத் திருப்பு",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "ஜென்",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "கவனச்சிதறலற்ற ஜென் பயன்முறை",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "குறிப்பு",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "அடுத்த நகர்வுக்கு குறிப்பு பெறுக",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "பலகை பூட்டப்பட்டுள்ளது",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "குறிப்புகள் இல்லை",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "தீர்வு",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "தீர்வின் அடுத்த நகர்வைக் காட்டு",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "மேலும் நகர்வுகள் இல்லை",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "கட்டுப்பாடுகள்",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "மறை",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "கட்டுப்பாடுகளைக் காட்டு",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "கட்டுப்பாடுகளை மறை",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "புதிர் தீர்க்கப்பட்டது",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "புதிர் தவறியது",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "மதிப்பீடு",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "புதிர்",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "நேரம்",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "நீங்கள்",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ நாள் தொடர்",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "மீண்டும்",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "அடுத்தது $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "உதவி பெறவா?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "குறிப்பு அல்லது தீர்வைப் பயன்படுத்தினால் இன்றைய புதிர் தவறியதாகக் குறிக்கப்பட்டு மதிப்பீடு குறையும்.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "ரத்துசெய்",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "தொடரவும்",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "மதிப்பீடற்றது",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "தொடக்கநிலை",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "எளிது",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "நடுத்தரம்",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "கடினம்",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "நிபுணர்",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "மாஸ்டர்",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "தொடக்கநிலை",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "புதியவர்",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "இடைநிலை",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "மேம்பட்டவர்",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "நிபுணர்",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "மாஸ்டர்",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "சர்வதேச மாஸ்டர்",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "கிராண்ட்மாஸ்டர்",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "The Scroll Gambit இயக்கு",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "பார்வைகள்",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "கால அளவு",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "கண்ணோட்டம்",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "அமைப்புகள்",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "இடைநிறுத்தப்பட்டது",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "தொடர்",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "உங்கள் முதல் புதிரைத் தீர்க்கவும்",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn திறக்கவும்",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "அனைத்தும்",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "இன்று",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "துல்லியம்",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "சராசரி வேகம்",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "தொடர்",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$TOTAL$ இல் $SOLVED$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ புள்ளி",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "சிறந்தது $DAYS$நா",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$TIER$ அடைய $POINTS$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "உச்ச பட்டம்",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "$TIER$ நோக்கிய முன்னேற்றம்",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, உச்ச பட்டம்",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "$DATE$ முதல் மதிப்பீடு $START$ இலிருந்து $NOW$ ஆனது",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "செயல்பாடு",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "தீர்த்தவை",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "தவறியவை",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ தீர்த்தவை · $MISSED$ தவறியவை",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · புதிர் இல்லை",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ தீர்த்தவை",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · தவறியது",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "கடந்த $WEEKS$ வாரங்களில் $COUNT$ புதிர்கள் தீர்க்கப்பட்டன",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "தீர்வு வேகம்",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 புதிர்",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ புதிர்கள்",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "தளங்கள்",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "பலகை",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "கிளப் பச்சை",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "வால்நட்",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "எடிட்டோரியல்",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "புதிர்கள்",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "தினசரி புதிர்",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "தானியங்கி ஜென் பயன்முறை",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "தேர்வு",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "பொருந்தும்",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "பகிரப்பட்ட",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "கவனச்சிதறல்கள்",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "பக்கப்பட்டிகள் மற்றும் பரிந்துரைகளை மறை",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Shorts மற்றும் Stories மறை",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "பதிவுப் பெட்டி மற்றும் வரிசைப் பட்டியை மறை",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "ஒலி",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "ஒலியடக்கு",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "ஒலி அளவு",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "நிறுத்தம்",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "ஒத்திசைவு மற்றும் காப்புப்பிரதி",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "உலாவி ஒத்திசைவு இயக்கத்தில்",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "உள்ளூர் மட்டும்",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "JSON ஏற்றுமதி",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "JSON இறக்குமதி",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ புதிர்கள் ஏற்றுமதி ஆயின",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "ஏற்றுமதி தோல்வி",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ புதிர்கள் இணைக்கப்பட்டன",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "தவறான காப்புப்பிரதி கோப்பு",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

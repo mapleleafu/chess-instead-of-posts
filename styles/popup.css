@@ -333,6 +333,7 @@ button {
 .chart-wrap {
   position: relative;
   margin-top: 12px;
+  direction: ltr;
 }
 
 .chart {
@@ -364,6 +365,7 @@ button {
   margin-top: 6px;
   font-size: 10.5px;
   color: var(--hero-muted);
+  direction: ltr;
 }
 
 .tier {
@@ -555,7 +557,7 @@ button {
   display: flex;
   gap: 14px;
   margin-top: 9px;
-  padding-left: 21px;
+  padding-inline-start: 21px;
   font-size: 11px;
   color: var(--muted);
 }
@@ -828,6 +830,10 @@ button {
   transform: translateX(16px);
 }
 
+[dir="rtl"] .switch[aria-checked="true"]::after {
+  transform: translateX(-16px);
+}
+
 /* Sound */
 
 .sound {
@@ -892,7 +898,7 @@ button {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink);
-  text-align: left;
+  text-align: start;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 

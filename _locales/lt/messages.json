@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "Pakeiskite socialinių tinklų srautus kasdieniu šachmatų uždaviniu pagal savo reitingą.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "Papildomas",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "Pakartojimas",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$ d.",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Baltųjų ėjimas",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "Juodųjų ėjimas",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "Išspręsta",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "Geriausias ėjimas",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "Bandykite dar kartą",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "Papildomas išspręstas",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "Pakartojimas išspręstas",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "Kitas papildomas",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "Papildomas uždavinys",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "Žaidimas baigtas, $COLOR$ gavo matą.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Žaidimas baigtas, lygiosios",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ yra šache.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Baltieji",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "Juodieji",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "Apversti",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "Apversti lentą",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "Zen",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "Įjungti ramų zen režimą be trukdžių",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "Užuomina",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "Gauti užuominą kitam ėjimui",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "Lenta užrakinta",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "Užuominų nėra",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "Sprendimas",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "Rodyti kitą sprendimo ėjimą",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "Daugiau ėjimų nėra",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "Valdikliai",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "Slėpti",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "Rodyti valdiklius",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "Slėpti valdiklius",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "Uždavinys išspręstas",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "Uždavinys neišspręstas",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "Reitingas",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "Uždavinys",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "Laikas",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "Jūs",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ d. serija",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Kartoti",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "Kitas po $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Naudoti pagalbą?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "Užuominos ir sprendimai pažymi šiandienos uždavinį kaip neišspręstą ir sumažina jūsų reitingą.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "Atšaukti",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "Tęsti",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "Be reitingo",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "Pradedantysis",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "Lengvas",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "Vidutinis",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "Sunkus",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "Ekspertas",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "Meistras",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "Pradedantysis",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "Naujokas",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "Vidutinis",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "Pažengęs",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "Ekspertas",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "Meistras",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "Tarptautinis meistras",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "Didmeistris",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "Įjungti The Scroll Gambit",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "Rodiniai",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "Laikotarpis",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "Apžvalga",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "Nustatymai",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "Pristabdyta",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "Tęsti",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "Išspręskite pirmąjį uždavinį",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "Atidaryti LinkedIn",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "Visas",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "Šiandien",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "Tikslumas",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "Vid. tempas",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "Serija",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ iš $TOTAL$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ p.",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Geriausia $DAYS$ d.",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ iki $TIER$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Aukščiausias titulas",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "Pažanga iki $TIER$",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, aukščiausias titulas",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Reitingas pakito nuo $START$ iki $NOW$ nuo $DATE$",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Aktyvumas",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "Išspręsti",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "Neišspręsti",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ išspręsti · $MISSED$ neišspręsti",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Nėra uždavinio",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ išspręsta",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Neišspręstas",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Išspręsta $COUNT$ uždavinių per pastarąsias $WEEKS$ savaites",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Sprendimo greitis",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 uždavinys",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ uždaviniai",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Platformos",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "Lenta",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "Klubo žalia",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "Riešutmedis",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "Redakcinė",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "Uždaviniai",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "Dienos uždavinys",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "Automatinis zen režimas",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "Atranka",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "Prisitaikanti",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "Bendra",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "Trukdžiai",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "Slėpti šonines juostas ir rekomendacijas",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Slėpti Shorts ir istorijas",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "Slėpti įrašų langus ir rikiavimo juostas",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "Garsas",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "Nutildyti",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "Garsumas",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "Išj.",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "Sinchronizavimas ir atsarginė kopija",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "Naršyklės sinchronizavimas įjungtas",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "Tik vietoje",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "Eksportuoti JSON",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "Importuoti JSON",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "Eksportuota uždavinių: $COUNT$",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Eksportuoti nepavyko",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "Sujungta uždavinių: $COUNT$",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Netinkamas atsarginės kopijos failas",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

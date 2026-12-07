@@ -87,12 +87,12 @@
 
 #chess-container .stat-card {
   padding: 16px 18px;
-  text-align: left;
+  text-align: start;
   min-width: 0;
 }
 
 #chess-container .stat-card + .stat-card {
-  border-left: 1px solid var(--sg-line);
+  border-inline-start: 1px solid var(--sg-line);
 }
 
 #chess-container .stat-label {

@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "Substitueix els feeds de xarxes socials per un problema d'escacs diari adaptat al teu nivell.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "Extra",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "Repetició",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$d",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Juguen blanques",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "Juguen negres",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "Resolt",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "Millor jugada",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "Torna-ho a provar",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "Extra resolt",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "Repetició resolta",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "Següent extra",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "Problema extra",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "Partida acabada, escac i mat a $COLOR$.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Partida acabada, taules",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ en escac.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Blanques",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "Negres",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "Gira",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "Gira el tauler",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "Zen",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "Entra en mode zen sense distraccions",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "Pista",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "Mostra una pista per a la següent jugada",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "El tauler està bloquejat",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "No hi ha pistes disponibles",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "Solució",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "Mostra la següent jugada de la solució",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "No queden més jugades disponibles",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "Controls",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "Amaga",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "Mostra els controls",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "Amaga els controls",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "Problema resolt",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "Problema fallat",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "Puntuació",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "Problema",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "Temps",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "Tu",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "Ratxa de $DAYS$d",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Repeteix",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "Següent en $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Vols fer servir ajuda?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "Les pistes i solucions marquen el problema d'avui com a fallat i baixen la teva puntuació.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "Cancel·la",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "Continua",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "Sense puntuar",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "Principiant",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "Fàcil",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "Mitjà",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "Difícil",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "Expert",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "Mestre",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "Principiant",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "Novell",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "Intermedi",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "Avançat",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "Expert",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "Mestre",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "Mestre Internacional",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "Gran Mestre",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "Activa The Scroll Gambit",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "Vistes",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "Període",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "Resum",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "Ajustos",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "En pausa",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "Reprèn",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "Resol el teu primer problema",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "Obre LinkedIn",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "Tot",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "Avui",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "Precisió",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "Ritme mitjà",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "Ratxa",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ de $TOTAL$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ pts",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Millor $DAYS$d",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ per a $TIER$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Títol màxim",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "Progrés cap a $TIER$",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, títol màxim",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "La puntuació ha passat de $START$ a $NOW$ des del $DATE$",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Activitat",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "Resolts",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "Fallats",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ resolts · $MISSED$ fallats",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Cap problema",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ resolts",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Fallat",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "$COUNT$ problemes resolts durant les darreres $WEEKS$ setmanes",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Velocitat de resolució",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 problema",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ problemes",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Plataformes",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "Tauler",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "Verd club",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "Noguer",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "Editorial",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "Problemes",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "Problema diari",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "Mode zen automàtic",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "Selecció",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "Adaptatiu",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "Compartit",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "Distraccions",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "Amaga barres laterals i suggeriments",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Amaga Shorts i Històries",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "Amaga editors i barres d'ordre",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "So",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "Silencia",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "Volum",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "Silenciat",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "Sincronització i còpia",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "Sincronització del navegador activa",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "Només local",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "Exporta JSON",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "Importa JSON",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ problemes exportats",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Error en exportar",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ problemes combinats",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Fitxer de còpia no vàlid",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

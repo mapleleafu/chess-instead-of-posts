@@ -1,7 +1,7 @@
 <div class="sg-header">
   <div class="sg-brand">
     <img class="sg-brand-mark" src="{{logoUrl}}" alt="" />
-    <span class="sg-brand-name">The Scroll Gambit</span>
+    <span class="sg-brand-name" data-i18n="extName">The Scroll Gambit</span>
   </div>
 </div>
 
@@ -12,7 +12,7 @@
 
 <div class="completion-stats-grid">
   <div class="stat-card">
-    <div class="stat-label">Rating</div>
+    <div class="stat-label" data-i18n="labelRating">Rating</div>
     <div class="stat-value-row">
       <span class="stat-value">{{userRating}}</span>
       {{ratingDeltaHtml}}
@@ -20,14 +20,14 @@
     <div class="stat-sub">{{userTierName}}</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Puzzle</div>
+    <div class="stat-label" data-i18n="labelPuzzle">Puzzle</div>
     <div class="stat-value-row">
       <span class="stat-value">{{puzzleRating}}</span>
     </div>
     <div class="stat-sub">{{difficultyLabel}}</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Time</div>
+    <div class="stat-label" data-i18n="labelTime">Time</div>
     <div class="stat-value-row">
       <span class="stat-value">{{timeSpent}}</span>
     </div>
@@ -39,11 +39,11 @@
   <div class="completion-actions">
     <button id="solveAgainBtn" type="button" class="chess-btn large-btn">
       <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-      <span>Replay</span>
+      <span data-i18n="btnReplay">Replay</span>
     </button>
     <button id="bonusPuzzleBtn" type="button" class="chess-btn secondary-large-btn">
       <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-      <span>Bonus puzzle</span>
+      <span data-i18n="bonusPuzzle">Bonus puzzle</span>
     </button>
   </div>
   <div class="sg-countdown-wrap">

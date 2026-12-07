@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "Ersätt flöden i sociala medier med ett dagligt schackproblem anpassat efter din rating.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "Bonus",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "Repris",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$d",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Vit drar",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "Svart drar",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "Löst",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "Bästa draget",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "Försök igen",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "Bonus löst",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "Repris löst",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "Nästa bonus",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "Bonusproblem",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "Spelet är slut, $COLOR$ är schackmatt.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Spelet är slut, remiställning",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ är i schack.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Vit",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "Svart",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "Vänd",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "Vänd brädet",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "Zen",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "Gå in i distraktionsfritt zenläge",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "Tips",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "Få ett tips för nästa drag",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "Brädet är låst",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "Inga tips tillgängliga",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "Lösning",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "Visa nästa drag i lösningen",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "Inga fler drag tillgängliga",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "Kontroller",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "Dölj",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "Visa kontroller",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "Dölj kontroller",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "Problem löst",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "Problem missat",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "Rating",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "Problem",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "Tid",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "Du",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$d svit",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Spela om",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "Nästa om $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Använda hjälp?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "Tips och lösningar markerar dagens problem som missat och sänker din rating.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "Avbryt",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "Fortsätt",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "Orankad",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "Nybörjare",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "Lätt",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "Medel",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "Svår",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "Expert",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "Mästare",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "Nybörjare",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "Novis",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "Medel",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "Avancerad",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "Expert",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "Mästare",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "Internationell mästare",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "Stormästare",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "Aktivera The Scroll Gambit",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "Vyer",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "Period",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "Översikt",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "Inställningar",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "Pausad",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "Återuppta",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "Lös ditt första problem",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "Öppna LinkedIn",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "Alla",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "Idag",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "Träffsäkerhet",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "Snittempo",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "Svit",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ av $TOTAL$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ p",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Bäst $DAYS$d",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ till $TIER$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Högsta titel",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "Framsteg mot $TIER$",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, högsta titel",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Ratingen gick från $START$ till $NOW$ sedan $DATE$",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Aktivitet",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "Lösta",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "Missade",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ lösta · $MISSED$ missade",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Inget problem",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ lösta",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Missat",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Löste $COUNT$ problem under de senaste $WEEKS$ veckorna",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Lösningstakt",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 problem",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ problem",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Plattformar",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "Bräde",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "Klubbgrön",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "Valnöt",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "Redaktionell",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "Problem",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "Dagens problem",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "Automatiskt zenläge",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "Urval",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "Anpassat",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "Delat",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "Distraktioner",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "Dölj sidopaneler och förslag",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Dölj Shorts och Stories",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "Dölj inläggsrutor och sorteringsfält",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "Ljud",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "Stäng av ljud",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "Volym",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "Av",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "Synk och säkerhetskopia",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "Webbläsarsynk på",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "Endast lokalt",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "Exportera JSON",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "Importera JSON",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "Exporterade $COUNT$ problem",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Exporten misslyckades",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "Slog samman $COUNT$ problem",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Ogiltig säkerhetskopia",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

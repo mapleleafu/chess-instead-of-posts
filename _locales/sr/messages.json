@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Замените објаве на друштвеним мрежама дневним шаховским задатком прилагођеним вашем рејтингу."
+  },
+  "modeBonus": {
+    "message": "Бонус"
+  },
+  "modeReplay": {
+    "message": "Понављање"
+  },
+  "streakDays": {
+    "message": "$DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Бели на потезу"
+  },
+  "blackToMove": {
+    "message": "Црни на потезу"
+  },
+  "statusSolved": {
+    "message": "Решено"
+  },
+  "statusBestMove": {
+    "message": "Најбољи потез"
+  },
+  "statusTryAgain": {
+    "message": "Покушајте поново"
+  },
+  "bonusSolved": {
+    "message": "Бонус решен"
+  },
+  "replaySolved": {
+    "message": "Понављање решено"
+  },
+  "nextBonus": {
+    "message": "Следећи бонус"
+  },
+  "bonusPuzzle": {
+    "message": "Бонус задатак"
+  },
+  "gameOverCheckmate": {
+    "message": "Партија је готова, $COLOR$ је матиран.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Партија је готова, реми"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ је у шаху.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Бели"
+  },
+  "colorBlack": {
+    "message": "Црни"
+  },
+  "btnFlip": {
+    "message": "Окрени"
+  },
+  "tipFlip": {
+    "message": "Окрени таблу"
+  },
+  "btnZen": {
+    "message": "Зен"
+  },
+  "tipZen": {
+    "message": "Укључи зен режим без ометања"
+  },
+  "btnHint": {
+    "message": "Савет"
+  },
+  "tipHint": {
+    "message": "Добијте савет за следећи потез"
+  },
+  "tipBoardLocked": {
+    "message": "Табла је закључана"
+  },
+  "tipNoHints": {
+    "message": "Нема доступних савета"
+  },
+  "btnSolution": {
+    "message": "Решење"
+  },
+  "tipSolution": {
+    "message": "Прикажи следећи потез решења"
+  },
+  "tipNoMoreMoves": {
+    "message": "Нема више потеза"
+  },
+  "zenControls": {
+    "message": "Контроле"
+  },
+  "zenHide": {
+    "message": "Сакриј"
+  },
+  "zenShowControlsAria": {
+    "message": "Прикажи контроле"
+  },
+  "zenHideControlsAria": {
+    "message": "Сакриј контроле"
+  },
+  "puzzleSolved": {
+    "message": "Задатак решен"
+  },
+  "puzzleMissed": {
+    "message": "Задатак промашен"
+  },
+  "labelRating": {
+    "message": "Рејтинг"
+  },
+  "labelPuzzle": {
+    "message": "Задатак"
+  },
+  "labelTime": {
+    "message": "Време"
+  },
+  "labelYou": {
+    "message": "Ви"
+  },
+  "streakLabel": {
+    "message": "Низ од $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Понови"
+  },
+  "nextIn": {
+    "message": "Следећи за $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Користити помоћ?"
+  },
+  "helpWarningBody": {
+    "message": "Савети и решења означавају данашњи задатак као промашен и смањују ваш рејтинг."
+  },
+  "btnCancel": {
+    "message": "Откажи"
+  },
+  "btnContinue": {
+    "message": "Настави"
+  },
+  "diffUnrated": {
+    "message": "Без рејтинга"
+  },
+  "diffBeginner": {
+    "message": "Почетник"
+  },
+  "diffEasy": {
+    "message": "Лако"
+  },
+  "diffMedium": {
+    "message": "Средње"
+  },
+  "diffHard": {
+    "message": "Тешко"
+  },
+  "diffExpert": {
+    "message": "Експерт"
+  },
+  "diffMaster": {
+    "message": "Мајстор"
+  },
+  "tierBeginner": {
+    "message": "Почетник"
+  },
+  "tierNovice": {
+    "message": "Новајлија"
+  },
+  "tierIntermediate": {
+    "message": "Средњи"
+  },
+  "tierAdvanced": {
+    "message": "Напредни"
+  },
+  "tierExpert": {
+    "message": "Експерт"
+  },
+  "tierMaster": {
+    "message": "Мајстор"
+  },
+  "tierIM": {
+    "message": "Међународни мајстор"
+  },
+  "tierGM": {
+    "message": "Велемајстор"
+  },
+  "ariaEnableExtension": {
+    "message": "Омогући The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Прикази"
+  },
+  "ariaPeriod": {
+    "message": "Период"
+  },
+  "tabOverview": {
+    "message": "Преглед"
+  },
+  "tabSettings": {
+    "message": "Подешавања"
+  },
+  "pausedLabel": {
+    "message": "Паузирано"
+  },
+  "btnResume": {
+    "message": "Настави"
+  },
+  "emptyTitle": {
+    "message": "Решите свој први задатак"
+  },
+  "btnOpenFeed": {
+    "message": "Отвори LinkedIn"
+  },
+  "periodAll": {
+    "message": "Све"
+  },
+  "labelToday": {
+    "message": "Данас"
+  },
+  "kpiAccuracy": {
+    "message": "Тачност"
+  },
+  "kpiAvgPace": {
+    "message": "Прос. темпо"
+  },
+  "kpiStreak": {
+    "message": "Низ"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ од $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ п.п.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Рекорд $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ до $TIER$",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Највиша титула"
+  },
+  "ariaProgressTo": {
+    "message": "Напредак ка титули $TIER$",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, највиша титула",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Рејтинг се променио са $START$ на $NOW$ од $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Активност"
+  },
+  "legendSolved": {
+    "message": "Решено"
+  },
+  "legendMissed": {
+    "message": "Промашено"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ решено · $MISSED$ промашено",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Без задатка",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ решено",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Промашено",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Решено задатака у последњих $WEEKS$ недеља: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Брзина решавања"
+  },
+  "puzzleCountOne": {
+    "message": "1 задатак"
+  },
+  "puzzleCountMany": {
+    "message": "Задатака: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Платформе"
+  },
+  "sectionBoard": {
+    "message": "Табла"
+  },
+  "themeClub": {
+    "message": "Клупска зелена"
+  },
+  "themeWalnut": {
+    "message": "Орах"
+  },
+  "themeEditorial": {
+    "message": "Уредничка"
+  },
+  "sectionPuzzles": {
+    "message": "Задаци"
+  },
+  "settingDailyPuzzle": {
+    "message": "Дневни задатак"
+  },
+  "settingAutoZen": {
+    "message": "Аутоматски зен режим"
+  },
+  "settingSelection": {
+    "message": "Избор"
+  },
+  "modeAdaptive": {
+    "message": "Прилагодљиви"
+  },
+  "modeShared": {
+    "message": "Заједнички"
+  },
+  "sectionDistractions": {
+    "message": "Ометања"
+  },
+  "settingHideSidebars": {
+    "message": "Сакриј бочне траке и предлоге"
+  },
+  "settingHideShorts": {
+    "message": "Сакриј Shorts и Приче"
+  },
+  "settingHideComposers": {
+    "message": "Сакриј поља за објаве и сортирање"
+  },
+  "sectionSound": {
+    "message": "Звук"
+  },
+  "ariaMute": {
+    "message": "Искључи звук"
+  },
+  "ariaVolume": {
+    "message": "Јачина звука"
+  },
+  "soundOff": {
+    "message": "Искљ."
+  },
+  "sectionSyncBackup": {
+    "message": "Синхронизација и резервна копија"
+  },
+  "syncOn": {
+    "message": "Синхронизација прегледача укљ."
+  },
+  "syncLocalOnly": {
+    "message": "Само локално"
+  },
+  "btnExportJson": {
+    "message": "Извези JSON"
+  },
+  "btnImportJson": {
+    "message": "Увези JSON"
+  },
+  "statusExported": {
+    "message": "Извезено задатака: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Извоз није успео"
+  },
+  "statusMerged": {
+    "message": "Спојено задатака: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Неисправна резервна копија"
+  }
+}

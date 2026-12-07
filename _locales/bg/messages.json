@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Заменете социалните емисии с ежедневна шахматна задача според вашия рейтинг."
+  },
+  "modeBonus": {
+    "message": "Бонус"
+  },
+  "modeReplay": {
+    "message": "Повторно"
+  },
+  "streakDays": {
+    "message": "$DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Белите са на ход"
+  },
+  "blackToMove": {
+    "message": "Черните са на ход"
+  },
+  "statusSolved": {
+    "message": "Решена"
+  },
+  "statusBestMove": {
+    "message": "Най-добър ход"
+  },
+  "statusTryAgain": {
+    "message": "Опитайте пак"
+  },
+  "bonusSolved": {
+    "message": "Бонусът е решен"
+  },
+  "replaySolved": {
+    "message": "Повторението е решено"
+  },
+  "nextBonus": {
+    "message": "Следващ бонус"
+  },
+  "bonusPuzzle": {
+    "message": "Бонус задача"
+  },
+  "gameOverCheckmate": {
+    "message": "Край на партията, $COLOR$ са в мат.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Край на партията, реми"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ са в шах.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Белите"
+  },
+  "colorBlack": {
+    "message": "Черните"
+  },
+  "btnFlip": {
+    "message": "Обърни"
+  },
+  "tipFlip": {
+    "message": "Обърни дъската"
+  },
+  "btnZen": {
+    "message": "Дзен"
+  },
+  "tipZen": {
+    "message": "Включи дзен режим без разсейване"
+  },
+  "btnHint": {
+    "message": "Подсказка"
+  },
+  "tipHint": {
+    "message": "Получи подсказка за следващия ход"
+  },
+  "tipBoardLocked": {
+    "message": "Дъската е заключена"
+  },
+  "tipNoHints": {
+    "message": "Няма налични подсказки"
+  },
+  "btnSolution": {
+    "message": "Решение"
+  },
+  "tipSolution": {
+    "message": "Покажи следващия ход от решението"
+  },
+  "tipNoMoreMoves": {
+    "message": "Няма повече ходове"
+  },
+  "zenControls": {
+    "message": "Контроли"
+  },
+  "zenHide": {
+    "message": "Скрий"
+  },
+  "zenShowControlsAria": {
+    "message": "Покажи контролите"
+  },
+  "zenHideControlsAria": {
+    "message": "Скрий контролите"
+  },
+  "puzzleSolved": {
+    "message": "Задачата е решена"
+  },
+  "puzzleMissed": {
+    "message": "Задачата е пропусната"
+  },
+  "labelRating": {
+    "message": "Рейтинг"
+  },
+  "labelPuzzle": {
+    "message": "Задача"
+  },
+  "labelTime": {
+    "message": "Време"
+  },
+  "labelYou": {
+    "message": "Вие"
+  },
+  "streakLabel": {
+    "message": "Серия $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Повтори"
+  },
+  "nextIn": {
+    "message": "Следваща след $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Да използвате помощ?"
+  },
+  "helpWarningBody": {
+    "message": "Подсказките и решенията отбелязват днешната задача като пропусната и понижават рейтинга ви."
+  },
+  "btnCancel": {
+    "message": "Отказ"
+  },
+  "btnContinue": {
+    "message": "Продължи"
+  },
+  "diffUnrated": {
+    "message": "Без рейтинг"
+  },
+  "diffBeginner": {
+    "message": "Начинаещ"
+  },
+  "diffEasy": {
+    "message": "Лесна"
+  },
+  "diffMedium": {
+    "message": "Средна"
+  },
+  "diffHard": {
+    "message": "Трудна"
+  },
+  "diffExpert": {
+    "message": "Експерт"
+  },
+  "diffMaster": {
+    "message": "Майстор"
+  },
+  "tierBeginner": {
+    "message": "Начинаещ"
+  },
+  "tierNovice": {
+    "message": "Новак"
+  },
+  "tierIntermediate": {
+    "message": "Средно ниво"
+  },
+  "tierAdvanced": {
+    "message": "Напреднал"
+  },
+  "tierExpert": {
+    "message": "Експерт"
+  },
+  "tierMaster": {
+    "message": "Майстор"
+  },
+  "tierIM": {
+    "message": "Международен майстор"
+  },
+  "tierGM": {
+    "message": "Гросмайстор"
+  },
+  "ariaEnableExtension": {
+    "message": "Активирай The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Изгледи"
+  },
+  "ariaPeriod": {
+    "message": "Период"
+  },
+  "tabOverview": {
+    "message": "Преглед"
+  },
+  "tabSettings": {
+    "message": "Настройки"
+  },
+  "pausedLabel": {
+    "message": "На пауза"
+  },
+  "btnResume": {
+    "message": "Продължи"
+  },
+  "emptyTitle": {
+    "message": "Решете първата си задача"
+  },
+  "btnOpenFeed": {
+    "message": "Отвори LinkedIn"
+  },
+  "periodAll": {
+    "message": "Всички"
+  },
+  "labelToday": {
+    "message": "Днес"
+  },
+  "kpiAccuracy": {
+    "message": "Точност"
+  },
+  "kpiAvgPace": {
+    "message": "Ср. темпо"
+  },
+  "kpiStreak": {
+    "message": "Серия"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ от $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ п.п.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Рекорд $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ до $TIER$",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Най-висока титла"
+  },
+  "ariaProgressTo": {
+    "message": "Напредък до $TIER$",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, най-висока титла",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Рейтингът се промени от $START$ на $NOW$ от $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Активност"
+  },
+  "legendSolved": {
+    "message": "Решени"
+  },
+  "legendMissed": {
+    "message": "Пропуснати"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ решени · $MISSED$ пропуснати",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Без задача",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ решени",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Пропусната",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Решени $COUNT$ задачи през последните $WEEKS$ седмици",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Скорост на решаване"
+  },
+  "puzzleCountOne": {
+    "message": "1 задача"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ задачи",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Платформи"
+  },
+  "sectionBoard": {
+    "message": "Дъска"
+  },
+  "themeClub": {
+    "message": "Клубно зелено"
+  },
+  "themeWalnut": {
+    "message": "Орех"
+  },
+  "themeEditorial": {
+    "message": "Редакционна"
+  },
+  "sectionPuzzles": {
+    "message": "Задачи"
+  },
+  "settingDailyPuzzle": {
+    "message": "Ежедневна задача"
+  },
+  "settingAutoZen": {
+    "message": "Автоматичен дзен режим"
+  },
+  "settingSelection": {
+    "message": "Избор"
+  },
+  "modeAdaptive": {
+    "message": "Адаптивен"
+  },
+  "modeShared": {
+    "message": "Общ"
+  },
+  "sectionDistractions": {
+    "message": "Разсейвания"
+  },
+  "settingHideSidebars": {
+    "message": "Скрий страничните ленти и предложенията"
+  },
+  "settingHideShorts": {
+    "message": "Скрий Shorts и Истории"
+  },
+  "settingHideComposers": {
+    "message": "Скрий полетата за публикации и сортиране"
+  },
+  "sectionSound": {
+    "message": "Звук"
+  },
+  "ariaMute": {
+    "message": "Заглуши"
+  },
+  "ariaVolume": {
+    "message": "Сила на звука"
+  },
+  "soundOff": {
+    "message": "Изкл."
+  },
+  "sectionSyncBackup": {
+    "message": "Синхронизация и архив"
+  },
+  "syncOn": {
+    "message": "Синхронизацията на браузъра е вкл."
+  },
+  "syncLocalOnly": {
+    "message": "Само локално"
+  },
+  "btnExportJson": {
+    "message": "Експорт JSON"
+  },
+  "btnImportJson": {
+    "message": "Импорт JSON"
+  },
+  "statusExported": {
+    "message": "Експортирани $COUNT$ задачи",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Неуспешен експорт"
+  },
+  "statusMerged": {
+    "message": "Обединени $COUNT$ задачи",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Невалиден архивен файл"
+  }
+}

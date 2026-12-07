@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "استبدل خلاصات التواصل الاجتماعي بلغز شطرنج يومي يناسب تصنيفك.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "إضافي",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "إعادة",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$ي",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "دور الأبيض",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "دور الأسود",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "تم الحل",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "أفضل نقلة",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "حاول مجدداً",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "تم حل اللغز الإضافي",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "تم حل الإعادة",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "الإضافي التالي",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "لغز إضافي",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "انتهت اللعبة، $COLOR$ في كش مات.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "انتهت اللعبة، تعادل",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ في كش ملك.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "الأبيض",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "الأسود",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "اقلب",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "قلب الرقعة",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "زن",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "الدخول في وضع زن بلا تشتيت",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "تلميح",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "احصل على تلميح للنقلة التالية",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "الرقعة مقفلة",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "لا توجد تلميحات متاحة",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "الحل",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "اعرض النقلة التالية في الحل",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "لا توجد نقلات أخرى",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "عناصر التحكم",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "إخفاء",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "إظهار عناصر التحكم",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "إخفاء عناصر التحكم",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "تم حل اللغز",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "فاتك اللغز",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "التصنيف",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "اللغز",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "الوقت",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "أنت",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "سلسلة $DAYS$ يوم",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "إعادة",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "التالي خلال $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "استخدام المساعدة؟",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "التلميحات والحلول تسجل لغز اليوم كفائت وتخفض تصنيفك.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "إلغاء",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "متابعة",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "غير مصنّف",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "مبتدئ",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "سهل",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "متوسط",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "صعب",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "خبير",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "أستاذ",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "مبتدئ",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "ناشئ",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "متوسط",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "متقدم",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "خبير",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "أستاذ",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "أستاذ دولي",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "أستاذ كبير",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "تفعيل The Scroll Gambit",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "طرق العرض",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "الفترة",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "نظرة عامة",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "الإعدادات",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "متوقف مؤقتاً",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "استئناف",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "حل لغزك الأول",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "افتح LinkedIn",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "الكل",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "اليوم",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "الدقة",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "متوسط السرعة",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "السلسلة",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ من $TOTAL$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ نقطة",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "الأفضل $DAYS$ي",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ حتى $TIER$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "أعلى لقب",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "التقدم نحو $TIER$",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$، أعلى لقب",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "انتقل التصنيف من $START$ إلى $NOW$ منذ $DATE$",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "النشاط",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "محلول",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "فائت",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ محلول · $MISSED$ فائت",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · لا يوجد لغز",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · تم حل $COUNT$",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · فائت",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "تم حل $COUNT$ لغز خلال آخر $WEEKS$ أسبوعاً",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "سرعة الحل",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "لغز واحد",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ ألغاز",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "المنصات",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "الرقعة",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "أخضر النادي",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "خشب الجوز",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "تحريري",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "الألغاز",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "اللغز اليومي",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "وضع زن التلقائي",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "الاختيار",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "تكيّفي",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "مشترك",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "المشتتات",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "إخفاء الأشرطة الجانبية والاقتراحات",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "إخفاء Shorts والقصص",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "إخفاء مربعات النشر وأشرطة الفرز",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "الصوت",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "كتم الصوت",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "مستوى الصوت",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "مغلق",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "المزامنة والنسخ الاحتياطي",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "مزامنة المتصفح مفعّلة",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "محلي فقط",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "تصدير JSON",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "استيراد JSON",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "تم تصدير $COUNT$ لغز",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "فشل التصدير",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "تم دمج $COUNT$ لغز",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "ملف نسخ احتياطي غير صالح",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

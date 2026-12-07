@@ -1,7 +1,6 @@
 const $ = id => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DAY_MS = 86400000;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const HEAT_WEEKS = 18;
 const TIME_BUCKETS = [
   ["<30s", 0, 30],
@@ -32,6 +31,12 @@ function loadPopupState() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  if (typeof ScrollGambitI18n !== "undefined") {
+    document.documentElement.dir = ScrollGambitI18n.getUiDir();
+    document.documentElement.lang = ScrollGambitI18n.getUiLocale();
+    document.title = t("extName", [], "The Scroll Gambit");
+    applyI18n(document);
+  }
   initNavigation();
   initPeriod();
   initSettings();
@@ -156,23 +161,45 @@ function renderRating(attempts, from) {
   deltaEl.className = `rating-delta num ${delta > 0 ? "up" : delta < 0 ? "down" : "flat"}`;
   $("chartFrom").textContent = formatDay(from);
 
+  const todayLabel = t("labelToday", [], "Today");
   const pointsData = [
     { val: start, label: formatDay(from) },
     ...rated.slice(0, -1).map(a => ({ val: Math.round(a.userRatingAfter), label: formatDay(new Date(a.timestamp)) })),
-    { val: now, label: "Today" },
+    { val: now, label: todayLabel },
   ];
   drawRatingChart(pointsData, start, now, from);
 
-  const tierIndex = TIER_THRESHOLDS.findLastIndex(t => now >= t.min);
+  const tierIndex = TIER_THRESHOLDS.findLastIndex(tierItem => now >= tierItem.min);
   const tier = TIER_THRESHOLDS[Math.max(0, tierIndex)];
   const next = TIER_THRESHOLDS[tierIndex + 1];
-  $("tierName").textContent = tier.name;
+  const tierNameText = t(tier.key, [], tier.name);
+  const nextNameText = next ? t(next.key, [], next.name) : "";
+  $("tierName").textContent = tierNameText;
   const pct = next ? Math.round(((now - tier.min) / (next.min - tier.min)) * 100) : 100;
   const bar = $("tierBar");
   bar.firstElementChild.style.width = `${pct}%`;
   bar.setAttribute("aria-valuenow", pct);
-  bar.setAttribute("aria-label", next ? `Progress to ${next.name}` : `${tier.name}, top title`);
-  $("tierNext").innerHTML = next ? `<strong>${next.min - now}</strong> to ${next.name}` : "Top title";
+  bar.setAttribute(
+    "aria-label",
+    next ? t("ariaProgressTo", [nextNameText], `Progress to ${nextNameText}`) : t("ariaTopTitle", [tierNameText], `${tierNameText}, top title`)
+  );
+  const tierNextEl = $("tierNext");
+  tierNextEl.replaceChildren();
+  if (next) {
+    const remaining = String(next.min - now);
+    const sentinel = "\u0001";
+    const parts = t("tierProgressTo", [sentinel, nextNameText], `${sentinel} to ${nextNameText}`).split(sentinel);
+    parts.forEach((part, idx) => {
+      if (part) tierNextEl.append(document.createTextNode(part));
+      if (idx < parts.length - 1) {
+        const strong = document.createElement("strong");
+        strong.textContent = remaining;
+        tierNextEl.append(strong);
+      }
+    });
+  } else {
+    tierNextEl.textContent = t("tierTopTitle", [], "Top title");
+  }
 }
 
 function drawRatingChart(pointsData, start, now, from) {
@@ -180,7 +207,7 @@ function drawRatingChart(pointsData, start, now, from) {
   const tooltip = $("chartTooltip");
   const W = 352;
   const H = 104;
-  const data = pointsData.length > 1 ? pointsData : [pointsData[0], { val: now, label: "Today" }];
+  const data = pointsData.length > 1 ? pointsData : [pointsData[0], { val: now, label: t("labelToday", [], "Today") }];
   const values = data.map(d => d.val);
   const lo = Math.min(...values) - 18;
   const hi = Math.max(...values) + 18;
@@ -200,12 +227,15 @@ function drawRatingChart(pointsData, start, now, from) {
   defs.append(grad);
   svg.append(defs);
 
-  const threshold = TIER_THRESHOLDS.filter(t => t.min > lo && t.min < hi).sort((a, b) => Math.abs(a.min - now) - Math.abs(b.min - now))[0];
+  const threshold = TIER_THRESHOLDS.filter(tierItem => tierItem.min > lo && tierItem.min < hi).sort(
+    (a, b) => Math.abs(a.min - now) - Math.abs(b.min - now)
+  )[0];
   if (threshold) {
     const ty = y(threshold.min).toFixed(1);
+    const thresholdLabel = t(threshold.key, [], threshold.name);
     svg.append(
       el("line", { x1: 0, x2: W, y1: ty, y2: ty, stroke: "rgba(244,241,234,0.18)", "stroke-dasharray": "3 4" }),
-      el("text", { x: 0, y: (ty - 4).toFixed(1), "font-size": 9.5, fill: "var(--hero-muted)" }, `${threshold.name} ${threshold.min}`)
+      el("text", { x: 0, y: (ty - 4).toFixed(1), "font-size": 9.5, fill: "var(--hero-muted)" }, `${thresholdLabel} ${threshold.min}`)
     );
   }
 
@@ -259,37 +289,43 @@ function drawRatingChart(pointsData, start, now, from) {
     tooltip.hidden = true;
   };
 
-  svg.setAttribute("aria-label", `Rating went from ${start} to ${now} since ${formatDay(from)}`);
+  svg.setAttribute(
+    "aria-label",
+    t("ariaRatingChart", [start, now, formatDay(from)], `Rating went from ${start} to ${now} since ${formatDay(from)}`)
+  );
 }
 
 function renderKpis(current, previous) {
   const rate = list => (list.length ? Math.round((list.filter(a => a.isSolved).length / list.length) * 100) : null);
   const avg = list => {
     const times = list.map(a => Number(a.timeSpentSeconds)).filter(Number.isFinite);
-    return times.length ? Math.round(times.reduce((s, t) => s + t, 0) / times.length) : null;
+    return times.length ? Math.round(times.reduce((s, val) => s + val, 0) / times.length) : null;
   };
   const compare = previous && previous.length > 0;
 
   const r = rate(current);
   $("kpiRate").textContent = r === null ? "—" : `${r}%`;
   if (compare && r !== null) {
-    setSub("kpiRateSub", `${signed(r - rate(previous))} pts`, r - rate(previous));
+    const ptsDelta = signed(r - rate(previous));
+    setSub("kpiRateSub", t("kpiPtsDelta", [ptsDelta], `${ptsDelta} pts`), r - rate(previous));
   } else {
-    setSub("kpiRateSub", `${current.filter(a => a.isSolved).length} of ${current.length}`, 0);
+    const solvedCount = current.filter(a => a.isSolved).length;
+    setSub("kpiRateSub", t("kpiOf", [solvedCount, current.length], `${solvedCount} of ${current.length}`), 0);
   }
 
-  const t = avg(current);
-  $("kpiTime").textContent = t === null ? "—" : formatDuration(t);
-  if (compare && t !== null && avg(previous) !== null) {
-    const diff = t - avg(previous);
+  const avgTime = avg(current);
+  $("kpiTime").textContent = avgTime === null ? "—" : formatDuration(avgTime);
+  if (compare && avgTime !== null && avg(previous) !== null) {
+    const diff = avgTime - avg(previous);
     setSub("kpiTimeSub", `${signed(diff)}s`, -diff);
   } else {
     setSub("kpiTimeSub", "", 0);
   }
 
   const streak = currentStreak(state.attempts);
-  $("kpiStreak").textContent = `${streak}d`;
-  setSub("kpiStreakSub", `Best ${Math.max(streak, bestStreak(state.attempts))}d`, 0);
+  $("kpiStreak").textContent = t("streakDays", [streak], `${streak}d`);
+  const best = Math.max(streak, bestStreak(state.attempts));
+  setSub("kpiStreakSub", t("kpiBest", [best], `Best ${best}d`), 0);
 }
 
 function setSub(id, text, direction) {
@@ -346,12 +382,14 @@ function renderHeatmap() {
   heat.replaceChildren();
   months.replaceChildren(document.createElement("span"));
 
-  ["M", "", "W", "", "F", "", "S"].forEach((label, row) => {
+  const weekdayLetters =
+    typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.formatWeekdayLetters() : ["M", "T", "W", "T", "F", "S", "S"];
+  weekdayLetters.forEach((letter, row) => {
     const span = document.createElement("span");
     span.className = "heat-day";
     span.style.gridRow = String(row + 1);
     span.style.gridColumn = "1";
-    span.textContent = label;
+    span.textContent = row % 2 === 0 ? letter : "";
     heat.append(span);
   });
 
@@ -365,17 +403,17 @@ function renderHeatmap() {
     cell.style.gridRow = String((i % 7) + 1);
     cell.style.gridColumn = String(Math.floor(i / 7) + 2);
     const label = formatDay(date);
-    let summary = `${label} · No puzzle`;
+    let summary = t("heatNoPuzzle", [label], `${label} · No puzzle`);
     if (date > today) {
       cell.dataset.s = "future";
       summary = "";
     } else if (day?.solved) {
       cell.dataset.s = String(Math.min(3, day.solved));
-      summary = `${label} · ${day.solved} solved`;
+      summary = t("heatSolvedCount", [label, day.solved], `${label} · ${day.solved} solved`);
       totalSolved += day.solved;
     } else if (day?.missed) {
       cell.dataset.s = "miss";
-      summary = `${label} · Missed`;
+      summary = t("heatMissed", [label], `${label} · Missed`);
       totalMissed += day.missed;
     }
     if (summary) {
@@ -388,7 +426,7 @@ function renderHeatmap() {
     heat.append(cell);
   }
 
-  const defaultSummary = `${totalSolved} solved · ${totalMissed} missed`;
+  const defaultSummary = t("heatSummary", [totalSolved, totalMissed], `${totalSolved} solved · ${totalMissed} missed`);
   readout.textContent = defaultSummary;
   heat.onmouseleave = () => {
     readout.textContent = defaultSummary;
@@ -397,17 +435,24 @@ function renderHeatmap() {
   for (let w = 0; w < HEAT_WEEKS; w++) {
     const monday = addDays(first, w * 7);
     const span = document.createElement("span");
-    if (w === 0 || monday.getMonth() !== addDays(monday, -7).getMonth()) span.textContent = MONTHS[monday.getMonth()];
+    if (w === 0 || monday.getMonth() !== addDays(monday, -7).getMonth()) {
+      span.textContent =
+        typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.formatMonthShort(monday.getMonth()) : "";
+    }
     months.append(span);
   }
 
-  heat.setAttribute("aria-label", `Solved ${totalSolved} puzzles over the last ${HEAT_WEEKS} weeks`);
+  heat.setAttribute(
+    "aria-label",
+    t("ariaHeatmap", [totalSolved, HEAT_WEEKS], `Solved ${totalSolved} puzzles over the last ${HEAT_WEEKS} weeks`)
+  );
 }
 
 function renderSolveTime(attempts) {
   const times = attempts.map(a => Number(a.timeSpentSeconds)).filter(Number.isFinite);
-  const counts = TIME_BUCKETS.map(([, min, max]) => times.filter(t => t >= min && t < max).length);
-  $("timeCount").textContent = `${times.length} ${times.length === 1 ? "puzzle" : "puzzles"}`;
+  const counts = TIME_BUCKETS.map(([, min, max]) => times.filter(val => val >= min && val < max).length);
+  $("timeCount").textContent =
+    times.length === 1 ? t("puzzleCountOne", [], "1 puzzle") : t("puzzleCountMany", [times.length], `${times.length} puzzles`);
 
   const bar = $("timeBar");
   bar.replaceChildren(
@@ -499,7 +544,7 @@ function setSyncStatus(text, tone = "") {
 
 function initBackup() {
   if (typeof ScrollGambitSync === "undefined" || !ScrollGambitSync.hasSyncApi()) {
-    setSyncStatus("Local only");
+    setSyncStatus(t("syncLocalOnly", [], "Local only"));
   }
 
   $("exportBackup")?.addEventListener("click", async () => {
@@ -515,9 +560,9 @@ function initBackup() {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setSyncStatus(`Exported ${payload.puzzleAttempts.length} puzzles`, "ok");
+      setSyncStatus(t("statusExported", [payload.puzzleAttempts.length], `Exported ${payload.puzzleAttempts.length} puzzles`), "ok");
     } catch {
-      setSyncStatus("Export failed", "err");
+      setSyncStatus(t("statusExportFailed", [], "Export failed"), "err");
     }
   });
 
@@ -537,9 +582,9 @@ function initBackup() {
       const parsed = JSON.parse(text);
       const res = await ScrollGambitSync.importBackupData(parsed);
       loadPopupState();
-      setSyncStatus(`Merged ${res.totalAttempts} puzzles`, "ok");
+      setSyncStatus(t("statusMerged", [res.totalAttempts], `Merged ${res.totalAttempts} puzzles`), "ok");
     } catch {
-      setSyncStatus("Invalid backup file", "err");
+      setSyncStatus(t("statusInvalidBackup", [], "Invalid backup file"), "err");
     }
   });
 }
@@ -564,7 +609,7 @@ function renderSettings() {
   $("mute").setAttribute("aria-pressed", String(muted));
   $("muteWaves").setAttribute("d", muted ? "m22 9-6 6M16 9l6 6" : "M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14");
   $("volume").value = s.soundVolume;
-  $("volumeOut").textContent = muted ? "Off" : `${s.soundVolume}%`;
+  $("volumeOut").textContent = muted ? t("soundOff", [], "Off") : `${s.soundVolume}%`;
 
   document.querySelectorAll("#platformList .surface-tile").forEach(tile => {
     const enabled = s.enabledPlatforms?.[tile.dataset.platform] !== false;
@@ -594,7 +639,7 @@ function addDays(date, n) {
 }
 
 function formatDay(date) {
-  return `${MONTHS[date.getMonth()]} ${date.getDate()}`;
+  return typeof ScrollGambitI18n !== "undefined" ? ScrollGambitI18n.formatShortDate(date) : date.toLocaleDateString();
 }
 
 function formatDuration(seconds) {

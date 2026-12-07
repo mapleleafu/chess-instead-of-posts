@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Замініть стрічки соцмереж щоденною шаховою задачею під ваш рейтинг."
+  },
+  "modeBonus": {
+    "message": "Бонус"
+  },
+  "modeReplay": {
+    "message": "Повтор"
+  },
+  "streakDays": {
+    "message": "$DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Хід білих"
+  },
+  "blackToMove": {
+    "message": "Хід чорних"
+  },
+  "statusSolved": {
+    "message": "Розв'язано"
+  },
+  "statusBestMove": {
+    "message": "Найкращий хід"
+  },
+  "statusTryAgain": {
+    "message": "Спробуйте ще раз"
+  },
+  "bonusSolved": {
+    "message": "Бонус розв'язано"
+  },
+  "replaySolved": {
+    "message": "Повтор розв'язано"
+  },
+  "nextBonus": {
+    "message": "Наступний бонус"
+  },
+  "bonusPuzzle": {
+    "message": "Бонусна задача"
+  },
+  "gameOverCheckmate": {
+    "message": "Партію завершено, $COLOR$ отримали мат.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Партію завершено, нічийна позиція"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ під шахом.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Білі"
+  },
+  "colorBlack": {
+    "message": "Чорні"
+  },
+  "btnFlip": {
+    "message": "Повернути"
+  },
+  "tipFlip": {
+    "message": "Повернути шахівницю"
+  },
+  "btnZen": {
+    "message": "Дзен"
+  },
+  "tipZen": {
+    "message": "Увімкнути режим дзен без відволікань"
+  },
+  "btnHint": {
+    "message": "Підказка"
+  },
+  "tipHint": {
+    "message": "Отримати підказку для наступного ходу"
+  },
+  "tipBoardLocked": {
+    "message": "Шахівницю заблоковано"
+  },
+  "tipNoHints": {
+    "message": "Підказки недоступні"
+  },
+  "btnSolution": {
+    "message": "Рішення"
+  },
+  "tipSolution": {
+    "message": "Показати наступний хід рішення"
+  },
+  "tipNoMoreMoves": {
+    "message": "Більше ходів немає"
+  },
+  "zenControls": {
+    "message": "Керування"
+  },
+  "zenHide": {
+    "message": "Сховати"
+  },
+  "zenShowControlsAria": {
+    "message": "Показати елементи керування"
+  },
+  "zenHideControlsAria": {
+    "message": "Сховати елементи керування"
+  },
+  "puzzleSolved": {
+    "message": "Задачу розв'язано"
+  },
+  "puzzleMissed": {
+    "message": "Задачу не розв'язано"
+  },
+  "labelRating": {
+    "message": "Рейтинг"
+  },
+  "labelPuzzle": {
+    "message": "Задача"
+  },
+  "labelTime": {
+    "message": "Час"
+  },
+  "labelYou": {
+    "message": "Ви"
+  },
+  "streakLabel": {
+    "message": "Серія $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Повтор"
+  },
+  "nextIn": {
+    "message": "Наступна за $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Використати підказку?"
+  },
+  "helpWarningBody": {
+    "message": "Підказки та рішення позначать сьогоднішню задачу як нерозв'язану і знизять ваш рейтинг."
+  },
+  "btnCancel": {
+    "message": "Скасувати"
+  },
+  "btnContinue": {
+    "message": "Продовжити"
+  },
+  "diffUnrated": {
+    "message": "Без рейтингу"
+  },
+  "diffBeginner": {
+    "message": "Початківець"
+  },
+  "diffEasy": {
+    "message": "Легка"
+  },
+  "diffMedium": {
+    "message": "Середня"
+  },
+  "diffHard": {
+    "message": "Складна"
+  },
+  "diffExpert": {
+    "message": "Експерт"
+  },
+  "diffMaster": {
+    "message": "Майстер"
+  },
+  "tierBeginner": {
+    "message": "Початківець"
+  },
+  "tierNovice": {
+    "message": "Аматор"
+  },
+  "tierIntermediate": {
+    "message": "Середній"
+  },
+  "tierAdvanced": {
+    "message": "Просунутий"
+  },
+  "tierExpert": {
+    "message": "Експерт"
+  },
+  "tierMaster": {
+    "message": "Майстер"
+  },
+  "tierIM": {
+    "message": "Міжнародний майстер"
+  },
+  "tierGM": {
+    "message": "Гросмейстер"
+  },
+  "ariaEnableExtension": {
+    "message": "Увімкнути The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Розділи"
+  },
+  "ariaPeriod": {
+    "message": "Період"
+  },
+  "tabOverview": {
+    "message": "Огляд"
+  },
+  "tabSettings": {
+    "message": "Налаштування"
+  },
+  "pausedLabel": {
+    "message": "На паузі"
+  },
+  "btnResume": {
+    "message": "Продовжити"
+  },
+  "emptyTitle": {
+    "message": "Розв'яжіть свою першу задачу"
+  },
+  "btnOpenFeed": {
+    "message": "Відкрити LinkedIn"
+  },
+  "periodAll": {
+    "message": "Увесь час"
+  },
+  "labelToday": {
+    "message": "Сьогодні"
+  },
+  "kpiAccuracy": {
+    "message": "Точність"
+  },
+  "kpiAvgPace": {
+    "message": "Сер. темп"
+  },
+  "kpiStreak": {
+    "message": "Серія"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ з $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ в.п.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Рекорд $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ до «$TIER$»",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Найвищий титул"
+  },
+  "ariaProgressTo": {
+    "message": "Прогрес до звання «$TIER$»",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, найвищий титул",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Рейтинг змінився з $START$ до $NOW$ від $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Активність"
+  },
+  "legendSolved": {
+    "message": "Розв'язано"
+  },
+  "legendMissed": {
+    "message": "Пропущено"
+  },
+  "heatSummary": {
+    "message": "Розв'язано: $SOLVED$ · Пропущено: $MISSED$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Немає задач",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · Розв'язано: $COUNT$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Не розв'язано",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Розв'язано задач за останні $WEEKS$ тиж.: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Швидкість розв'язання"
+  },
+  "puzzleCountOne": {
+    "message": "1 задача"
+  },
+  "puzzleCountMany": {
+    "message": "Задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Платформи"
+  },
+  "sectionBoard": {
+    "message": "Шахівниця"
+  },
+  "themeClub": {
+    "message": "Клубний зелений"
+  },
+  "themeWalnut": {
+    "message": "Горіх"
+  },
+  "themeEditorial": {
+    "message": "Журнальна"
+  },
+  "sectionPuzzles": {
+    "message": "Задачі"
+  },
+  "settingDailyPuzzle": {
+    "message": "Щоденна задача"
+  },
+  "settingAutoZen": {
+    "message": "Авторежим дзен"
+  },
+  "settingSelection": {
+    "message": "Підбір"
+  },
+  "modeAdaptive": {
+    "message": "Адаптивний"
+  },
+  "modeShared": {
+    "message": "Спільний"
+  },
+  "sectionDistractions": {
+    "message": "Відволікання"
+  },
+  "settingHideSidebars": {
+    "message": "Сховати бічні панелі й рекомендації"
+  },
+  "settingHideShorts": {
+    "message": "Сховати Shorts та Історії"
+  },
+  "settingHideComposers": {
+    "message": "Сховати поля дописів і сортування"
+  },
+  "sectionSound": {
+    "message": "Звук"
+  },
+  "ariaMute": {
+    "message": "Вимкнути звук"
+  },
+  "ariaVolume": {
+    "message": "Гучність"
+  },
+  "soundOff": {
+    "message": "Вимк."
+  },
+  "sectionSyncBackup": {
+    "message": "Синхронізація та копія"
+  },
+  "syncOn": {
+    "message": "Синхронізація браузера увімк."
+  },
+  "syncLocalOnly": {
+    "message": "Лише локально"
+  },
+  "btnExportJson": {
+    "message": "Експорт JSON"
+  },
+  "btnImportJson": {
+    "message": "Імпорт JSON"
+  },
+  "statusExported": {
+    "message": "Експортовано задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Помилка експорту"
+  },
+  "statusMerged": {
+    "message": "Об'єднано задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Некоректний файл резервної копії"
+  }
+}

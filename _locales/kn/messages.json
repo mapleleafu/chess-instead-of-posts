@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಫೀಡ್‌ಗಳ ಬದಲು ನಿಮ್ಮ ರೇಟಿಂಗ್‌ಗೆ ತಕ್ಕ ದೈನಂದಿನ ಚೆಸ್ ಒಗಟು ಬಿಡಿಸಿ.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "ಬೋನಸ್",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "ಮರುಆಟ",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$ ದಿ.",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "ಬಿಳಿಯ ನಡೆ",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "ಕಪ್ಪಿನ ನಡೆ",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "ಬಿಡಿಸಲಾಗಿದೆ",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "ಅತ್ಯುತ್ತಮ ನಡೆ",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "ಬೋನಸ್ ಬಿಡಿಸಲಾಗಿದೆ",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "ಮರುಆಟ ಬಿಡಿಸಲಾಗಿದೆ",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "ಮುಂದಿನ ಬೋನಸ್",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "ಬೋನಸ್ ಒಗಟು",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "ಆಟ ಮುಗಿದಿದೆ, $COLOR$ ಚೆಕ್‌ಮೇಟ್ ಆಗಿದೆ.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "ಆಟ ಮುಗಿದಿದೆ, ಡ್ರಾ ಸ್ಥಿತಿ",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ ಚೆಕ್‌ನಲ್ಲಿದೆ.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "ಬಿಳಿ",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "ಕಪ್ಪು",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "ತಿರುಗಿಸಿ",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "ಬೋರ್ಡ್ ತಿರುಗಿಸಿ",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "ಜೆನ್",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "ಏಕಾಗ್ರತೆಯ ಜೆನ್ ಮೋಡ್",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "ಸುಳಿವು",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "ಮುಂದಿನ ನಡೆಗೆ ಸುಳಿವು ಪಡೆಯಿರಿ",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "ಬೋರ್ಡ್ ಲಾಕ್ ಆಗಿದೆ",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "ಸುಳಿವುಗಳು ಲಭ್ಯವಿಲ್ಲ",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "ಪರಿಹಾರ",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "ಪರಿಹಾರದ ಮುಂದಿನ ನಡೆ ತೋರಿಸಿ",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "ಇನ್ನಷ್ಟು ನಡೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "ನಿಯಂತ್ರಣಗಳು",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "ಮರೆಮಾಡಿ",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "ನಿಯಂತ್ರಣಗಳನ್ನು ತೋರಿಸಿ",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "ನಿಯಂತ್ರಣಗಳನ್ನು ಮರೆಮಾಡಿ",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "ಒಗಟು ಬಿಡಿಸಲಾಗಿದೆ",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "ಒಗಟು ತಪ್ಪಿಹೋಗಿದೆ",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "ರೇಟಿಂಗ್",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "ಒಗಟು",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "ಸಮಯ",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "ನೀವು",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ ದಿನಗಳ ಸರಣಿ",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "ಮತ್ತೆ",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "ಮುಂದಿನದು $TIME$ ನಲ್ಲಿ",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "ಸಹಾಯ ಬಳಸಬೇಕೇ?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "ಸುಳಿವು ಅಥವಾ ಪರಿಹಾರ ಬಳಸಿದರೆ ಇಂದಿನ ಒಗಟು ತಪ್ಪಿಹೋದಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ರೇಟಿಂಗ್ ಕಡಿಮೆಯಾಗುತ್ತದೆ.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "ರದ್ದು",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "ಮುಂದುವರಿಸಿ",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "ರೇಟಿಂಗ್ ಇಲ್ಲ",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "ಆರಂಭಿಕ",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "ಸುಲಭ",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "ಮಧ್ಯಮ",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "ಕಠಿಣ",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "ತಜ್ಞ",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "ಮಾಸ್ಟರ್",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "ಆರಂಭಿಕ",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "ನವಶಿಷ್ಯ",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "ಮಧ್ಯಂತರ",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "ಮುಂದುವರಿದ",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "ತಜ್ಞ",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "ಮಾಸ್ಟರ್",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "ಅಂತರರಾಷ್ಟ್ರೀಯ ಮಾಸ್ಟರ್",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "ಗ್ರ್ಯಾಂಡ್‌ಮಾಸ್ಟರ್",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "The Scroll Gambit ಸಕ್ರಿಯಗೊಳಿಸಿ",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "ನೋಟಗಳು",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "ಅವಧಿ",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "ಅವಲೋಕನ",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "ವಿರಾಮದಲ್ಲಿದೆ",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "ಪುನರಾರಂಭಿಸಿ",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "ನಿಮ್ಮ ಮೊದಲ ಒಗಟು ಬಿಡಿಸಿ",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn ತೆರೆಯಿರಿ",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "ಎಲ್ಲಾ",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "ಇಂದು",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "ನಿಖರತೆ",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "ಸರಾಸರಿ ವೇಗ",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "ಸರಣಿ",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$TOTAL$ ರಲ್ಲಿ $SOLVED$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ ಅಂಕ",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "ಅತ್ಯುತ್ತಮ $DAYS$ ದಿ.",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$TIER$ ಗೆ $POINTS$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "ಅತ್ಯುನ್ನತ ಬಿರುದು",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "$TIER$ ಕಡೆಗೆ ಪ್ರಗತಿ",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, ಅತ್ಯುನ್ನತ ಬಿರುದು",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "$DATE$ ರಿಂದ ರೇಟಿಂಗ್ $START$ ರಿಂದ $NOW$ ಕ್ಕೆ ಬದಲಾಗಿದೆ",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "ಚಟುವಟಿಕೆ",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "ಬಿಡಿಸಿದವು",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "ತಪ್ಪಿದವು",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ ಬಿಡಿಸಿದವು · $MISSED$ ತಪ್ಪಿದವು",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · ಒಗಟು ಇಲ್ಲ",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ ಬಿಡಿಸಿದವು",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · ತಪ್ಪಿದೆ",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "ಕಳೆದ $WEEKS$ ವಾರಗಳಲ್ಲಿ $COUNT$ ಒಗಟುಗಳನ್ನು ಬಿಡಿಸಲಾಗಿದೆ",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "ಪರಿಹಾರದ ವೇಗ",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 ಒಗಟು",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ ಒಗಟುಗಳು",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "ವೇದಿಕೆಗಳು",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "ಬೋರ್ಡ್",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "ಕ್ಲಬ್ ಗ್ರೀನ್",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "ವಾಲ್‌ನಟ್",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "ಎಡಿಟೋರಿಯಲ್",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "ಒಗಟುಗಳು",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "ದೈನಂದಿನ ಒಗಟು",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "ಆಟೋ ಜೆನ್ ಮೋಡ್",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "ಆಯ್ಕೆ",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "ಹೊಂದಿಕೊಳ್ಳುವ",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "ಹಂಚಿಕೊಂಡ",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "ಗಮನ ಬೇರೆಡೆ ಸೆಳೆಯುವವು",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "ಸೈಡ್‌ಬಾರ್ ಮತ್ತು ಸಲಹೆಗಳನ್ನು ಮರೆಮಾಡಿ",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Shorts ಮತ್ತು Stories ಮರೆಮಾಡಿ",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "ಪೋಸ್ಟ್ ಬಾಕ್ಸ್ ಮತ್ತು ಸಾರ್ಟ್ ಬಾರ್ ಮರೆಮಾಡಿ",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "ಧ್ವನಿ",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "ಮ್ಯೂಟ್",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "ಧ್ವನಿ ಮಟ್ಟ",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "ಆಫ್",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "ಸಿಂಕ್ ಮತ್ತು ಬ್ಯಾಕಪ್",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "ಬ್ರೌಸರ್ ಸಿಂಕ್ ಆನ್",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "ಲೋಕಲ್ ಮಾತ್ರ",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "JSON ರಫ್ತು",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "JSON ಆಮದು",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ ಒಗಟುಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "ರಫ್ತು ವಿಫಲವಾಗಿದೆ",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ ಒಗಟುಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಲಾಗಿದೆ",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "ಅಮಾನ್ಯ ಬ್ಯಾಕಪ್ ಫೈಲ್",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "소셜 미디어 피드를 내 레이팅에 맞는 일일 체스 퍼즐로 바꿔 보세요.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "보너스",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "다시 풀기",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$일",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "백 차례",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "흑 차례",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "해결됨",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "최선의 수",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "다시 시도",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "보너스 해결",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "다시 풀기 해결",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "다음 보너스",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "보너스 퍼즐",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "게임 종료, $COLOR$ 체크메이트.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "게임 종료, 무승부 포지션",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ 체크 상태입니다.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "백",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "흑",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "반전",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "보드 반전",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "젠",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "방해 없는 젠 모드 시작",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "힌트",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "다음 수 힌트 보기",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "보드가 잠겨 있습니다",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "사용 가능한 힌트가 없습니다",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "정답",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "정답의 다음 수 보기",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "더 이상 진행할 수가 없습니다",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "컨트롤",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "숨기기",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "컨트롤 표시",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "컨트롤 숨기기",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "퍼즐 해결",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "퍼즐 실패",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "레이팅",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "퍼즐",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "시간",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "나",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$일 연속",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "재도전",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "다음 퍼즐까지 $TIME$",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "도움을 사용할까요?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "힌트나 정답을 사용하면 오늘의 퍼즐이 실패로 기록되며 레이팅이 하락합니다.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "취소",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "계속",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "등급 없음",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "입문",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "쉬움",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "보통",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "어려움",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "전문가",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "마스터",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "입문자",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "초보자",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "중급자",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "상급자",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "전문가",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "마스터",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "인터내셔널 마스터",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "그랜드마스터",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "The Scroll Gambit 활성화",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "보기",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "기간",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "개요",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "설정",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "일시정지됨",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "재개",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "첫 퍼즐을 풀어 보세요",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn 열기",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "전체",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "오늘",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "정확도",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "평균 속도",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "연속 기록",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$TOTAL$ 중 $SOLVED$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$p",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "최고 $DAYS$일",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$TIER$까지 $POINTS$점",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "최고 칭호",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "$TIER$ 등급 진행률",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, 최고 칭호",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "$DATE$ 이후 레이팅이 $START$에서 $NOW$로 변동",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "활동",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "해결",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "실패",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "해결 $SOLVED$ · 실패 $MISSED$",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · 퍼즐 없음",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$개 해결",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · 실패",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "최근 $WEEKS$주 동안 퍼즐 $COUNT$개 해결",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "풀이 속도",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "퍼즐 1개",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "퍼즐 $COUNT$개",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "플랫폼",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "보드",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "클럽 그린",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "월넛",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "에디토리얼",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "퍼즐",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "일일 퍼즐",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "자동 젠 모드",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "출제 방식",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "맞춤형",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "공통",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "방해 요소",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "사이드바 및 추천 숨기기",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "쇼츠 및 스토리 숨기기",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "글쓰기 창 및 정렬 바 숨기기",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "사운드",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "음소거",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "볼륨",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "꺼짐",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "동기화 및 백업",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "브라우저 동기화 켜짐",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "로컬 전용",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "JSON 내보내기",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "JSON 가져오기",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "퍼즐 $COUNT$개를 내보냈습니다",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "내보내기 실패",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "퍼즐 $COUNT$개를 병합했습니다",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "유효하지 않은 백업 파일입니다",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "सोशल मीडिया फ़ीड को अपनी रेटिंग के अनुसार रोज़ाना शतरंज पहेली से बदलें।",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "बोनस",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "रीप्ले",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$ दि.",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "सफ़ेद की चाल",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "काले की चाल",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "हल हो गई",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "सर्वश्रेष्ठ चाल",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "फिर कोशिश करें",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "बोनस हल हुआ",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "रीप्ले हल हुआ",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "अगला बोनस",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "बोनस पहेली",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "खेल समाप्त, $COLOR$ को शहमात।",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "खेल समाप्त, बाज़ी ड्रॉ रही",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ शह में है।",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "सफ़ेद",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "काला",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "पलटें",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "बोर्ड पलटें",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "ज़ेन",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "एकाग्र ज़ेन मोड शुरू करें",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "संकेत",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "अगली चाल के लिए संकेत पाएं",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "बोर्ड लॉक है",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "कोई संकेत उपलब्ध नहीं",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "हल",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "हल की अगली चाल दिखाएं",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "और चालें उपलब्ध नहीं हैं",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "नियंत्रण",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "छिपाएं",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "नियंत्रण दिखाएं",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "नियंत्रण छिपाएं",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "पहेली हल हुई",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "पहेली छूट गई",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "रेटिंग",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "पहेली",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "समय",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "आप",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ दिन की स्ट्रीक",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "दोबारा",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "अगली $TIME$ में",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "मदद का उपयोग करें?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "संकेत और हल का उपयोग करने से आज की पहेली छूटी मानी जाएगी और आपकी रेटिंग कम होगी।",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "रद्द करें",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "जारी रखें",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "बिना रेटिंग",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "शुरुआती",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "आसान",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "मध्यम",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "कठिन",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "विशेषज्ञ",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "मास्टर",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "शुरुआती",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "नौसिखिया",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "मध्यवर्ती",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "उन्नत",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "विशेषज्ञ",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "मास्टर",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "अंतर्राष्ट्रीय मास्टर",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "ग्रैंडमास्टर",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "The Scroll Gambit सक्षम करें",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "दृश्य",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "अवधि",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "सारांश",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "सेटिंग्स",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "रुका हुआ",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "फिर शुरू करें",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "अपनी पहली पहेली हल करें",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn खोलें",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "सभी",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "आज",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "सटीकता",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "औसत गति",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "स्ट्रीक",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$TOTAL$ में से $SOLVED$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ अंक",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "सर्वश्रेष्ठ $DAYS$ दि.",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$TIER$ तक $POINTS$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "शीर्ष उपाधि",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "$TIER$ तक प्रगति",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, शीर्ष उपाधि",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "$DATE$ से रेटिंग $START$ से $NOW$ हो गई",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "गतिविधि",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "हल",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "छूटी",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ हल · $MISSED$ छूटी",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · कोई पहेली नहीं",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ हल",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · छूटी",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "पिछले $WEEKS$ हफ़्तों में $COUNT$ पहेलियाँ हल कीं",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "हल करने की गति",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 पहेली",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ पहेलियाँ",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "प्लेटफ़ॉर्म",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "बोर्ड",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "क्लब ग्रीन",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "अखरोट",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "एडिटोरियल",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "पहेलियाँ",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "दैनिक पहेली",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "ऑटो ज़ेन मोड",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "चयन",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "अनुकूली",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "साझा",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "ध्यान भटकाने वाले तत्व",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "साइडबार और सुझाव छिपाएं",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Shorts और Stories छिपाएं",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "पोस्ट बॉक्स और सॉर्ट बार छिपाएं",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "ध्वनि",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "म्यूट",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "आवाज़",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "बंद",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "सिंक और बैकअप",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "ब्राउज़र सिंक चालू",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "केवल लोकल",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "JSON निर्यात करें",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "JSON आयात करें",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ पहेलियाँ निर्यात हुईं",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "निर्यात विफल रहा",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ पहेलियाँ मर्ज हुईं",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "अमान्य बैकअप फ़ाइल",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

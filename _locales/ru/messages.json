@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Замените ленты соцсетей ежедневной шахматной задачей по вашему рейтингу."
+  },
+  "modeBonus": {
+    "message": "Бонус"
+  },
+  "modeReplay": {
+    "message": "Повтор"
+  },
+  "streakDays": {
+    "message": "$DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Ход белых"
+  },
+  "blackToMove": {
+    "message": "Ход чёрных"
+  },
+  "statusSolved": {
+    "message": "Решено"
+  },
+  "statusBestMove": {
+    "message": "Лучший ход"
+  },
+  "statusTryAgain": {
+    "message": "Попробуйте ещё"
+  },
+  "bonusSolved": {
+    "message": "Бонус решён"
+  },
+  "replaySolved": {
+    "message": "Повтор решён"
+  },
+  "nextBonus": {
+    "message": "Следующий бонус"
+  },
+  "bonusPuzzle": {
+    "message": "Бонусная задача"
+  },
+  "gameOverCheckmate": {
+    "message": "Партия окончена, $COLOR$ получили мат.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Партия окончена, ничейная позиция"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ под шахом.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Белые"
+  },
+  "colorBlack": {
+    "message": "Чёрные"
+  },
+  "btnFlip": {
+    "message": "Повернуть"
+  },
+  "tipFlip": {
+    "message": "Повернуть доску"
+  },
+  "btnZen": {
+    "message": "Дзен"
+  },
+  "tipZen": {
+    "message": "Включить режим дзен без отвлечений"
+  },
+  "btnHint": {
+    "message": "Подсказка"
+  },
+  "tipHint": {
+    "message": "Получить подсказку для следующего хода"
+  },
+  "tipBoardLocked": {
+    "message": "Доска заблокирована"
+  },
+  "tipNoHints": {
+    "message": "Подсказки недоступны"
+  },
+  "btnSolution": {
+    "message": "Решение"
+  },
+  "tipSolution": {
+    "message": "Показать следующий ход решения"
+  },
+  "tipNoMoreMoves": {
+    "message": "Больше ходов нет"
+  },
+  "zenControls": {
+    "message": "Управление"
+  },
+  "zenHide": {
+    "message": "Скрыть"
+  },
+  "zenShowControlsAria": {
+    "message": "Показать панель управления"
+  },
+  "zenHideControlsAria": {
+    "message": "Скрыть панель управления"
+  },
+  "puzzleSolved": {
+    "message": "Задача решена"
+  },
+  "puzzleMissed": {
+    "message": "Задача не решена"
+  },
+  "labelRating": {
+    "message": "Рейтинг"
+  },
+  "labelPuzzle": {
+    "message": "Задача"
+  },
+  "labelTime": {
+    "message": "Время"
+  },
+  "labelYou": {
+    "message": "Вы"
+  },
+  "streakLabel": {
+    "message": "Серия $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Повтор"
+  },
+  "nextIn": {
+    "message": "Следующая через $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Использовать помощь?"
+  },
+  "helpWarningBody": {
+    "message": "Подсказки и решения засчитают сегодняшнюю задачу как нерешённую и снизят ваш рейтинг."
+  },
+  "btnCancel": {
+    "message": "Отмена"
+  },
+  "btnContinue": {
+    "message": "Продолжить"
+  },
+  "diffUnrated": {
+    "message": "Без рейтинга"
+  },
+  "diffBeginner": {
+    "message": "Начинающий"
+  },
+  "diffEasy": {
+    "message": "Лёгкая"
+  },
+  "diffMedium": {
+    "message": "Средняя"
+  },
+  "diffHard": {
+    "message": "Сложная"
+  },
+  "diffExpert": {
+    "message": "Эксперт"
+  },
+  "diffMaster": {
+    "message": "Мастер"
+  },
+  "tierBeginner": {
+    "message": "Начинающий"
+  },
+  "tierNovice": {
+    "message": "Любитель"
+  },
+  "tierIntermediate": {
+    "message": "Средний"
+  },
+  "tierAdvanced": {
+    "message": "Продвинутый"
+  },
+  "tierExpert": {
+    "message": "Эксперт"
+  },
+  "tierMaster": {
+    "message": "Мастер"
+  },
+  "tierIM": {
+    "message": "Международный мастер"
+  },
+  "tierGM": {
+    "message": "Гроссмейстер"
+  },
+  "ariaEnableExtension": {
+    "message": "Включить The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Разделы"
+  },
+  "ariaPeriod": {
+    "message": "Период"
+  },
+  "tabOverview": {
+    "message": "Обзор"
+  },
+  "tabSettings": {
+    "message": "Настройки"
+  },
+  "pausedLabel": {
+    "message": "На паузе"
+  },
+  "btnResume": {
+    "message": "Возобновить"
+  },
+  "emptyTitle": {
+    "message": "Решите свою первую задачу"
+  },
+  "btnOpenFeed": {
+    "message": "Открыть LinkedIn"
+  },
+  "periodAll": {
+    "message": "Всё время"
+  },
+  "labelToday": {
+    "message": "Сегодня"
+  },
+  "kpiAccuracy": {
+    "message": "Точность"
+  },
+  "kpiAvgPace": {
+    "message": "Ср. темп"
+  },
+  "kpiStreak": {
+    "message": "Серия"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ из $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ п.п.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Рекорд $DAYS$д",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ до «$TIER$»",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Высший титул"
+  },
+  "ariaProgressTo": {
+    "message": "Прогресс до звания «$TIER$»",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, высший титул",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Рейтинг изменился с $START$ до $NOW$ с $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Активность"
+  },
+  "legendSolved": {
+    "message": "Решено"
+  },
+  "legendMissed": {
+    "message": "Пропущено"
+  },
+  "heatSummary": {
+    "message": "Решено: $SOLVED$ · Пропущено: $MISSED$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Нет задач",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · Решено: $COUNT$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Не решено",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Решено задач за последние $WEEKS$ нед.: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Скорость решения"
+  },
+  "puzzleCountOne": {
+    "message": "1 задача"
+  },
+  "puzzleCountMany": {
+    "message": "Задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Платформы"
+  },
+  "sectionBoard": {
+    "message": "Доска"
+  },
+  "themeClub": {
+    "message": "Клубный зелёный"
+  },
+  "themeWalnut": {
+    "message": "Орех"
+  },
+  "themeEditorial": {
+    "message": "Журнальная"
+  },
+  "sectionPuzzles": {
+    "message": "Задачи"
+  },
+  "settingDailyPuzzle": {
+    "message": "Ежедневная задача"
+  },
+  "settingAutoZen": {
+    "message": "Авторежим дзен"
+  },
+  "settingSelection": {
+    "message": "Подбор"
+  },
+  "modeAdaptive": {
+    "message": "Адаптивный"
+  },
+  "modeShared": {
+    "message": "Общий"
+  },
+  "sectionDistractions": {
+    "message": "Отвлечения"
+  },
+  "settingHideSidebars": {
+    "message": "Скрыть боковые панели и рекомендации"
+  },
+  "settingHideShorts": {
+    "message": "Скрыть Shorts и Истории"
+  },
+  "settingHideComposers": {
+    "message": "Скрыть формы постов и сортировку"
+  },
+  "sectionSound": {
+    "message": "Звук"
+  },
+  "ariaMute": {
+    "message": "Выключить звук"
+  },
+  "ariaVolume": {
+    "message": "Громкость"
+  },
+  "soundOff": {
+    "message": "Выкл"
+  },
+  "sectionSyncBackup": {
+    "message": "Синхронизация и копия"
+  },
+  "syncOn": {
+    "message": "Синхронизация браузера вкл."
+  },
+  "syncLocalOnly": {
+    "message": "Только локально"
+  },
+  "btnExportJson": {
+    "message": "Экспорт JSON"
+  },
+  "btnImportJson": {
+    "message": "Импорт JSON"
+  },
+  "statusExported": {
+    "message": "Экспортировано задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Ошибка экспорта"
+  },
+  "statusMerged": {
+    "message": "Объединено задач: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Неверный файл резервной копии"
+  }
+}

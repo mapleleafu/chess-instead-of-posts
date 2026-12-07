@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Cseréld le a közösségi hírfolyamokat az értékszámodhoz igazított napi sakkfeladványra."
+  },
+  "modeBonus": {
+    "message": "Bónusz"
+  },
+  "modeReplay": {
+    "message": "Újrajátszás"
+  },
+  "streakDays": {
+    "message": "$DAYS$n",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Világos lép"
+  },
+  "blackToMove": {
+    "message": "Sötét lép"
+  },
+  "statusSolved": {
+    "message": "Megoldva"
+  },
+  "statusBestMove": {
+    "message": "Legjobb lépés"
+  },
+  "statusTryAgain": {
+    "message": "Próbáld újra"
+  },
+  "bonusSolved": {
+    "message": "Bónusz megoldva"
+  },
+  "replaySolved": {
+    "message": "Újrajátszás megoldva"
+  },
+  "nextBonus": {
+    "message": "Következő bónusz"
+  },
+  "bonusPuzzle": {
+    "message": "Bónusz feladvány"
+  },
+  "gameOverCheckmate": {
+    "message": "Vége a játszmának, $COLOR$ mattot kapott.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Vége a játszmának, döntetlen"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ sakkban van.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Világos"
+  },
+  "colorBlack": {
+    "message": "Sötét"
+  },
+  "btnFlip": {
+    "message": "Fordítás"
+  },
+  "tipFlip": {
+    "message": "Tábla megfordítása"
+  },
+  "btnZen": {
+    "message": "Zen"
+  },
+  "tipZen": {
+    "message": "Zavartalan zen mód bekapcsolása"
+  },
+  "btnHint": {
+    "message": "Tipp"
+  },
+  "tipHint": {
+    "message": "Tipp kérése a következő lépéshez"
+  },
+  "tipBoardLocked": {
+    "message": "A tábla zárolva van"
+  },
+  "tipNoHints": {
+    "message": "Nincs elérhető tipp"
+  },
+  "btnSolution": {
+    "message": "Megoldás"
+  },
+  "tipSolution": {
+    "message": "Következő megoldási lépés mutatása"
+  },
+  "tipNoMoreMoves": {
+    "message": "Nincs több lépés"
+  },
+  "zenControls": {
+    "message": "Vezérlők"
+  },
+  "zenHide": {
+    "message": "Elrejtés"
+  },
+  "zenShowControlsAria": {
+    "message": "Vezérlők megjelenítése"
+  },
+  "zenHideControlsAria": {
+    "message": "Vezérlők elrejtése"
+  },
+  "puzzleSolved": {
+    "message": "Feladvány megoldva"
+  },
+  "puzzleMissed": {
+    "message": "Elhibázott feladvány"
+  },
+  "labelRating": {
+    "message": "Értékszám"
+  },
+  "labelPuzzle": {
+    "message": "Feladvány"
+  },
+  "labelTime": {
+    "message": "Idő"
+  },
+  "labelYou": {
+    "message": "Te"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ napos sorozat",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Újra"
+  },
+  "nextIn": {
+    "message": "Következő: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Segítséget használsz?"
+  },
+  "helpWarningBody": {
+    "message": "A tippek és a megoldás elhibázottnak jelölik a mai feladványt, és csökkentik az értékszámodat."
+  },
+  "btnCancel": {
+    "message": "Mégse"
+  },
+  "btnContinue": {
+    "message": "Folytatás"
+  },
+  "diffUnrated": {
+    "message": "Besorolatlan"
+  },
+  "diffBeginner": {
+    "message": "Kezdő"
+  },
+  "diffEasy": {
+    "message": "Könnyű"
+  },
+  "diffMedium": {
+    "message": "Közepes"
+  },
+  "diffHard": {
+    "message": "Nehéz"
+  },
+  "diffExpert": {
+    "message": "Szakértő"
+  },
+  "diffMaster": {
+    "message": "Mester"
+  },
+  "tierBeginner": {
+    "message": "Kezdő"
+  },
+  "tierNovice": {
+    "message": "Újonc"
+  },
+  "tierIntermediate": {
+    "message": "Középhaladó"
+  },
+  "tierAdvanced": {
+    "message": "Haladó"
+  },
+  "tierExpert": {
+    "message": "Szakértő"
+  },
+  "tierMaster": {
+    "message": "Mester"
+  },
+  "tierIM": {
+    "message": "Nemzetközi mester"
+  },
+  "tierGM": {
+    "message": "Nagymester"
+  },
+  "ariaEnableExtension": {
+    "message": "A The Scroll Gambit engedélyezése"
+  },
+  "ariaViews": {
+    "message": "Nézetek"
+  },
+  "ariaPeriod": {
+    "message": "Időszak"
+  },
+  "tabOverview": {
+    "message": "Áttekintés"
+  },
+  "tabSettings": {
+    "message": "Beállítások"
+  },
+  "pausedLabel": {
+    "message": "Szüneteltetve"
+  },
+  "btnResume": {
+    "message": "Folytatás"
+  },
+  "emptyTitle": {
+    "message": "Oldd meg az első feladványodat"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn megnyitása"
+  },
+  "periodAll": {
+    "message": "Mind"
+  },
+  "labelToday": {
+    "message": "Ma"
+  },
+  "kpiAccuracy": {
+    "message": "Pontosság"
+  },
+  "kpiAvgPace": {
+    "message": "Átl. tempó"
+  },
+  "kpiStreak": {
+    "message": "Sorozat"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ / $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ %pont",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Rekord $DAYS$n",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ a $TIER$ szintig",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Legmagasabb cím"
+  },
+  "ariaProgressTo": {
+    "message": "Haladás a $TIER$ szintig",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, legmagasabb cím",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Az értékszám $START$ pontról $NOW$ pontra változott ($DATE$ óta)",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Aktivitás"
+  },
+  "legendSolved": {
+    "message": "Megoldva"
+  },
+  "legendMissed": {
+    "message": "Elhibázva"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ megoldva · $MISSED$ elhibázva",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Nincs feladvány",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ megoldva",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Elhibázva",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "$COUNT$ megoldott feladvány az elmúlt $WEEKS$ hétben",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Megoldási sebesség"
+  },
+  "puzzleCountOne": {
+    "message": "1 feladvány"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ feladvány",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Platformok"
+  },
+  "sectionBoard": {
+    "message": "Tábla"
+  },
+  "themeClub": {
+    "message": "Klubzöld"
+  },
+  "themeWalnut": {
+    "message": "Dió"
+  },
+  "themeEditorial": {
+    "message": "Szerkesztőségi"
+  },
+  "sectionPuzzles": {
+    "message": "Feladványok"
+  },
+  "settingDailyPuzzle": {
+    "message": "Napi feladvány"
+  },
+  "settingAutoZen": {
+    "message": "Automatikus zen mód"
+  },
+  "settingSelection": {
+    "message": "Kiválasztás"
+  },
+  "modeAdaptive": {
+    "message": "Adaptív"
+  },
+  "modeShared": {
+    "message": "Közös"
+  },
+  "sectionDistractions": {
+    "message": "Zavaró elemek"
+  },
+  "settingHideSidebars": {
+    "message": "Oldalsávok és javaslatok elrejtése"
+  },
+  "settingHideShorts": {
+    "message": "Shorts és történetek elrejtése"
+  },
+  "settingHideComposers": {
+    "message": "Bejegyzésmezők és rendezés elrejtése"
+  },
+  "sectionSound": {
+    "message": "Hang"
+  },
+  "ariaMute": {
+    "message": "Némítás"
+  },
+  "ariaVolume": {
+    "message": "Hangerő"
+  },
+  "soundOff": {
+    "message": "Ki"
+  },
+  "sectionSyncBackup": {
+    "message": "Szinkronizálás és mentés"
+  },
+  "syncOn": {
+    "message": "Böngésző-szinkronizálás be"
+  },
+  "syncLocalOnly": {
+    "message": "Csak helyben"
+  },
+  "btnExportJson": {
+    "message": "JSON export"
+  },
+  "btnImportJson": {
+    "message": "JSON import"
+  },
+  "statusExported": {
+    "message": "$COUNT$ feladvány exportálva",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Az exportálás sikertelen"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ feladvány egyesítve",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Érvénytelen mentési fájl"
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit",
+    "description": "Extension brand name"
+  },
+  "extDescription": {
+    "message": "సోషల్ మీడియా ఫీడ్‌ల స్థానంలో మీ రేటింగ్‌కు తగిన రోజువారీ చెస్ పజిల్‌ను ఆడండి.",
+    "description": "Extension store description (max 132 chars)"
+  },
+  "modeBonus": {
+    "message": "బోనస్",
+    "description": "Header badge shown during a bonus puzzle"
+  },
+  "modeReplay": {
+    "message": "రీప్లే",
+    "description": "Header badge shown while replaying today's puzzle"
+  },
+  "streakDays": {
+    "message": "$DAYS$రో",
+    "description": "Compact streak count in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "తెలుపు ఎత్తు",
+    "description": "Board status prompt when it is White's turn"
+  },
+  "blackToMove": {
+    "message": "నలుపు ఎత్తు",
+    "description": "Board status prompt when it is Black's turn"
+  },
+  "statusSolved": {
+    "message": "పూర్తయింది",
+    "description": "Board status when the puzzle is solved"
+  },
+  "statusBestMove": {
+    "message": "ఉత్తమ ఎత్తు",
+    "description": "Board status when the user plays the correct move"
+  },
+  "statusTryAgain": {
+    "message": "మళ్ళీ ప్రయత్నించండి",
+    "description": "Board status when the user plays an incorrect move"
+  },
+  "bonusSolved": {
+    "message": "బోనస్ పూర్తయింది",
+    "description": "Post-solve banner text after solving a bonus puzzle"
+  },
+  "replaySolved": {
+    "message": "రీప్లే పూర్తయింది",
+    "description": "Post-solve banner text after solving a replayed puzzle"
+  },
+  "nextBonus": {
+    "message": "తదుపరి బోనస్",
+    "description": "Button to load another bonus puzzle"
+  },
+  "bonusPuzzle": {
+    "message": "బోనస్ పజిల్",
+    "description": "Button to start a bonus puzzle"
+  },
+  "gameOverCheckmate": {
+    "message": "ఆట ముగిసింది, $COLOR$ చెక్‌మేట్ అయింది.",
+    "description": "Free-play status when a side is checkmated",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "ఆట ముగిసింది, డ్రా స్థితి",
+    "description": "Free-play status when the position is a draw"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ చెక్‌లో ఉంది.",
+    "description": "Free-play status when a side is in check",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "తెలుపు",
+    "description": "Chess side color White"
+  },
+  "colorBlack": {
+    "message": "నలుపు",
+    "description": "Chess side color Black"
+  },
+  "btnFlip": {
+    "message": "తిప్పు",
+    "description": "Button label to flip board orientation"
+  },
+  "tipFlip": {
+    "message": "బోర్డ్ తిప్పండి",
+    "description": "Tooltip for Flip button"
+  },
+  "btnZen": {
+    "message": "జెన్",
+    "description": "Button label to enter zen mode"
+  },
+  "tipZen": {
+    "message": "ఏకాగ్రతతో కూడిన జెన్ మోడ్",
+    "description": "Tooltip for Zen button"
+  },
+  "btnHint": {
+    "message": "సూచన",
+    "description": "Button label to highlight the next move piece"
+  },
+  "tipHint": {
+    "message": "తదుపరి ఎత్తుకు సూచన పొందండి",
+    "description": "Tooltip for Hint button"
+  },
+  "tipBoardLocked": {
+    "message": "బోర్డ్ లాక్ చేయబడింది",
+    "description": "Tooltip when board input is temporarily locked"
+  },
+  "tipNoHints": {
+    "message": "సూచనలు అందుబాటులో లేవు",
+    "description": "Tooltip when no hints are available"
+  },
+  "btnSolution": {
+    "message": "పరిష్కారం",
+    "description": "Button label to play the next solution move"
+  },
+  "tipSolution": {
+    "message": "పరిష్కారంలో తదుపరి ఎత్తు చూపించు",
+    "description": "Tooltip for Solution button"
+  },
+  "tipNoMoreMoves": {
+    "message": "మరిన్ని ఎత్తులు లేవు",
+    "description": "Tooltip when the solution has no remaining moves"
+  },
+  "zenControls": {
+    "message": "నియంత్రణలు",
+    "description": "Button label to reveal controls in zen mode"
+  },
+  "zenHide": {
+    "message": "దాచు",
+    "description": "Button label to hide controls in zen mode"
+  },
+  "zenShowControlsAria": {
+    "message": "నియంత్రణలు చూపించు",
+    "description": "Accessible label for showing zen mode controls"
+  },
+  "zenHideControlsAria": {
+    "message": "నియంత్రణలు దాచు",
+    "description": "Accessible label for hiding zen mode controls"
+  },
+  "puzzleSolved": {
+    "message": "పజిల్ పూర్తయింది",
+    "description": "Completion card headline when today's puzzle was solved"
+  },
+  "puzzleMissed": {
+    "message": "పజిల్ తప్పిపోయింది",
+    "description": "Completion card headline when today's puzzle was missed"
+  },
+  "labelRating": {
+    "message": "రేటింగ్",
+    "description": "Label for user rating"
+  },
+  "labelPuzzle": {
+    "message": "పజిల్",
+    "description": "Label for puzzle rating"
+  },
+  "labelTime": {
+    "message": "సమయం",
+    "description": "Label for time spent solving"
+  },
+  "labelYou": {
+    "message": "మీరు",
+    "description": "Label for player side in rating battle card"
+  },
+  "streakLabel": {
+    "message": "$DAYS$ రోజుల స్ట్రీక్",
+    "description": "Current streak sub-label on completion card",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "మళ్ళీ",
+    "description": "Button to replay today's puzzle"
+  },
+  "nextIn": {
+    "message": "తదుపరి $TIME$లో",
+    "description": "Countdown until tomorrow's daily puzzle",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "సహాయం వాడాలా?",
+    "description": "Title of the confirmation modal before using Hint or Solution"
+  },
+  "helpWarningBody": {
+    "message": "సూచన లేదా పరిష్కారం వాడితే నేటి పజిల్ తప్పిపోయినట్లు గుర్తించబడి, మీ రేటింగ్ తగ్గుతుంది.",
+    "description": "Explanation in the confirmation modal before using Hint or Solution"
+  },
+  "btnCancel": {
+    "message": "రద్దు",
+    "description": "Cancel button in confirmation modal"
+  },
+  "btnContinue": {
+    "message": "కొనసాగించు",
+    "description": "Confirm button in confirmation modal"
+  },
+  "diffUnrated": {
+    "message": "రేటింగ్ లేదు",
+    "description": "Puzzle difficulty label when rating is unknown"
+  },
+  "diffBeginner": {
+    "message": "ప్రారంభకులు",
+    "description": "Puzzle difficulty label for ratings under 800"
+  },
+  "diffEasy": {
+    "message": "సులభం",
+    "description": "Puzzle difficulty label for ratings 800 to 1199"
+  },
+  "diffMedium": {
+    "message": "మధ్యస్థం",
+    "description": "Puzzle difficulty label for ratings 1200 to 1599"
+  },
+  "diffHard": {
+    "message": "కష్టం",
+    "description": "Puzzle difficulty label for ratings 1600 to 1999"
+  },
+  "diffExpert": {
+    "message": "నిపుణులు",
+    "description": "Puzzle difficulty label for ratings 2000 to 2399"
+  },
+  "diffMaster": {
+    "message": "మాస్టర్",
+    "description": "Puzzle difficulty label for ratings 2400 and above"
+  },
+  "tierBeginner": {
+    "message": "ప్రారంభకులు",
+    "description": "User rating tier for 0 to 1199"
+  },
+  "tierNovice": {
+    "message": "కొత్తవారు",
+    "description": "User rating tier for 1200 to 1399"
+  },
+  "tierIntermediate": {
+    "message": "మధ్యంతర",
+    "description": "User rating tier for 1400 to 1599"
+  },
+  "tierAdvanced": {
+    "message": "ఉన్నత",
+    "description": "User rating tier for 1600 to 1799"
+  },
+  "tierExpert": {
+    "message": "నిపుణులు",
+    "description": "User rating tier for 1800 to 1999"
+  },
+  "tierMaster": {
+    "message": "మాస్టర్",
+    "description": "User rating tier for 2000 to 2199"
+  },
+  "tierIM": {
+    "message": "ఇంటర్నేషనల్ మాస్టర్",
+    "description": "User rating tier for 2200 to 2399"
+  },
+  "tierGM": {
+    "message": "గ్రాండ్‌మాస్టర్",
+    "description": "User rating tier for 2400 and above"
+  },
+  "ariaEnableExtension": {
+    "message": "The Scroll Gambit ప్రారంభించు",
+    "description": "Accessible label for master extension toggle"
+  },
+  "ariaViews": {
+    "message": "వీక్షణలు",
+    "description": "Accessible label for popup tab navigation"
+  },
+  "ariaPeriod": {
+    "message": "వ్యవధి",
+    "description": "Accessible label for rating timeframe selector"
+  },
+  "tabOverview": {
+    "message": "సారాంశం",
+    "description": "Popup Overview tab label"
+  },
+  "tabSettings": {
+    "message": "సెట్టింగ్‌లు",
+    "description": "Popup Settings tab label"
+  },
+  "pausedLabel": {
+    "message": "పాజ్ చేయబడింది",
+    "description": "Banner text when the extension is paused"
+  },
+  "btnResume": {
+    "message": "పునఃప్రారంభించు",
+    "description": "Button to re-enable the extension from the paused banner"
+  },
+  "emptyTitle": {
+    "message": "మీ మొదటి పజిల్ పరిష్కరించండి",
+    "description": "Headline on empty stats state"
+  },
+  "btnOpenFeed": {
+    "message": "LinkedIn తెరవండి",
+    "description": "Primary CTA button on empty stats state"
+  },
+  "periodAll": {
+    "message": "అన్నీ",
+    "description": "All-time period selector option"
+  },
+  "labelToday": {
+    "message": "ఈరోజు",
+    "description": "Right axis label and tooltip date for today"
+  },
+  "kpiAccuracy": {
+    "message": "ఖచ్చితత్వం",
+    "description": "KPI label for puzzle solve rate"
+  },
+  "kpiAvgPace": {
+    "message": "సగటు వేగం",
+    "description": "KPI label for average solve time"
+  },
+  "kpiStreak": {
+    "message": "స్ట్రీక్",
+    "description": "KPI label for daily solve streak"
+  },
+  "kpiOf": {
+    "message": "$TOTAL$లో $SOLVED$",
+    "description": "Solved out of total attempts sub-label",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ పాయింట్లు",
+    "description": "Percentage points change sub-label for accuracy",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "ఉత్తమం $DAYS$రో",
+    "description": "Best streak sub-label in days",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$TIER$కు $POINTS$",
+    "description": "Points remaining to reach next rating tier",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "అత్యున్నత బిరుదు",
+    "description": "Label shown when user has reached the highest tier"
+  },
+  "ariaProgressTo": {
+    "message": "$TIER$ వైపు పురోగతి",
+    "description": "Accessible label for tier progress bar",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, అత్యున్నత బిరుదు",
+    "description": "Accessible label for tier progress bar at top tier",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "$DATE$ నుండి రేటింగ్ $START$ నుండి $NOW$కి మారింది",
+    "description": "Accessible summary of rating chart",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "కార్యాచరణ",
+    "description": "Section title for daily activity heatmap"
+  },
+  "legendSolved": {
+    "message": "పూర్తయినవి",
+    "description": "Heatmap legend label for solved puzzles"
+  },
+  "legendMissed": {
+    "message": "తప్పినవి",
+    "description": "Heatmap legend label for missed puzzles"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ పూర్తయినవి · $MISSED$ తప్పినవి",
+    "description": "Activity heatmap totals summary",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · పజిల్ లేదు",
+    "description": "Activity heatmap hover tooltip for an inactive day",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ పూర్తయినవి",
+    "description": "Activity heatmap hover tooltip for a day with solved puzzles",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · తప్పింది",
+    "description": "Activity heatmap hover tooltip for a day with a missed puzzle",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "గత $WEEKS$ వారాల్లో $COUNT$ పజిల్స్ పూర్తయ్యాయి",
+    "description": "Accessible label for activity heatmap",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "పరిష్కార వేగం",
+    "description": "Section title for solve time breakdown"
+  },
+  "puzzleCountOne": {
+    "message": "1 పజిల్",
+    "description": "Singular puzzle count label"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ పజిల్స్",
+    "description": "Plural puzzle count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "ప్లాట్‌ఫారమ్‌లు",
+    "description": "Settings section title for supported social platforms"
+  },
+  "sectionBoard": {
+    "message": "బోర్డ్",
+    "description": "Settings section title for chessboard theme"
+  },
+  "themeClub": {
+    "message": "క్లబ్ గ్రీన్",
+    "description": "Board theme name Club Green"
+  },
+  "themeWalnut": {
+    "message": "వాల్‌నట్",
+    "description": "Board theme name Walnut"
+  },
+  "themeEditorial": {
+    "message": "ఎడిటోరియల్",
+    "description": "Board theme name Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "పజిల్స్",
+    "description": "Settings section title for puzzle options"
+  },
+  "settingDailyPuzzle": {
+    "message": "రోజువారీ పజిల్",
+    "description": "Setting label to toggle daily puzzle display"
+  },
+  "settingAutoZen": {
+    "message": "ఆటో జెన్ మోడ్",
+    "description": "Setting label to automatically launch zen mode"
+  },
+  "settingSelection": {
+    "message": "ఎంపిక",
+    "description": "Setting label for puzzle selection mode"
+  },
+  "modeAdaptive": {
+    "message": "అనుకూల",
+    "description": "Puzzle selection mode matched to user rating"
+  },
+  "modeShared": {
+    "message": "ఉమ్మడి",
+    "description": "Puzzle selection mode shared daily puzzle for everyone"
+  },
+  "sectionDistractions": {
+    "message": "అంతరాయాలు",
+    "description": "Settings section title for distraction blocking options"
+  },
+  "settingHideSidebars": {
+    "message": "సైడ్‌బార్‌లు, సూచనలు దాచు",
+    "description": "Setting label to hide sidebars and recommendations"
+  },
+  "settingHideShorts": {
+    "message": "Shorts, Stories దాచు",
+    "description": "Setting label to hide Shorts, Reels, and Stories"
+  },
+  "settingHideComposers": {
+    "message": "పోస్ట్ బాక్స్, సార్ట్ బార్ దాచు",
+    "description": "Setting label to hide post composers and feed sort bars"
+  },
+  "sectionSound": {
+    "message": "ధ్వని",
+    "description": "Settings section title for audio controls"
+  },
+  "ariaMute": {
+    "message": "మ్యూట్",
+    "description": "Accessible label for sound mute button"
+  },
+  "ariaVolume": {
+    "message": "వాల్యూమ్",
+    "description": "Accessible label for volume slider"
+  },
+  "soundOff": {
+    "message": "ఆఫ్",
+    "description": "Volume readout when sound is muted"
+  },
+  "sectionSyncBackup": {
+    "message": "సింక్, బ్యాకప్",
+    "description": "Settings section title for sync and JSON backup"
+  },
+  "syncOn": {
+    "message": "బ్రౌజర్ సింక్ ఆన్",
+    "description": "Sync status when browser sync storage is active"
+  },
+  "syncLocalOnly": {
+    "message": "లోకల్ మాత్రమే",
+    "description": "Sync status when browser sync storage is unavailable"
+  },
+  "btnExportJson": {
+    "message": "JSON ఎగుమతి",
+    "description": "Button to export backup JSON file"
+  },
+  "btnImportJson": {
+    "message": "JSON దిగుమతి",
+    "description": "Button to import backup JSON file"
+  },
+  "statusExported": {
+    "message": "$COUNT$ పజిల్స్ ఎగుమతి అయ్యాయి",
+    "description": "Status message after exporting backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "ఎగుమతి విఫలమైంది",
+    "description": "Status message when JSON export fails"
+  },
+  "statusMerged": {
+    "message": "$COUNT$ పజిల్స్ విలీనం అయ్యాయి",
+    "description": "Status message after importing and merging backup JSON",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "చెల్లని బ్యాకప్ ఫైల్",
+    "description": "Status message when imported JSON file is invalid"
+  }
+}

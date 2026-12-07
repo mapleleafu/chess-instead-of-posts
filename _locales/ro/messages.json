@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Înlocuiește fluxurile sociale cu o problemă zilnică de șah adaptată ratingului tău."
+  },
+  "modeBonus": {
+    "message": "Bonus"
+  },
+  "modeReplay": {
+    "message": "Reluare"
+  },
+  "streakDays": {
+    "message": "$DAYS$z",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Albul la mutare"
+  },
+  "blackToMove": {
+    "message": "Negrul la mutare"
+  },
+  "statusSolved": {
+    "message": "Rezolvat"
+  },
+  "statusBestMove": {
+    "message": "Cea mai bună mutare"
+  },
+  "statusTryAgain": {
+    "message": "Încearcă din nou"
+  },
+  "bonusSolved": {
+    "message": "Bonus rezolvat"
+  },
+  "replaySolved": {
+    "message": "Reluare rezolvată"
+  },
+  "nextBonus": {
+    "message": "Următorul bonus"
+  },
+  "bonusPuzzle": {
+    "message": "Problemă bonus"
+  },
+  "gameOverCheckmate": {
+    "message": "Partidă încheiată, $COLOR$ este în mat.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Partidă încheiată, remiză"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ este în șah.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Albul"
+  },
+  "colorBlack": {
+    "message": "Negrul"
+  },
+  "btnFlip": {
+    "message": "Întoarce"
+  },
+  "tipFlip": {
+    "message": "Întoarce tabla"
+  },
+  "btnZen": {
+    "message": "Zen"
+  },
+  "tipZen": {
+    "message": "Activează modul zen fără distrageri"
+  },
+  "btnHint": {
+    "message": "Indiciu"
+  },
+  "tipHint": {
+    "message": "Primește un indiciu pentru mutarea următoare"
+  },
+  "tipBoardLocked": {
+    "message": "Tabla este blocată"
+  },
+  "tipNoHints": {
+    "message": "Nu există indicii disponibile"
+  },
+  "btnSolution": {
+    "message": "Soluție"
+  },
+  "tipSolution": {
+    "message": "Arată următoarea mutare din soluție"
+  },
+  "tipNoMoreMoves": {
+    "message": "Nu mai există mutări"
+  },
+  "zenControls": {
+    "message": "Controale"
+  },
+  "zenHide": {
+    "message": "Ascunde"
+  },
+  "zenShowControlsAria": {
+    "message": "Arată controalele"
+  },
+  "zenHideControlsAria": {
+    "message": "Ascunde controalele"
+  },
+  "puzzleSolved": {
+    "message": "Problemă rezolvată"
+  },
+  "puzzleMissed": {
+    "message": "Problemă ratată"
+  },
+  "labelRating": {
+    "message": "Rating"
+  },
+  "labelPuzzle": {
+    "message": "Problemă"
+  },
+  "labelTime": {
+    "message": "Timp"
+  },
+  "labelYou": {
+    "message": "Tu"
+  },
+  "streakLabel": {
+    "message": "Serie de $DAYS$z",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Rejoacă"
+  },
+  "nextIn": {
+    "message": "Următoarea în $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Folosești ajutor?"
+  },
+  "helpWarningBody": {
+    "message": "Indiciile și soluțiile marchează problema de azi ca ratată și îți scad ratingul."
+  },
+  "btnCancel": {
+    "message": "Anulează"
+  },
+  "btnContinue": {
+    "message": "Continuă"
+  },
+  "diffUnrated": {
+    "message": "Fără rating"
+  },
+  "diffBeginner": {
+    "message": "Începător"
+  },
+  "diffEasy": {
+    "message": "Ușor"
+  },
+  "diffMedium": {
+    "message": "Mediu"
+  },
+  "diffHard": {
+    "message": "Greu"
+  },
+  "diffExpert": {
+    "message": "Expert"
+  },
+  "diffMaster": {
+    "message": "Maestru"
+  },
+  "tierBeginner": {
+    "message": "Începător"
+  },
+  "tierNovice": {
+    "message": "Novice"
+  },
+  "tierIntermediate": {
+    "message": "Intermediar"
+  },
+  "tierAdvanced": {
+    "message": "Avansat"
+  },
+  "tierExpert": {
+    "message": "Expert"
+  },
+  "tierMaster": {
+    "message": "Maestru"
+  },
+  "tierIM": {
+    "message": "Maestru internațional"
+  },
+  "tierGM": {
+    "message": "Mare maestru"
+  },
+  "ariaEnableExtension": {
+    "message": "Activează The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Vizualizări"
+  },
+  "ariaPeriod": {
+    "message": "Perioadă"
+  },
+  "tabOverview": {
+    "message": "Sumar"
+  },
+  "tabSettings": {
+    "message": "Setări"
+  },
+  "pausedLabel": {
+    "message": "În pauză"
+  },
+  "btnResume": {
+    "message": "Reia"
+  },
+  "emptyTitle": {
+    "message": "Rezolvă prima ta problemă"
+  },
+  "btnOpenFeed": {
+    "message": "Deschide LinkedIn"
+  },
+  "periodAll": {
+    "message": "Tot"
+  },
+  "labelToday": {
+    "message": "Azi"
+  },
+  "kpiAccuracy": {
+    "message": "Acuratețe"
+  },
+  "kpiAvgPace": {
+    "message": "Ritm mediu"
+  },
+  "kpiStreak": {
+    "message": "Serie"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ din $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ p.p.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Record $DAYS$z",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ până la $TIER$",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Titlu maxim"
+  },
+  "ariaProgressTo": {
+    "message": "Progres spre $TIER$",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, titlu maxim",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Ratingul s-a modificat de la $START$ la $NOW$ din $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Activitate"
+  },
+  "legendSolved": {
+    "message": "Rezolvate"
+  },
+  "legendMissed": {
+    "message": "Ratate"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ rezolvate · $MISSED$ ratate",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Nicio problemă",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ rezolvate",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Ratată",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Ai rezolvat $COUNT$ probleme în ultimele $WEEKS$ săptămâni",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Viteză de rezolvare"
+  },
+  "puzzleCountOne": {
+    "message": "1 problemă"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ probleme",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Platforme"
+  },
+  "sectionBoard": {
+    "message": "Tablă"
+  },
+  "themeClub": {
+    "message": "Verde de club"
+  },
+  "themeWalnut": {
+    "message": "Nuc"
+  },
+  "themeEditorial": {
+    "message": "Editorial"
+  },
+  "sectionPuzzles": {
+    "message": "Probleme"
+  },
+  "settingDailyPuzzle": {
+    "message": "Problema zilei"
+  },
+  "settingAutoZen": {
+    "message": "Mod zen automat"
+  },
+  "settingSelection": {
+    "message": "Selecție"
+  },
+  "modeAdaptive": {
+    "message": "Adaptiv"
+  },
+  "modeShared": {
+    "message": "Comun"
+  },
+  "sectionDistractions": {
+    "message": "Distrageri"
+  },
+  "settingHideSidebars": {
+    "message": "Ascunde barele laterale și sugestiile"
+  },
+  "settingHideShorts": {
+    "message": "Ascunde Shorts și Povești"
+  },
+  "settingHideComposers": {
+    "message": "Ascunde casetele de postare și sortare"
+  },
+  "sectionSound": {
+    "message": "Sunet"
+  },
+  "ariaMute": {
+    "message": "Fără sunet"
+  },
+  "ariaVolume": {
+    "message": "Volum"
+  },
+  "soundOff": {
+    "message": "Oprit"
+  },
+  "sectionSyncBackup": {
+    "message": "Sincronizare și backup"
+  },
+  "syncOn": {
+    "message": "Sincronizare browser activă"
+  },
+  "syncLocalOnly": {
+    "message": "Doar local"
+  },
+  "btnExportJson": {
+    "message": "Exportă JSON"
+  },
+  "btnImportJson": {
+    "message": "Importă JSON"
+  },
+  "statusExported": {
+    "message": "Exportate $COUNT$ probleme",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Exportul a eșuat"
+  },
+  "statusMerged": {
+    "message": "Îmbinate $COUNT$ probleme",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Fișier de backup invalid"
+  }
+}

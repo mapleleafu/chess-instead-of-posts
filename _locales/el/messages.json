@@ -1,0 +1,519 @@
+{
+  "extName": {
+    "message": "The Scroll Gambit"
+  },
+  "extDescription": {
+    "message": "Αντικαταστήστε τις ροές κοινωνικών δικτύων με ένα καθημερινό σκακιστικό παζλ ανάλογο της αξιολόγησής σας."
+  },
+  "modeBonus": {
+    "message": "Μπόνους"
+  },
+  "modeReplay": {
+    "message": "Επανάληψη"
+  },
+  "streakDays": {
+    "message": "$DAYS$η",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "whiteToMove": {
+    "message": "Παίζουν τα Λευκά"
+  },
+  "blackToMove": {
+    "message": "Παίζουν τα Μαύρα"
+  },
+  "statusSolved": {
+    "message": "Λύθηκε"
+  },
+  "statusBestMove": {
+    "message": "Καλύτερη κίνηση"
+  },
+  "statusTryAgain": {
+    "message": "Δοκιμάστε ξανά"
+  },
+  "bonusSolved": {
+    "message": "Το μπόνους λύθηκε"
+  },
+  "replaySolved": {
+    "message": "Η επανάληψη λύθηκε"
+  },
+  "nextBonus": {
+    "message": "Επόμενο μπόνους"
+  },
+  "bonusPuzzle": {
+    "message": "Παζλ μπόνους"
+  },
+  "gameOverCheckmate": {
+    "message": "Τέλος παρτίδας, $COLOR$ είναι σε ματ.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "White"
+      }
+    }
+  },
+  "gameOverDraw": {
+    "message": "Τέλος παρτίδας, ισοπαλία"
+  },
+  "sideInCheck": {
+    "message": "$COLOR$ είναι σε σαχ.",
+    "placeholders": {
+      "color": {
+        "content": "$1",
+        "example": "Black"
+      }
+    }
+  },
+  "colorWhite": {
+    "message": "Τα Λευκά"
+  },
+  "colorBlack": {
+    "message": "Τα Μαύρα"
+  },
+  "btnFlip": {
+    "message": "Περιστροφή"
+  },
+  "tipFlip": {
+    "message": "Περιστροφή σκακιέρας"
+  },
+  "btnZen": {
+    "message": "Ζεν"
+  },
+  "tipZen": {
+    "message": "Ενεργοποίηση λειτουργίας ζεν χωρίς περισπασμούς"
+  },
+  "btnHint": {
+    "message": "Υπόδειξη"
+  },
+  "tipHint": {
+    "message": "Λάβετε υπόδειξη για την επόμενη κίνηση"
+  },
+  "tipBoardLocked": {
+    "message": "Η σκακιέρα είναι κλειδωμένη"
+  },
+  "tipNoHints": {
+    "message": "Δεν υπάρχουν διαθέσιμες υποδείξεις"
+  },
+  "btnSolution": {
+    "message": "Λύση"
+  },
+  "tipSolution": {
+    "message": "Εμφάνιση της επόμενης κίνησης της λύσης"
+  },
+  "tipNoMoreMoves": {
+    "message": "Δεν υπάρχουν άλλες κινήσεις"
+  },
+  "zenControls": {
+    "message": "Χειρισμός"
+  },
+  "zenHide": {
+    "message": "Απόκρυψη"
+  },
+  "zenShowControlsAria": {
+    "message": "Εμφάνιση χειριστηρίων"
+  },
+  "zenHideControlsAria": {
+    "message": "Απόκρυψη χειριστηρίων"
+  },
+  "puzzleSolved": {
+    "message": "Το παζλ λύθηκε"
+  },
+  "puzzleMissed": {
+    "message": "Το παζλ χάθηκε"
+  },
+  "labelRating": {
+    "message": "Αξιολόγηση"
+  },
+  "labelPuzzle": {
+    "message": "Παζλ"
+  },
+  "labelTime": {
+    "message": "Χρόνος"
+  },
+  "labelYou": {
+    "message": "Εσείς"
+  },
+  "streakLabel": {
+    "message": "Σερί $DAYS$η",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "btnReplay": {
+    "message": "Επανάληψη"
+  },
+  "nextIn": {
+    "message": "Επόμενο σε $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12h 34m 56s"
+      }
+    }
+  },
+  "helpWarningTitle": {
+    "message": "Χρήση βοήθειας;"
+  },
+  "helpWarningBody": {
+    "message": "Οι υποδείξεις και οι λύσεις σημειώνουν το σημερινό παζλ ως χαμένο και μειώνουν την αξιολόγησή σας."
+  },
+  "btnCancel": {
+    "message": "Ακύρωση"
+  },
+  "btnContinue": {
+    "message": "Συνέχεια"
+  },
+  "diffUnrated": {
+    "message": "Χωρίς αξιολόγηση"
+  },
+  "diffBeginner": {
+    "message": "Αρχάριος"
+  },
+  "diffEasy": {
+    "message": "Εύκολο"
+  },
+  "diffMedium": {
+    "message": "Μέτριο"
+  },
+  "diffHard": {
+    "message": "Δύσκολο"
+  },
+  "diffExpert": {
+    "message": "Ειδικός"
+  },
+  "diffMaster": {
+    "message": "Μαιτρ"
+  },
+  "tierBeginner": {
+    "message": "Αρχάριος"
+  },
+  "tierNovice": {
+    "message": "Νεοεισερχόμενος"
+  },
+  "tierIntermediate": {
+    "message": "Ενδιάμεσος"
+  },
+  "tierAdvanced": {
+    "message": "Προχωρημένος"
+  },
+  "tierExpert": {
+    "message": "Ειδικός"
+  },
+  "tierMaster": {
+    "message": "Μαιτρ"
+  },
+  "tierIM": {
+    "message": "Διεθνής Μαιτρ"
+  },
+  "tierGM": {
+    "message": "Γκρανμαίτρ"
+  },
+  "ariaEnableExtension": {
+    "message": "Ενεργοποίηση The Scroll Gambit"
+  },
+  "ariaViews": {
+    "message": "Προβολές"
+  },
+  "ariaPeriod": {
+    "message": "Περίοδος"
+  },
+  "tabOverview": {
+    "message": "Επισκόπηση"
+  },
+  "tabSettings": {
+    "message": "Ρυθμίσεις"
+  },
+  "pausedLabel": {
+    "message": "Σε παύση"
+  },
+  "btnResume": {
+    "message": "Συνέχιση"
+  },
+  "emptyTitle": {
+    "message": "Λύστε το πρώτο σας παζλ"
+  },
+  "btnOpenFeed": {
+    "message": "Άνοιγμα LinkedIn"
+  },
+  "periodAll": {
+    "message": "Όλα"
+  },
+  "labelToday": {
+    "message": "Σήμερα"
+  },
+  "kpiAccuracy": {
+    "message": "Ακρίβεια"
+  },
+  "kpiAvgPace": {
+    "message": "Μέσος ρυθμός"
+  },
+  "kpiStreak": {
+    "message": "Σερί"
+  },
+  "kpiOf": {
+    "message": "$SOLVED$ από $TOTAL$",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "8"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "kpiPtsDelta": {
+    "message": "$DELTA$ μον.",
+    "placeholders": {
+      "delta": {
+        "content": "$1",
+        "example": "+5"
+      }
+    }
+  },
+  "kpiBest": {
+    "message": "Ρεκόρ $DAYS$η",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "tierProgressTo": {
+    "message": "$POINTS$ για $TIER$",
+    "placeholders": {
+      "points": {
+        "content": "$1",
+        "example": "85"
+      },
+      "tier": {
+        "content": "$2",
+        "example": "Advanced"
+      }
+    }
+  },
+  "tierTopTitle": {
+    "message": "Κορυφαίος τίτλος"
+  },
+  "ariaProgressTo": {
+    "message": "Πρόοδος προς $TIER$",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Advanced"
+      }
+    }
+  },
+  "ariaTopTitle": {
+    "message": "$TIER$, κορυφαίος τίτλος",
+    "placeholders": {
+      "tier": {
+        "content": "$1",
+        "example": "Grandmaster"
+      }
+    }
+  },
+  "ariaRatingChart": {
+    "message": "Η αξιολόγηση άλλαξε από $START$ σε $NOW$ από τις $DATE$",
+    "placeholders": {
+      "start": {
+        "content": "$1",
+        "example": "1500"
+      },
+      "now": {
+        "content": "$2",
+        "example": "1560"
+      },
+      "date": {
+        "content": "$3",
+        "example": "Apr 1"
+      }
+    }
+  },
+  "sectionActivity": {
+    "message": "Δραστηριότητα"
+  },
+  "legendSolved": {
+    "message": "Λυμένα"
+  },
+  "legendMissed": {
+    "message": "Χαμένα"
+  },
+  "heatSummary": {
+    "message": "$SOLVED$ λυμένα · $MISSED$ χαμένα",
+    "placeholders": {
+      "solved": {
+        "content": "$1",
+        "example": "12"
+      },
+      "missed": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "heatNoPuzzle": {
+    "message": "$DATE$ · Χωρίς παζλ",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "heatSolvedCount": {
+    "message": "$DATE$ · $COUNT$ λυμένα",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "heatMissed": {
+    "message": "$DATE$ · Χαμένο",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Apr 12"
+      }
+    }
+  },
+  "ariaHeatmap": {
+    "message": "Λύθηκαν $COUNT$ παζλ τις τελευταίες $WEEKS$ εβδομάδες",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      },
+      "weeks": {
+        "content": "$2",
+        "example": "18"
+      }
+    }
+  },
+  "sectionSolveSpeed": {
+    "message": "Ταχύτητα επίλυσης"
+  },
+  "puzzleCountOne": {
+    "message": "1 παζλ"
+  },
+  "puzzleCountMany": {
+    "message": "$COUNT$ παζλ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "14"
+      }
+    }
+  },
+  "sectionPlatforms": {
+    "message": "Πλατφόρμες"
+  },
+  "sectionBoard": {
+    "message": "Σκακιέρα"
+  },
+  "themeClub": {
+    "message": "Πράσινο λέσχης"
+  },
+  "themeWalnut": {
+    "message": "Καρυδιά"
+  },
+  "themeEditorial": {
+    "message": "Συντακτικό"
+  },
+  "sectionPuzzles": {
+    "message": "Παζλ"
+  },
+  "settingDailyPuzzle": {
+    "message": "Καθημερινό παζλ"
+  },
+  "settingAutoZen": {
+    "message": "Αυτόματη λειτουργία ζεν"
+  },
+  "settingSelection": {
+    "message": "Επιλογή"
+  },
+  "modeAdaptive": {
+    "message": "Προσαρμοστική"
+  },
+  "modeShared": {
+    "message": "Κοινή"
+  },
+  "sectionDistractions": {
+    "message": "Περισπασμοί"
+  },
+  "settingHideSidebars": {
+    "message": "Απόκρυψη πλευρικών στηλών & προτάσεων"
+  },
+  "settingHideShorts": {
+    "message": "Απόκρυψη Shorts & Ιστοριών"
+  },
+  "settingHideComposers": {
+    "message": "Απόκρυψη πλαισίων δημοσίευσης & ταξινόμησης"
+  },
+  "sectionSound": {
+    "message": "Ήχος"
+  },
+  "ariaMute": {
+    "message": "Σίγαση"
+  },
+  "ariaVolume": {
+    "message": "Ένταση"
+  },
+  "soundOff": {
+    "message": "Κλειστός"
+  },
+  "sectionSyncBackup": {
+    "message": "Συγχρονισμός & αντίγραφο"
+  },
+  "syncOn": {
+    "message": "Ενεργός συγχρονισμός περιηγητή"
+  },
+  "syncLocalOnly": {
+    "message": "Μόνο τοπικά"
+  },
+  "btnExportJson": {
+    "message": "Εξαγωγή JSON"
+  },
+  "btnImportJson": {
+    "message": "Εισαγωγή JSON"
+  },
+  "statusExported": {
+    "message": "Εξήχθησαν $COUNT$ παζλ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "statusExportFailed": {
+    "message": "Η εξαγωγή απέτυχε"
+  },
+  "statusMerged": {
+    "message": "Συγχωνεύτηκαν $COUNT$ παζλ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statusInvalidBackup": {
+    "message": "Μη έγκυρο αρχείο αντιγράφου"
+  }
+}
